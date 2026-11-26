@@ -256,6 +256,7 @@ class ProductController extends Controller
                     'deskripsi' => $validated['deskripsi'],
                     'harga' => $validated['harga'],
                     'stok' => $validated['stok'],
+                    'berat' => $validated['berat'],
                     'kategori_id' => $validated['kategori_id'],
                     'toko_id' => $toko->id,
                     'is_active' => $validated['is_active'],
@@ -331,13 +332,16 @@ class ProductController extends Controller
 
         $toko = toko::where('user_id', auth()->id())->firstOrFail();
 
-        $produk = produk::where('slug', $slug)->where('toko_id', $toko->id)->firstOrFail();
+        $produk = produk::where('slug', $slug)
+            ->where('toko_id', $toko->id)
+            ->firstOrFail();
 
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
             'kategori_id' => 'required|exists:kategori,id',
             'harga' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
+            'berat' => 'required|integer|min:1|max:1000000',
             'deskripsi' => 'required|string|max:500',
             'is_active' => 'required|boolean',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -347,91 +351,96 @@ class ProductController extends Controller
             'hapus_foto_ids.*' => 'required|integer|distinct',
         ]);
 
-        $idsHapus = collect($request->input('hapus_foto_ids', []))->map(fn ($id) => (int) $id)->unique()->values();
+        $idsHapus = collect($request->input('hapus_foto_ids', []))
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values();
 
-        $fotoDihapus = $produk->preview()->whereIn('id', $idsHapus)->get();
+        $fotoDihapus = $produk->preview()
+            ->whereIn('id', $idsHapus)
+            ->get();
 
         if ($fotoDihapus->count() !== $idsHapus->count()) {
-
             throw ValidationException::withMessages([
                 'hapus_foto_ids' => 'Foto preview yang ingin dihapus tidak valid.',
             ]);
-
         }
 
         $fotoBaru = $request->file('foto_preview', []);
 
         $jumlahPreviewSekarang = $produk->preview()->count();
+
         $jumlahPreviewAkhir = $jumlahPreviewSekarang
             - $fotoDihapus->count()
             + count($fotoBaru);
 
         if ($jumlahPreviewAkhir > 4) {
-
             throw ValidationException::withMessages([
                 'foto_preview' => 'Maksimal hanya 4 foto preview.',
             ]);
-
         }
 
-        $fileLama = $fotoDihapus->pluck('foto')->filter()->values()->all();
+        $fileLama = $fotoDihapus->pluck('foto')
+            ->filter()
+            ->values()
+            ->all();
 
         $thumbnailLama = null;
         $thumbnailBaru = null;
         $fileBaru = [];
 
         try {
-
-            DB::transaction(function () use ($request, $validated, $produk, $fotoDihapus, $fotoBaru, &$thumbnailLama, &$thumbnailBaru, &$fileBaru) {
-
+            DB::transaction(function () use (
+                $request,
+                $validated,
+                $produk,
+                $fotoDihapus,
+                $fotoBaru,
+                &$thumbnailLama,
+                &$thumbnailBaru,
+                &$fileBaru
+            ) {
                 $produk->update([
                     'nama' => $validated['nama'],
                     'kategori_id' => $validated['kategori_id'],
                     'harga' => $validated['harga'],
                     'stok' => $validated['stok'],
+                    'berat' => $validated['berat'],
                     'deskripsi' => $validated['deskripsi'],
                     'is_active' => $request->boolean('is_active'),
                 ]);
 
                 if ($request->hasFile('thumbnail')) {
-
                     $thumbnail = $produk->thumbnail()->first();
 
                     $thumbnailLama = $thumbnail?->foto;
 
-                    $thumbnailBaru = $request->file('thumbnail')->store('produk/thumbnail', 'public');
+                    $thumbnailBaru = $request->file('thumbnail')
+                        ->store('produk/thumbnail', 'public');
 
                     $fileBaru[] = $thumbnailBaru;
 
                     if ($thumbnail) {
-
                         $thumbnail->update([
                             'foto' => $thumbnailBaru,
                         ]);
-
                     } else {
-
                         produk_foto::create([
                             'produk_id' => $produk->id,
                             'foto' => $thumbnailBaru,
                             'tipe' => 'thumbnail',
                             'urutan' => 0,
                         ]);
-
                     }
-
                 }
 
                 foreach ($fotoDihapus as $foto) {
-
                     $foto->delete();
-
                 }
 
                 $urutan = (int) $produk->preview()->max('urutan') + 1;
 
                 foreach ($fotoBaru as $file) {
-
                     $path = $file->store('produk/preview', 'public');
 
                     $fileBaru[] = $path;
@@ -442,33 +451,28 @@ class ProductController extends Controller
                         'tipe' => 'preview',
                         'urutan' => $urutan++,
                     ]);
-
                 }
-
             });
-
         } catch (\Throwable $e) {
-
             foreach ($fileBaru as $path) {
-
                 Storage::disk('public')->delete($path);
-
             }
 
             throw $e;
         }
 
-        $semuaFileLama = array_filter([...$fileLama, $thumbnailLama]);
+        $semuaFileLama = array_filter([
+            ...$fileLama,
+            $thumbnailLama,
+        ]);
 
         foreach (array_unique($semuaFileLama) as $path) {
-
             Storage::disk('public')->delete($path);
-
         }
 
-        return redirect()->route('seller.editProduk', ['slug' => $produk->slug])
-            ->with('success', 'Produk berhasil diperbarui.');
-
+        return redirect()->route('seller.editProduk', [
+            'slug' => $produk->slug,
+        ])->with('success', 'Produk berhasil diperbarui.');
     }
 
     public function deleteProduk(string $slug)

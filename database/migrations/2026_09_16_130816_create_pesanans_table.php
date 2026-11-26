@@ -36,13 +36,14 @@ return new class extends Migration
                 'pengajuan_return',
                 'return_ditolak',
                 'telah_direturn',
-                'dibatalkan'
+                'dibatalkan',
             ])->default('menunggu_pembayaran');
 
             $table->timestamp('dibayar_at')->nullable();
+            $table->timestamp('dikirim_at')->nullable();
             $table->timestamp('selesai_at')->nullable();
             $table->timestamps();
-            
+
         });
     }
 

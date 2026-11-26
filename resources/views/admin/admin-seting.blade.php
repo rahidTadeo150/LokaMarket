@@ -516,25 +516,21 @@
 {{-- SCRIPT UNTUK TAB GANTI HALAMAN --}}
 <script>
     function openTab(tabName) {
-        // 1. Sembunyikan semua konten tab
         const contents = document.querySelectorAll('.tab-content');
         contents.forEach(content => {
             content.classList.remove('block');
             content.classList.add('hidden');
         });
 
-        // 2. Reset style semua tombol tab (jadikan abu-abu)
         const buttons = document.querySelectorAll('.tab-btn');
         buttons.forEach(btn => {
             btn.classList.remove('border-orange-500', 'text-orange-600', 'font-bold');
             btn.classList.add('border-transparent', 'text-gray-500', 'font-medium');
         });
 
-        // 3. Tampilkan konten yang dipilih
         document.getElementById('tab-' + tabName).classList.remove('hidden');
         document.getElementById('tab-' + tabName).classList.add('block');
 
-        // 4. Ubah style tombol yang aktif (jadikan oranye)
         const activeBtn = document.getElementById('btn-' + tabName);
         activeBtn.classList.remove('border-transparent', 'text-gray-500', 'font-medium');
         activeBtn.classList.add('border-orange-500', 'text-orange-600', 'font-bold');

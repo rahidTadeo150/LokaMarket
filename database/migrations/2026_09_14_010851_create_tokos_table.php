@@ -23,6 +23,8 @@ return new class extends Migration
             $table->foreignId('provinsi_id')->constrained('provinsi')->restrictOnDelete();
             $table->foreignId('kota_id')->constrained('kota')->restrictOnDelete();
             $table->foreignId('kecamatan_id')->constrained('kecamatan')->restrictOnDelete();
+            $table->foreignId('rajaongkir_lokasi_id')->nullable()->constrained('rajaongkir_lokasi')->nullOnDelete();
+            $table->string('kode_pos', 5)->nullable();
             $table->timestamps();
         });
     }

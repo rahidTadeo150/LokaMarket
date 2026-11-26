@@ -20,6 +20,7 @@ class pengajuan_toko extends Model
         'provinsi_id',
         'kota_id',
         'kecamatan_id',
+        'rajaongkir_lokasi_id',
         'kode_pos',
         'alamat_lengkap',
         'no_telepon',
@@ -71,7 +72,13 @@ class pengajuan_toko extends Model
     {
 
         return $this->belongsTo(User::class, 'diperiksa_oleh');
-        
+
     }
 
+    public function lokasiRajaOngkir()
+    {
+
+        return $this->belongsTo(rajaongkir_lokasi::class, 'rajaongkir_lokasi_id');
+
+    }
 }

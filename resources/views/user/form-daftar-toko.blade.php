@@ -349,62 +349,6 @@
 
                                         <x-dropdown-alamat :provinsi="$provinsi" />
 
-                                        <div>
-
-                                            <label for="kode_pos" class="mb-2 block text-sm font-bold text-[#3B2115]">
-                                                Kode Pos
-                                                <span class="text-red-500">*</span>
-                                            </label>
-
-                                            <div class="relative">
-
-                                                <i
-                                                    class="fa-solid fa-envelopes-bulk absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#B49D8E]"></i>
-                                                <input type="text" id="kode_pos" name="kode_pos"
-                                                    value="{{ old('kode_pos') }}" inputmode="numeric" maxlength="5"
-                                                    autocomplete="off" placeholder="Contoh: 68121"
-                                                    class="w-full rounded-xl border border-[#EEDDD0] bg-[#FFFCF9] py-3.5 pl-11 pr-4 text-sm text-[#3B2115] outline-none transition placeholder:text-[#B9A69A] focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
-                                            </div>
-                                            
-                                        </div>
-
-                                        {{-- <div class="space-y-2" id="lokasiContainer"
-                                            data-url="{{ url('/rajaongkir/kecamatan') }}">
-
-                                            <label for="location_mapping_id"
-                                                class="block text-sm font-semibold text-[#3B2115]">
-                                                Kelurahan / Lokasi Pengiriman
-                                            </label>
-
-                                            <select id="location_mapping_id" name="location_mapping_id"
-                                                data-old="{{ old('location_mapping_id') }}" required disabled
-                                                class="w-full rounded-xl border border-[#E9D7C9] bg-white px-4 py-3 text-sm text-[#3B2115] focus:border-[#FF6B00] focus:outline-none focus:ring-2 focus:ring-orange-100">
-                                                <option value="">Pilih kecamatan terlebih dahulu</option>
-                                            </select>
-
-                                            @error('location_mapping_id')
-                                                <p class="text-sm text-red-600">{{ $message }}</p>
-                                            @enderror
-
-                                            <p id="locationMessage" class="text-sm text-gray-500">
-                                                Pilih kecamatan untuk mencari lokasi dan kode pos yang tersedia.
-                                            </p>
-                                        </div>
-
-                                        <div class="space-y-2">
-                                            <label for="kode_pos" class="block text-sm font-semibold text-[#3B2115]">
-                                                Kode Pos
-                                            </label>
-
-                                            <input id="kode_pos" type="text" value="{{ old('kode_pos') }}" readonly
-                                                placeholder="Terisi otomatis setelah memilih lokasi"
-                                                class="w-full rounded-xl border border-[#E9D7C9] bg-gray-50 px-4 py-3 text-sm text-[#3B2115]">
-                                        </div> --}}
-
-                                        <p class="mt-2 text-xs text-[#A89588]">
-                                            Masukkan 5 digit kode pos lokasi toko.
-                                        </p>
-
                                         <p id="kode-pos-error" class="mt-2 hidden text-xs font-medium text-red-500"></p>
 
                                         <div>

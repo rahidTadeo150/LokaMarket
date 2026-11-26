@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\pesanan;
+use App\Models\pesanan_toko;
 use App\Models\User;
 use App\Notifications\notificationLokaMarket;
 use App\Services\SaldoPenjualService;
@@ -177,6 +178,7 @@ class pesananController extends Controller
 
         $pesanan->update([
             'status' => 'dikirim',
+            'dikirim_at' => now(),
         ]);
 
         $customer = User::find($pesanan->user_id);
@@ -215,7 +217,10 @@ class pesananController extends Controller
 
             DB::transaction(function () use ($nomor_pesanan, $saldoService) {
 
-                $pesanan = pesanan::where('nomor_pesanan', $nomor_pesanan)->where('user_id', Auth::id())->lockForUpdate()->firstOrFail();
+                $pesanan = pesanan::where('nomor_pesanan', $nomor_pesanan)
+                    ->where('user_id', Auth::id())
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
                 if (! in_array($pesanan->status, ['diantar', 'dikirim'], true)) {
                     throw new \RuntimeException(
@@ -226,17 +231,25 @@ class pesananController extends Controller
                 $pesanan->status = 'selesai';
                 $pesanan->save();
 
+                pesanan_toko::where('pesanan_id', $pesanan->id)
+                    ->whereIn('status', ['diantar', 'dikirim'])
+                    ->update([
+                        'status' => 'selesai',
+                        'updated_at' => now(),
+                    ]);
+
                 $saldoService->lepaskanSaldoPesanan($pesanan);
             }, 3);
 
             return back()->with(
                 'success',
-                'Pesanan selesai, jangan lupa belanja di lokamart lagi, Happy Shipping!.'
+                'Pesanan selesai, jangan lupa belanja di Lokamarket lagi. Happy Shipping!'
             );
 
         } catch (\RuntimeException $e) {
             return back()->with('error', $e->getMessage());
         }
+
     }
 
     public function cancelPesanan(Request $request, string $nomor_pesanan)

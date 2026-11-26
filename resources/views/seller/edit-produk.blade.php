@@ -19,9 +19,11 @@
                         <i class="fa-solid fa-pen-to-square"></i>
                         Manajemen Produk
                     </span>
+
                     <p class="text-2xl font-extrabold tracking-tight text-[#3B2115] sm:text-3xl">
                         Edit Produk
                     </p>
+
                     <p class="mt-2 max-w-xl text-xs leading-6 text-[#72594B] sm:text-sm">
                         Perbarui informasi produk yang kamu jual agar tetap akurat dan menarik bagi pelanggan.
                     </p>
@@ -34,13 +36,13 @@
                 </a>
 
             </div>
-
         </section>
 
         <x-alert-session/>
 
         @if ($errors->any())
             <div class="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4">
+
                 <p class="font-bold text-red-700">
                     Validasi gagal. Periksa data berikut:
                 </p>
@@ -50,12 +52,13 @@
                         <li>{{ $error }}</li>
                     @endforeach
                 </ul>
+
             </div>
         @endif
 
-        <form id="editProdukForm" 
-            action="{{ route('seller.editProduk.update', ['slug' => $produk->slug]) }}" 
-            method="POST" 
+        <form id="editProdukForm"
+            action="{{ route('seller.editProduk.update', ['slug' => $produk->slug]) }}"
+            method="POST"
             enctype="multipart/form-data">
 
             @csrf
@@ -77,11 +80,12 @@
                                 <p class="text-base font-bold text-[#3B2115]">
                                     Informasi Produk
                                 </p>
+
                                 <p class="mt-1 text-xs text-[#8A7568]">
                                     Informasi dasar produk yang dijual.
                                 </p>
                             </div>
-                            
+
                         </div>
 
                         <div class="space-y-5">
@@ -115,16 +119,16 @@
                                     </label>
 
                                     <select id="kategori"
-                                            name="kategori_id"
-                                            required
-                                            class="w-full rounded-xl border border-[#F1DCC8] bg-white px-4 py-3 text-sm text-[#3B2115] outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
-                                        
+                                        name="kategori_id"
+                                        required
+                                        class="w-full rounded-xl border border-[#F1DCC8] bg-white px-4 py-3 text-sm text-[#3B2115] outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
+
                                         @foreach ($kategori as $item)
-                                        <option
-                                            value="{{ $item->id }}"
-                                            @selected(old('kategori_id', $produk->kategori_id) == $item->id)>
-                                            {{ $item->nama }}
-                                        </option>
+                                            <option
+                                                value="{{ $item->id }}"
+                                                @selected(old('kategori_id', $produk->kategori_id) == $item->id)>
+                                                {{ $item->nama }}
+                                            </option>
                                         @endforeach
 
                                     </select>
@@ -132,15 +136,17 @@
                                 </div>
 
                                 <div>
-                                    
+
                                     <label for="harga" class="mb-2 block text-xs font-semibold text-[#3B2115]">
                                         Harga Produk <span class="text-red-500">*</span>
                                     </label>
 
                                     <div class="relative">
+
                                         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#8A7568]">
                                             Rp
                                         </span>
+
                                         <input type="number"
                                             id="harga"
                                             name="harga"
@@ -148,10 +154,11 @@
                                             min="0"
                                             required
                                             class="w-full rounded-xl border border-[#F1DCC8] bg-white py-3 pl-11 pr-4 text-sm text-[#3B2115] outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
+
                                     </div>
 
                                     <p id="hargaPreview" class="mt-2 text-[11px] font-medium text-orange-600">
-                                        Rp25.000
+                                        Rp{{ number_format($produk->harga, 0, ',', '.') }}
                                     </p>
 
                                 </div>
@@ -159,7 +166,7 @@
                             </div>
 
                             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                                
+
                                 <div>
 
                                     <label for="stok" class="mb-2 block text-xs font-semibold text-[#3B2115]">
@@ -167,6 +174,7 @@
                                     </label>
 
                                     <div class="relative">
+
                                         <input type="number"
                                             id="stok"
                                             name="stok"
@@ -174,23 +182,90 @@
                                             min="0"
                                             required
                                             class="w-full rounded-xl border border-[#F1DCC8] bg-white px-4 py-3 pr-16 text-sm text-[#3B2115] outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
+
                                         <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#8A7568]">
                                             Pcs
                                         </span>
+
                                     </div>
+
+                                    <p class="mt-2 text-[11px] text-[#9A8577]">
+                                        Masukkan jumlah stok yang tersedia.
+                                    </p>
+
+                                </div>
+                                
+                                <div>
+                                    
+                                    <label for="berat_input" class="mb-2 block text-sm font-bold text-[#503626]">
+                                        Berat produk <span class="text-orange-600">*</span>
+                                    </label>
+
+                                    <div
+                                        class="flex overflow-hidden rounded-2xl border border-[#EEDDD0] bg-[#FFFCF9] transition focus-within:border-orange-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-orange-100">
+
+                                        <input type="number"
+                                            id="berat_input"
+                                            name="berat_input"
+                                            value="{{ old('berat_input', $produk->berat) }}"
+                                            required
+                                            min="1"
+                                            step="any"
+                                            inputmode="decimal"
+                                            placeholder="500"
+                                            class="min-w-0 w-full bg-transparent px-4 py-3.5 text-sm text-[#3B2115] outline-none placeholder:text-[#B8A397]">
+
+                                        <select
+                                            id="berat_satuan"
+                                            name="berat_satuan"
+                                            class="border-l border-[#EEDDD0] bg-orange-50 px-3 text-sm font-bold text-[#72594B] outline-none">
+
+                                            <option value="gram"
+                                                {{ old('berat_satuan', 'gram') === 'gram' ? 'selected' : '' }}>
+                                                Gram
+                                            </option>
+
+                                            <option value="kg"
+                                                {{ old('berat_satuan') === 'kg' ? 'selected' : '' }}>
+                                                Kg
+                                            </option>
+                                        </select>
+
+                                    </div>
+
+                                    <input type="hidden"
+                                        id="berat"
+                                        name="berat"
+                                        value="{{ old('berat', $produk->berat) }}">
+
+                                    <p id="berat-error" class="mt-2 hidden text-sm font-medium text-red-600"></p>
+
+                                    <p id="berat-hint" class="mt-2 text-xs text-[#A18A7B]">
+                                        Berat satu produk, termasuk kemasan jika diperlukan.
+                                    </p>
+
+                                    <p class="mt-1 text-xs font-semibold text-orange-700">
+                                        Berat untuk ongkir:
+                                        <span id="berat-konversi">
+                                            {{ number_format($produk->berat, 0, ',', '.') }} gram
+                                        </span>
+                                    </p>
 
                                 </div>
 
-                                <div>
+                            </div>
 
-                                    <label class="mb-2 block text-xs font-semibold text-[#3B2115]">
-                                        ID Produk
-                                    </label>
+                            <div>
 
-                                    <div class="flex items-center justify-between rounded-xl border border-[#F1DCC8] bg-[#FFF9F4] px-4 py-3 text-sm text-[#8A7568]">
-                                        <span>PRD-000124</span>
-                                        <i class="fa-solid fa-lock text-[11px]"></i>
-                                    </div>
+                                <label class="mb-2 block text-xs font-semibold text-[#3B2115]">
+                                    ID Produk
+                                </label>
+
+                                <div class="flex items-center justify-between rounded-xl border border-[#F1DCC8] bg-[#FFF9F4] px-4 py-3 text-sm text-[#8A7568]">
+
+                                    <span>PRD-{{ str_pad($produk->id, 6, '0', STR_PAD_LEFT) }}</span>
+
+                                    <i class="fa-solid fa-lock text-[11px]"></i>
 
                                 </div>
 
@@ -199,27 +274,29 @@
                             <div>
 
                                 <div class="mb-2 flex items-center justify-between gap-3">
+
                                     <label for="deskripsi" class="text-xs font-semibold text-[#3B2115]">
                                         Deskripsi Produk <span class="text-red-500">*</span>
                                     </label>
+
                                     <span id="jumlahKarakter" class="text-[10px] text-[#9A8577]">
-                                        0/500
+                                        {{ mb_strlen(old('deskripsi', $produk->deskripsi ?? '')) }}/500
                                     </span>
+
                                 </div>
 
                                 <textarea id="deskripsi"
-                                        name="deskripsi"
-                                        rows="5"
-                                        maxlength="500"
-                                        required
-                                        placeholder="Jelaskan detail produk..."
-                                        class="w-full resize-y rounded-xl border border-[#F1DCC8] bg-white px-4 py-3 text-sm leading-6 text-[#3B2115] outline-none transition placeholder:text-[#B5A194] focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                >{{ old('deskripsi', $produk->deskripsi) }}</textarea>
+                                    name="deskripsi"
+                                    rows="5"
+                                    maxlength="500"
+                                    required
+                                    placeholder="Jelaskan detail produk..."
+                                    class="w-full resize-y rounded-xl border border-[#F1DCC8] bg-white px-4 py-3 text-sm leading-6 text-[#3B2115] outline-none transition placeholder:text-[#B5A194] focus:border-orange-400 focus:ring-4 focus:ring-orange-100">{{ old('deskripsi', $produk->deskripsi) }}</textarea>
 
                                 <p class="mt-2 text-[11px] text-[#9A8577]">
                                     Jelaskan bahan, keunggulan, ukuran, atau informasi penting lainnya.
                                 </p>
-                                
+
                             </div>
 
                         </div>
@@ -238,6 +315,7 @@
                                 <p class="text-base font-bold text-[#3B2115]">
                                     Foto Produk
                                 </p>
+
                                 <p class="mt-1 text-xs text-[#8A7568]">
                                     Atur thumbnail utama dan foto preview produk.
                                 </p>
@@ -248,13 +326,14 @@
                         <div class="space-y-6">
 
                             <div>
-                                
+
                                 <div class="mb-3 flex items-center justify-between gap-3">
 
                                     <div>
                                         <p class="text-sm font-bold text-[#3B2115]">
                                             Thumbnail Utama
                                         </p>
+
                                         <p class="mt-1 text-xs text-[#8A7568]">
                                             Foto utama yang mewakili produk.
                                         </p>
@@ -272,7 +351,7 @@
 
                                         <img
                                             id="previewThumbnail"
-                                            src="{{ asset('storage/' . $produk->thumbnail?->foto) }}"
+                                            src="{{ $produk->thumbnail?->foto ? asset('storage/' . $produk->thumbnail->foto) : 'https://placehold.co/400x400/FFF3E2/E85D04?text=Thumbnail' }}"
                                             alt="{{ $produk->nama }}"
                                             class="h-48 w-full rounded-xl object-cover">
 
@@ -308,8 +387,8 @@
                                             class="hidden">
 
                                         <button type="button"
-                                                id="btnThumbnail"
-                                                class="mt-4 inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-2.5 text-xs font-bold text-orange-600 transition hover:bg-orange-50">
+                                            id="btnThumbnail"
+                                            class="mt-4 inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-2.5 text-xs font-bold text-orange-600 transition hover:bg-orange-50">
                                             <i class="fa-solid fa-upload"></i>
                                             Pilih Thumbnail
                                         </button>
@@ -318,8 +397,7 @@
                                             JPG, PNG, atau WEBP. Maksimal 2 MB.
                                         </p>
 
-                                        <p id="namaThumbnail"
-                                        class="mt-1 break-all text-[11px] font-medium text-green-700"></p>
+                                        <p id="namaThumbnail" class="mt-1 break-all text-[11px] font-medium text-green-700"></p>
 
                                     </div>
 
@@ -337,6 +415,7 @@
                                         <p class="text-sm font-bold text-[#3B2115]">
                                             Foto Preview Produk
                                         </p>
+
                                         <p class="mt-1 text-xs text-[#8A7568]">
                                             Hapus foto lama atau tambahkan foto pengganti.
                                         </p>
@@ -349,34 +428,40 @@
 
                                 </div>
 
-                                <div id="gridFotoPreview"
-                                    class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                                <div id="gridFotoPreview" class="grid grid-cols-2 gap-4 sm:grid-cols-4">
 
                                     @foreach ($produk->preview as $foto)
-                                    <div class="preview-item group relative aspect-square overflow-hidden rounded-xl border border-orange-100 bg-[#FFF9F4]"
-                                        data-foto-id="{{ $foto->id }}">
 
-                                        <img src="{{ asset('storage/' . $foto->foto) }}"
-                                            alt="Foto preview {{ $produk->nama }}"
-                                            class="preview-foto h-full w-full object-cover">
+                                        <div class="preview-item group relative aspect-square overflow-hidden rounded-xl border border-orange-100 bg-[#FFF9F4]"
+                                            data-foto-id="{{ $foto->id }}">
 
-                                        <button type="button"
+                                            <img src="{{ asset('storage/' . $foto->foto) }}"
+                                                alt="Foto preview {{ $produk->nama }}"
+                                                class="preview-foto h-full w-full object-cover">
+
+                                            <button type="button"
                                                 class="hapus-foto absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg bg-white/95 text-red-500 shadow-sm hover:bg-red-50"
                                                 title="Hapus foto preview"
                                                 aria-label="Hapus foto preview">
-                                            <i class="fa-solid fa-trash text-xs"></i>
-                                        </button>
+                                                <i class="fa-solid fa-trash text-xs"></i>
+                                            </button>
 
-                                        <span class="nomor-foto absolute bottom-2 left-2 rounded-md bg-black/60 px-2 py-1 text-[9px] font-bold text-white"></span>
-                                        
-                                    </div>
+                                            <span class="nomor-foto absolute bottom-2 left-2 rounded-md bg-black/60 px-2 py-1 text-[9px] font-bold text-white"></span>
+
+                                        </div>
+
                                     @endforeach
 
                                     <button type="button"
-                                            id="btnTambahFoto"
-                                            class="flex aspect-square flex-col items-center justify-center rounded-xl border-2 border-dashed border-orange-200 bg-orange-50/50 text-orange-600 transition hover:border-orange-400 hover:bg-orange-50">
+                                        id="btnTambahFoto"
+                                        class="flex aspect-square flex-col items-center justify-center rounded-xl border-2 border-dashed border-orange-200 bg-orange-50/50 text-orange-600 transition hover:border-orange-400 hover:bg-orange-50">
+
                                         <i class="fa-solid fa-plus text-xl"></i>
-                                        <span class="mt-2 text-xs font-bold">Tambah Foto</span>
+
+                                        <span class="mt-2 text-xs font-bold">
+                                            Tambah Foto
+                                        </span>
+
                                     </button>
 
                                 </div>
@@ -395,8 +480,7 @@
                                     Maksimal 4 foto preview setelah perubahan disimpan.
                                 </p>
 
-                                <p id="pesanFotoPreview"
-                                class="mt-2 hidden text-xs font-medium text-red-500"></p>
+                                <p id="pesanFotoPreview" class="mt-2 hidden text-xs font-medium text-red-500"></p>
 
                                 @error('foto_preview')
                                     <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
@@ -417,7 +501,7 @@
                 <div class="space-y-6">
 
                     <section class="rounded-2xl border border-[#F1DCC8] bg-white p-5 shadow-sm">
-                        
+
                         <div class="mb-5 flex items-center gap-3">
 
                             <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-green-600">
@@ -428,6 +512,7 @@
                                 <p class="text-sm font-bold text-[#3B2115]">
                                     Status Produk
                                 </p>
+
                                 <p class="mt-1 text-[11px] text-[#8A7568]">
                                     Atur visibilitas produk.
                                 </p>
@@ -435,15 +520,19 @@
 
                         </div>
 
-                        <div id="statusContainer" class="flex items-center justify-between rounded-xl border border-green-100 bg-green-50/70 p-4">
+                        <div id="statusContainer"
+                            class="flex items-center justify-between rounded-xl border border-green-100 bg-green-50/70 p-4">
 
                             <div class="pr-3">
+
                                 <p id="statusLabel" class="text-xs font-bold text-green-700">
                                     Produk Aktif
                                 </p>
+
                                 <p id="statusKeterangan" class="mt-1 text-[10px] leading-5 text-[#72594B]">
                                     Produk dapat dilihat pelanggan.
                                 </p>
+
                             </div>
 
                             <label class="relative inline-flex shrink-0 cursor-pointer items-center">
@@ -458,13 +547,15 @@
                                     @checked((bool) old('is_active', $produk->is_active))>
 
                                 <span class="relative h-6 w-11 rounded-full bg-gray-200 transition peer-checked:bg-green-500">
+
                                     <span class="absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5"></span>
+
                                 </span>
 
                             </label>
 
                         </div>
-                        
+
                     </section>
 
                     <section class="rounded-2xl border border-[#F1DCC8] bg-white p-5 shadow-sm">
@@ -476,29 +567,71 @@
                         <div class="space-y-4">
 
                             <div class="flex items-start justify-between gap-3">
-                                <span class="text-xs text-[#8A7568]">Nama Toko</span>
-                                <span class="text-right text-xs font-semibold text-[#3B2115]">Dapur Bu Siti</span>
+
+                                <span class="text-xs text-[#8A7568]">
+                                    Nama Toko
+                                </span>
+
+                                <span class="text-right text-xs font-semibold text-[#3B2115]">
+                                    {{ $produk->toko?->nama_toko ?? '-' }}
+                                </span>
+
                             </div>
 
                             <div class="flex items-start justify-between gap-3">
-                                <span class="text-xs text-[#8A7568]">Kategori</span>
-                                <span id="ringkasanKategori" class="text-right text-xs font-semibold text-[#3B2115]">Makanan</span>
+
+                                <span class="text-xs text-[#8A7568]">
+                                    Kategori
+                                </span>
+
+                                <span id="ringkasanKategori" class="text-right text-xs font-semibold text-[#3B2115]">
+                                    {{ $produk->kategori?->nama ?? '-' }}
+                                </span>
+
                             </div>
 
                             <div class="flex items-start justify-between gap-3">
-                                <span class="text-xs text-[#8A7568]">Harga</span>
-                                <span id="ringkasanHarga" class="text-right text-xs font-bold text-orange-600">Rp25.000</span>
+
+                                <span class="text-xs text-[#8A7568]">
+                                    Harga
+                                </span>
+
+                                <span id="ringkasanHarga" class="text-right text-xs font-bold text-orange-600">
+                                    Rp{{ number_format($produk->harga, 0, ',', '.') }}
+                                </span>
+
                             </div>
 
                             <div class="flex items-start justify-between gap-3">
-                                <span class="text-xs text-[#8A7568]">Stok</span>
-                                <span id="ringkasanStok" class="text-right text-xs font-semibold text-[#3B2115]">45 Pcs</span>
+
+                                <span class="text-xs text-[#8A7568]">
+                                    Stok
+                                </span>
+
+                                <span id="ringkasanStok" class="text-right text-xs font-semibold text-[#3B2115]">
+                                    {{ number_format($produk->stok, 0, ',', '.') }} Pcs
+                                </span>
+
+                            </div>
+
+                            <div class="flex items-start justify-between gap-3">
+
+                                <span class="text-xs text-[#8A7568]">
+                                    Berat
+                                </span>
+
+                                <span id="ringkasanBerat" class="text-right text-xs font-semibold text-[#3B2115]">
+                                    {{ number_format($produk->berat, 0, ',', '.') }} Gram
+                                </span>
+
                             </div>
 
                             <div class="border-t border-dashed border-orange-100 pt-4">
+
                                 <p class="text-[10px] leading-5 text-[#9A8577]">
                                     Ringkasan akan diperbarui saat kamu mengubah informasi di formulir.
                                 </p>
+
                             </div>
 
                         </div>
@@ -516,18 +649,27 @@
                         </h3>
 
                         <ul class="mt-3 space-y-3 text-xs leading-5 text-[#72594B]">
+
                             <li class="flex gap-2">
                                 <i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>
                                 Gunakan nama produk yang mudah dicari.
                             </li>
+
                             <li class="flex gap-2">
                                 <i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>
                                 Pastikan harga dan stok selalu sesuai.
                             </li>
+
                             <li class="flex gap-2">
                                 <i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>
                                 Tambahkan deskripsi yang informatif.
                             </li>
+
+                            <li class="flex gap-2">
+                                <i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>
+                                Masukkan berat produk dengan benar untuk perhitungan ongkir.
+                            </li>
+
                         </ul>
 
                     </section>
@@ -546,14 +688,16 @@
                 <div class="flex flex-col-reverse gap-3 sm:flex-row">
 
                     <a href="{{ url()->previous() }}"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E8D7C8] bg-white px-5 py-3 text-xs font-bold text-[#72594B] transition hover:bg-gray-50">
+                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E8D7C8] bg-white px-5 py-3 text-xs font-bold text-[#72594B] transition hover:bg-gray-50">
                         Batal
                     </a>
 
                     <button type="submit"
-                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E85D04] px-6 py-3 text-xs font-bold text-white shadow-lg shadow-orange-200 transition hover:bg-[#D94F00] active:scale-[.98]">
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E85D04] px-6 py-3 text-xs font-bold text-white shadow-lg shadow-orange-200 transition hover:bg-[#D94F00] active:scale-[.98]">
+
                         <i class="fa-solid fa-floppy-disk"></i>
                         Simpan Perubahan
+
                     </button>
 
                 </div>
@@ -563,7 +707,7 @@
         </form>
 
     </div>
-
 </main>
+
 
 @endsection

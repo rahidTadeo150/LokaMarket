@@ -41,7 +41,10 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
-            'components.navbar-admin',
+            [
+                'components.sidebar-admin',
+                'components.navbar-admin',
+            ],
             AdminLayoutComposer::class
         );
     }

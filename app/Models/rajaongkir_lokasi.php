@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class rajaongkir_lokasi extends Model
 {
-    
     protected $table = 'rajaongkir_lokasi';
 
     protected $fillable = [
@@ -25,6 +24,4 @@ class rajaongkir_lokasi extends Model
         return $this->belongsTo(Kecamatan::class, 'kecamatan_id');
 
     }
-
-
 }

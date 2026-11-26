@@ -11,7 +11,6 @@ use RuntimeException;
 
 class SaldoPenjualService
 {
-
     public function catatPembayaran(Pesanan $pesanan): void
     {
 
@@ -23,8 +22,8 @@ class SaldoPenjualService
 
                 $produk = $detail->produk;
 
-                if (!$produk || !$produk->toko) {
-                    throw new \RuntimeException(
+                if (! $produk || ! $produk->toko) {
+                    throw new RuntimeException(
                         "Produk atau toko tidak ditemukan untuk detail pesanan {$detail->id}."
                     );
                 }
@@ -49,7 +48,7 @@ class SaldoPenjualService
 
                 $saldo = saldo_penjual::where('toko_id', $toko->id)->lockForUpdate()->first();
 
-                if (!$saldo) {
+                if (! $saldo) {
 
                     $saldo = saldo_penjual::create([
                         'toko_id' => $toko->id,
@@ -88,17 +87,30 @@ class SaldoPenjualService
 
         DB::transaction(function () use ($pesanan) {
 
-            $transaksiSaldo = transaksi_saldo::where('pesanan_id', $pesanan->id)->where('status', 'pending')->lockForUpdate()->get();
+            $transaksiSaldo = transaksi_saldo::where('pesanan_id', $pesanan->id)
+                ->where('status', 'pending')
+                ->lockForUpdate()
+                ->get();
 
             if ($transaksiSaldo->isEmpty()) {
                 throw new RuntimeException(
-                    'Ada kesalahan Teknis Hubungi Cust Services.'
+                    'Transaksi saldo pending untuk pesanan ini tidak ditemukan.'
                 );
             }
 
             foreach ($transaksiSaldo as $transaksi) {
 
-                $saldo = transaksi_saldo::where('toko_id', $transaksi->saldoPenjual->toko_id)->lockForUpdate()->firstOrFail();
+                // Ambil record saldo melalui relasi saldoPenjual,
+                // bukan melalui tabel transaksi_saldo.
+                $saldo = $transaksi->saldoPenjual()
+                    ->lockForUpdate()
+                    ->first();
+
+                if (! $saldo) {
+                    throw new RuntimeException(
+                        'Data saldo penjual tidak ditemukan.'
+                    );
+                }
 
                 $jumlah = (float) $transaksi->jumlah;
 
@@ -121,7 +133,9 @@ class SaldoPenjualService
                 $transaksi->status = 'tersedia';
                 $transaksi->save();
             }
+
         }, 3);
+
     }
 
     public function tahanSaldoPesanan(Pesanan $pesanan): void
@@ -188,7 +202,7 @@ class SaldoPenjualService
                     continue;
                 }
 
-                if (!in_array($transaksi->status, ['pending', 'tersedia'], true)) {
+                if (! in_array($transaksi->status, ['pending', 'tersedia'], true)) {
 
                     throw new RuntimeException(
                         "Transaksi saldo {$transaksi->id} tidak dapat dibekukan karena statusnya tidak valid."
@@ -245,7 +259,7 @@ class SaldoPenjualService
 
             }
         }, 3);
-        
+
     }
 
     public function lepaskanSaldoBekuanReturn(Pesanan $pesanan): void
@@ -296,5 +310,4 @@ class SaldoPenjualService
         }, 3);
 
     }
-
 }

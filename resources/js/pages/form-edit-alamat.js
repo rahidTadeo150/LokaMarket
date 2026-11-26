@@ -1,144 +1,147 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
+    const addressForm = document.getElementById("addressForm");
+    const submitBtn = document.getElementById("submitBtn");
 
-    const addressForm = document.getElementById('addressForm');
-    const submitBtn = document.getElementById('submitBtn');
+    if (!addressForm || !submitBtn) {
+        return;
+    }
+
+    const getElement = (id) => document.getElementById(id);
+
+    const provinsi = getElement("provinsi_id");
+    const kota = getElement("kota_id");
+    const kecamatan = getElement("kecamatan_id");
+    const kelurahan = getElement("rajaongkir_lokasi_id");
+    const kodePos = getElement("kode_pos");
 
     const inputForm = {
-
         label: {
-            input: document.getElementById('label'),
-            borderField: document.getElementById('label'),
-            error: document.getElementById('label-error'),
+            input: getElement("label"),
+            error: getElement("label-error"),
 
-            validate: (v) => {
-
-                if (!v) {
-                    return 'Nama alamat tidak boleh kosong!';
+            validate: (value) => {
+                if (!value) {
+                    return "Nama alamat tidak boleh kosong!";
                 }
 
-                if (v.length < 2) {
-                    return 'Nama alamat minimal 2 karakter!';
+                if (value.length < 2) {
+                    return "Nama alamat minimal 2 karakter!";
                 }
 
-                if (v.length > 50) {
-                    return 'Nama alamat maksimal 50 karakter!';
+                if (value.length > 50) {
+                    return "Nama alamat maksimal 50 karakter!";
                 }
 
-                return '';
-            }
+                return "";
+            },
         },
 
         nama_penerima: {
-            input: document.getElementById('nama_penerima'),
-            borderField: document.getElementById('nama_penerima'),
-            error: document.getElementById('nama-penerima-error'),
+            input: getElement("nama_penerima"),
+            error: getElement("nama-penerima-error"),
 
-            validate: (v) => {
-
-                if (!v) {
-                    return 'Nama penerima tidak boleh kosong!';
+            validate: (value) => {
+                if (!value) {
+                    return "Nama penerima tidak boleh kosong!";
                 }
 
-                if (v.length < 3) {
-                    return 'Nama penerima minimal 3 karakter!';
+                if (value.length < 3) {
+                    return "Nama penerima minimal 3 karakter!";
                 }
 
-                if (v.length > 100) {
-                    return 'Nama penerima maksimal 100 karakter!';
+                if (value.length > 100) {
+                    return "Nama penerima maksimal 100 karakter!";
                 }
 
-                if (!/^[a-zA-Z\s.'-]+$/.test(v)) {
-                    return 'Nama penerima hanya boleh berisi huruf!';
+                if (!/^[a-zA-Z\s.'-]+$/.test(value)) {
+                    return "Nama penerima hanya boleh berisi huruf!";
                 }
 
-                return '';
-            }
+                return "";
+            },
         },
 
         no_telepon: {
-            input: document.getElementById('no_telepon'),
-            borderField: document.getElementById('no_telepon'),
-            error: document.getElementById('no-telepon-error'),
+            input: getElement("no_telepon"),
+            error: getElement("no-telepon-error"),
 
-            validate: (v) => {
+            validate: (value) => {
+                value = value.replace(/\D/g, "");
+                value = value.replace(/^0+/, "");
 
-                v = v.replace(/\D/g, '');
-                v = v.replace(/^0+/, '');
+                const input = getElement("no_telepon");
 
-                document.getElementById('no_telepon').value = v;
-
-                if (!v) {
-                    return 'Nomor telepon tidak boleh kosong!';
+                if (input && input.value !== value) {
+                    input.value = value;
                 }
 
-                if (!v.startsWith('8')) {
-                    return 'Nomor telepon harus diawali angka 8!';
+                if (!value) {
+                    return "Nomor telepon tidak boleh kosong!";
                 }
 
-                if (v.length < 9) {
-                    return 'Nomor telepon minimal 9 digit!';
+                if (!value.startsWith("8")) {
+                    return "Nomor telepon harus diawali angka 8!";
                 }
 
-                if (v.length > 14) {
-                    return 'Nomor telepon maksimal 14 digit!';
+                if (value.length < 9) {
+                    return "Nomor telepon minimal 9 digit!";
                 }
 
-                return '';
-            }
+                if (value.length > 14) {
+                    return "Nomor telepon maksimal 14 digit!";
+                }
+
+                return "";
+            },
         },
 
         kode_pos: {
-            input: document.getElementById('kode_pos'),
-            borderField: document.getElementById('kode_pos'),
-            error: document.getElementById('kode-pos-error'),
+            input: kodePos,
+            error: getElement("kode-pos-error"),
 
-            validate: (v) => {
+            validate: (value) => {
+                value = value.replace(/\D/g, "");
+                value = value.substring(0, 5);
 
-                v = v.replace(/\D/g, '');
-                v = v.substring(0, 5);
-
-                document.getElementById('kode_pos').value = v;
-
-                if (!v) {
-                    return 'Kode pos tidak boleh kosong!';
+                if (kodePos && kodePos.value !== value) {
+                    kodePos.value = value;
                 }
 
-                if (v.length !== 5) {
-                    return 'Kode pos harus terdiri dari 5 digit!';
+                if (!value) {
+                    return "Kode pos tidak boleh kosong!";
                 }
 
-                return '';
-            }
+                if (value.length !== 5) {
+                    return "Kode pos harus terdiri dari 5 digit!";
+                }
+
+                return "";
+            },
         },
 
         alamat_lengkap: {
-            input: document.getElementById('alamat_lengkap'),
-            borderField: document.getElementById('alamat_lengkap'),
-            error: document.getElementById('alamat-lengkap-error'),
+            input: getElement("alamat_lengkap"),
+            error: getElement("alamat-lengkap-error"),
 
-            validate: (v) => {
-
-                if (!v) {
-                    return 'Alamat lengkap tidak boleh kosong!';
+            validate: (value) => {
+                if (!value) {
+                    return "Alamat lengkap tidak boleh kosong!";
                 }
 
-                if (v.length < 10) {
-                    return 'Alamat lengkap minimal 10 karakter!';
+                if (value.length < 10) {
+                    return "Alamat lengkap minimal 10 karakter!";
                 }
 
-                if (v.length > 500) {
-                    return 'Alamat lengkap maksimal 500 karakter!';
+                if (value.length > 500) {
+                    return "Alamat lengkap maksimal 500 karakter!";
                 }
 
-                return '';
-            }
-        }
-
+                return "";
+            },
+        },
     };
 
-
     function validateField(field) {
-
         if (!field.input) {
             return true;
         }
@@ -146,108 +149,91 @@ document.addEventListener('DOMContentLoaded', () => {
         const value = field.input.value.trim();
         const message = field.validate(value);
 
-        field.borderField.classList.remove(
-            'border-red-400',
-            'border-green-400'
-        );
+        field.input.classList.remove("border-red-400", "border-green-400");
 
         if (message) {
-
-            field.borderField.classList.add('border-red-400');
+            field.input.classList.add("border-red-400");
 
             if (field.error) {
                 field.error.textContent = message;
-                field.error.classList.remove('hidden');
+                field.error.classList.remove("hidden");
             }
 
             return false;
         }
 
-        field.borderField.classList.add('border-green-400');
+        field.input.classList.add("border-green-400");
 
         if (field.error) {
-            field.error.textContent = '';
-            field.error.classList.add('hidden');
+            field.error.textContent = "";
+            field.error.classList.add("hidden");
         }
 
         return true;
     }
 
-
     function validateLocation() {
-
         let valid = true;
-
-        const provinsi = document.getElementById('provinsi_id');
-        const kota = document.getElementById('kota_id');
-        const kecamatan = document.getElementById('kecamatan_id');
 
         const locationFields = [
             {
                 input: provinsi,
-                error: document.getElementById('provinsi-error'),
-                message: 'Provinsi wajib dipilih!'
+                error: getElement("provinsi-error"),
+                message: "Provinsi wajib dipilih!",
             },
             {
                 input: kota,
-                error: document.getElementById('kota-error'),
-                message: 'Kota/Kabupaten wajib dipilih!'
+                error: getElement("kota-error"),
+                message: "Kota/Kabupaten wajib dipilih!",
             },
             {
                 input: kecamatan,
-                error: document.getElementById('kecamatan-error'),
-                message: 'Kecamatan wajib dipilih!'
-            }
+                error: getElement("kecamatan-error"),
+                message: "Kecamatan wajib dipilih!",
+            },
+            {
+                input: kelurahan,
+                error: getElement("kelurahan-error"),
+                message: "Kelurahan wajib dipilih!",
+            },
         ];
 
-        locationFields.forEach(field => {
-
+        locationFields.forEach((field) => {
             if (!field.input) {
                 return;
             }
 
-            field.input.classList.remove(
-                'border-red-400',
-                'border-green-400'
-            );
+            field.input.classList.remove("border-red-400", "border-green-400");
 
             if (!field.input.value) {
-
                 valid = false;
 
-                field.input.classList.add('border-red-400');
+                field.input.classList.add("border-red-400");
 
                 if (field.error) {
                     field.error.textContent = field.message;
-                    field.error.classList.remove('hidden');
+                    field.error.classList.remove("hidden");
                 }
-
             } else {
-
-                field.input.classList.add('border-green-400');
+                field.input.classList.add("border-green-400");
 
                 if (field.error) {
-                    field.error.textContent = '';
-                    field.error.classList.add('hidden');
+                    field.error.textContent = "";
+                    field.error.classList.add("hidden");
                 }
             }
-
         });
 
         return valid;
     }
 
-
     function validateForm() {
-
         let valid = true;
 
-        Object.values(inputForm).forEach(field => {
-
+        Object.values(inputForm).forEach((field) => {
             if (!validateField(field)) {
                 valid = false;
             }
-
         });
 
         if (!validateLocation()) {
@@ -256,83 +242,71 @@ document.addEventListener('DOMContentLoaded', () => {
 
         submitBtn.disabled = !valid;
 
-        if (valid) {
-
-            submitBtn.classList.remove(
-                'opacity-50',
-                'cursor-not-allowed'
-            );
-
-        } else {
-
-            submitBtn.classList.add(
-                'opacity-50',
-                'cursor-not-allowed'
-            );
-        }
+        submitBtn.classList.toggle("opacity-50", !valid);
+        submitBtn.classList.toggle("cursor-not-allowed", !valid);
 
         return valid;
     }
 
-
-    Object.values(inputForm).forEach(field => {
-
+    Object.values(inputForm).forEach((field) => {
         if (!field.input) {
             return;
         }
 
-        field.input.addEventListener('input', () => {
-            validateField(field);
+        field.input.addEventListener("input", () => {
             validateForm();
         });
 
-        field.input.addEventListener('blur', () => {
-            validateField(field);
+        field.input.addEventListener("blur", () => {
             validateForm();
         });
-
     });
 
-
-    const provinsi = document.getElementById('provinsi_id');
-    const kota = document.getElementById('kota_id');
-    const kecamatan = document.getElementById('kecamatan_id');
-
-    if (provinsi) {
-        provinsi.addEventListener('change', validateForm);
-    }
-
-    if (kota) {
-        kota.addEventListener('change', validateForm);
-    }
-
-    if (kecamatan) {
-        kecamatan.addEventListener('change', validateForm);
-    }
-
-
-    addressForm.addEventListener('submit', (event) => {
-
-        if (!validateForm()) {
-
-            event.preventDefault();
-
-            const firstError = Object.values(inputForm).find(field => {
-
-                return field.borderField &&
-                    field.borderField.classList.contains('border-red-400');
-
-            });
-
-            if (firstError) {
-                firstError.input.focus();
-            }
-
+    [provinsi, kota, kecamatan, kelurahan].forEach((select) => {
+        if (!select) {
+            return;
         }
 
+        select.addEventListener("change", () => {
+            validateForm();
+        });
     });
 
+    if (kodePos) {
+        kodePos.addEventListener("change", () => {
+            validateForm();
+        });
+    }
 
+    addressForm.addEventListener("submit", (event) => {
+        if (!validateForm()) {
+            event.preventDefault();
+
+            const firstInvalidField = Object.values(inputForm).find((field) => {
+                return (
+                    field.input &&
+                    field.input.classList.contains("border-red-400")
+                );
+            });
+
+            if (firstInvalidField) {
+                firstInvalidField.input.focus();
+                return;
+            }
+
+            const firstInvalidLocation = [
+                provinsi,
+                kota,
+                kecamatan,
+                kelurahan,
+            ].find((select) => {
+                return select && select.classList.contains("border-red-400");
+            });
+
+            if (firstInvalidLocation) {
+                firstInvalidLocation.focus();
+            }
+        }
+    });
     validateForm();
-
 });

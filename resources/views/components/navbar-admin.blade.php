@@ -77,39 +77,20 @@
 
                         <div class="p-2">
 
-                            <a href="#"
-                            class="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-orange-50">
+                            <a href="{{ route('admin.password.edit') }}"
+                                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-orange-50">
 
                                 <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-500 transition group-hover:bg-white">
-                                    <i class="fa-regular fa-user text-xs"></i>
+                                    <i class="fa-solid fa-key text-xs"></i>
                                 </span>
 
                                 <span class="flex-1">
                                     <span class="block text-xs font-bold text-[#3B2115]">
-                                        Profil Saya
+                                        Ganti Password
                                     </span>
+
                                     <span class="block text-[9px] text-[#A58E81]">
-                                        Kelola informasi akun
-                                    </span>
-                                </span>
-
-                                <i class="fa-solid fa-chevron-right text-[8px] text-[#C7B5AA]"></i>
-
-                            </a>
-
-                            <a href="#"
-                            class="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-orange-50">
-
-                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-500 transition group-hover:bg-white">
-                                    <i class="fa-solid fa-gear text-xs"></i>
-                                </span>
-
-                                <span class="flex-1">
-                                    <span class="block text-xs font-bold text-[#3B2115]">
-                                        Pengaturan
-                                    </span>
-                                    <span class="block text-[9px] text-[#A58E81]">
-                                        Pengaturan administrator
+                                        Ubah password akun administrator
                                     </span>
                                 </span>
 

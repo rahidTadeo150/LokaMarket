@@ -3,14 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Mail\VerifikasiPengajuanTokoMail;
-use App\Models\kecamatan;
 use App\Models\pending_pengajuan_toko;
 use App\Models\pengajuan_Toko;
 use App\Models\provinsi;
+use App\Models\rajaongkir_lokasi;
 use App\Models\toko;
 use App\Models\User;
 use App\Notifications\notificationLokaMarket;
-use App\Services\RajaOngkirService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -18,57 +17,45 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use RuntimeException;
 
 class tokoController extends Controller
 {
-    public function pilihanKodePos(kecamatan $kecamatan, RajaOngkirService $locationService)
-    {
-
-        try {
-            $lokasi = $locationService->search($kecamatan);
-
-            return response()->json([
-                'success' => true,
-                'data' => $lokasi,
-            ]);
-        } catch (RuntimeException $e) {
-            return response()->json([
-                'success' => false,
-                'message' => $e->getMessage(),
-                'data' => [],
-            ], 422);
-        } catch (\Throwable $e) {
-            Log::error('Pencarian lokasi Komerce gagal.', [
-                'kecamatan_id' => $kecamatan->id,
-                'error' => $e->getMessage(),
-            ]);
-
-            return response()->json([
-                'success' => false,
-                'message' => 'Terjadi kesalahan saat mencari lokasi.',
-                'data' => [],
-            ], 500);
-        }
-
-    }
-
     public function registerToko(Request $request)
     {
 
-        $request->validate([
+        $validated = $request->validate([
             'nama_toko' => 'required|string|max:255',
             'deskripsi' => 'required|string|min:10|max:500',
             'foto_profil' => 'required|image|mimes:jpg,jpeg,png|max:2048',
             'provinsi' => 'required|exists:provinsi,id',
             'kota' => 'required|exists:kota,id',
             'kecamatan' => 'required|exists:kecamatan,id',
-            'kode_pos' => 'required|string|digits:5',
+            'rajaongkir_lokasi_id' => 'required|integer|exists:rajaongkir_lokasi,id',
             'alamat_lengkap' => 'required|string|min:10|max:500',
             'no_telepon' => 'required|string|min:10|max:15',
             'foto_ktp' => 'required|image|mimes:jpg,jpeg,png|max:2048',
             'persetujuan' => 'required',
         ]);
+
+        $lokasi = rajaongkir_lokasi::where('id', $validated['rajaongkir_lokasi_id'])->where('kecamatan_id', $validated['kecamatan'])->first();
+
+        if (! $lokasi) {
+
+            return back()->withInput()
+                ->withErrors([
+                    'rajaongkir_lokasi_id' => 'Kelurahan yang dipilih tidak sesuai dengan kecamatan.',
+                ]);
+
+        }
+
+        if (empty($lokasi->postal_code)) {
+
+            return back()->withInput()
+                ->withErrors([
+                    'rajaongkir_lokasi_id' => 'Kode pos kelurahan belum tersedia.',
+                ]);
+
+        }
 
         $pending = pending_pengajuan_toko::where('user_id', Auth::id())->first();
 
@@ -87,12 +74,15 @@ class tokoController extends Controller
             if (! $pending->token_expired_at || $pending->token_expired_at->isPast()) {
 
                 if ($pending->foto_profil && Storage::disk('public')->exists($pending->foto_profil)) {
+
                     Storage::disk('public')->delete(
                         $pending->foto_profil
                     );
+
                 }
 
                 if ($pending->foto_ktp && Storage::disk('public')->exists($pending->foto_ktp)) {
+
                     Storage::disk('public')->delete(
                         $pending->foto_ktp
                     );
@@ -107,7 +97,8 @@ class tokoController extends Controller
 
         if ($pengajuanAktif) {
 
-            return back()->withInput()
+            return back()
+                ->withInput()
                 ->with(
                     'error',
                     'Anda masih memiliki pengajuan toko yang sedang diproses.'
@@ -115,7 +106,7 @@ class tokoController extends Controller
 
         }
 
-        $noTelp = preg_replace('/\D/', '', $request->no_telepon);
+        $noTelp = preg_replace('/\D/', '', $validated['no_telepon']);
 
         if (str_starts_with($noTelp, '0')) {
             $noTelp = '+62'.substr($noTelp, 1);
@@ -125,7 +116,7 @@ class tokoController extends Controller
             $noTelp = '+62'.$noTelp;
         }
 
-        $slug = Str::slug($request->nama_toko);
+        $slug = Str::slug($validated['nama_toko']);
 
         $slugAwal = $slug;
         $counter = 1;
@@ -138,48 +129,69 @@ class tokoController extends Controller
             $counter++;
         }
 
-        $fotoProfil = null;
+        $fotoProfil = $request->file('foto_profil')->store('pengajuan-toko/profil', 'public');
+        $fotoKtp = $request->file('foto_ktp')->store('pengajuan-toko/ktp', 'public');
 
-        if ($request->hasFile('foto_profil')) {
-            $fotoProfil = $request->file('foto_profil')
-                ->store('pengajuan-toko/profil', 'public');
+        try {
+
+            $token = Str::random(64);
+
+            $pending = pending_pengajuan_toko::create([
+                'user_id' => Auth::id(),
+                'nama_toko' => $validated['nama_toko'],
+                'slug' => $slug,
+                'deskripsi' => $validated['deskripsi'],
+                'foto_profil' => $fotoProfil,
+                'provinsi_id' => $validated['provinsi'],
+                'kota_id' => $validated['kota'],
+                'kecamatan_id' => $validated['kecamatan'],
+                'rajaongkir_lokasi_id' => $lokasi->id,
+                'kode_pos' => $lokasi->postal_code,
+                'alamat_lengkap' => Str::title(
+                    $validated['alamat_lengkap']
+                ),
+                'no_telepon' => $noTelp,
+                'foto_ktp' => $fotoKtp,
+                'token_verifikasi' => $token,
+                'token_expired_at' => now()->addMinutes(30),
+            ]);
+
+            Mail::to(Auth::user()->email)->send(
+                new VerifikasiPengajuanTokoMail($pending)
+            );
+
+        } catch (\Throwable $e) {
+
+            if ($fotoProfil) {
+                Storage::disk('public')->delete($fotoProfil);
+            }
+
+            if ($fotoKtp) {
+                Storage::disk('public')->delete($fotoKtp);
+            }
+
+            if (isset($pending) && $pending->exists) {
+                $pending->delete();
+            }
+
+            report($e);
+
+            return back()->withInput()
+                ->with(
+                    'error',
+                    'Gagal menyimpan pengajuan toko. Silakan coba kembali.'
+                );
         }
 
-        $fotoKtp = null;
-
-        if ($request->hasFile('foto_ktp')) {
-            $fotoKtp = $request->file('foto_ktp')
-                ->store('pengajuan-toko/ktp', 'public');
-        }
-
-        $token = Str::random(64);
-
-        $pending = pending_pengajuan_toko::create([
-            'user_id' => Auth::id(),
-            'nama_toko' => $request->nama_toko,
-            'slug' => $slug,
-            'deskripsi' => $request->deskripsi,
-            'foto_profil' => $fotoProfil,
-            'provinsi_id' => $request->provinsi,
-            'kota_id' => $request->kota,
-            'kecamatan_id' => $request->kecamatan,
-            'kode_pos' => $request->kode_pos,
-            'alamat_lengkap' => Str::title($request->alamat_lengkap),
-            'no_telepon' => $noTelp,
-            'foto_ktp' => $fotoKtp,
-            'token_verifikasi' => $token,
-            'token_expired_at' => now()->addMinutes(30),
-        ]);
-
-        Mail::to(Auth::user()->email)->send(
-            new VerifikasiPengajuanTokoMail($pending)
-        );
-
-        return redirect()->route('cust.formDaftarToko.notice', ['email' => Auth::user()->email])
+        return redirect()
+            ->route('cust.formDaftarToko.notice', [
+                'email' => Auth::user()->email,
+            ])
             ->with(
                 'success',
                 'Data Anda berhasil disimpan sementara. Silakan verifikasi email untuk melanjutkan pengajuan toko.'
             );
+
     }
 
     public function VerificationNotice(string $email)
@@ -192,10 +204,7 @@ class tokoController extends Controller
     public function verifikasiEmail(string $token)
     {
 
-        $pending = pending_pengajuan_toko::where(
-            'token_verifikasi',
-            $token
-        )->first();
+        $pending = pending_pengajuan_toko::where('token_verifikasi', $token)->first();
 
         if (! $pending) {
 
@@ -230,6 +239,7 @@ class tokoController extends Controller
             'provinsi_id' => $pending->provinsi_id,
             'kota_id' => $pending->kota_id,
             'kecamatan_id' => $pending->kecamatan_id,
+            'rajaongkir_lokasi_id' => $pending->rajaongkir_lokasi_id,
             'kode_pos' => $pending->kode_pos,
             'alamat_lengkap' => $pending->alamat_lengkap,
             'no_telepon' => $pending->no_telepon,
@@ -280,8 +290,7 @@ class tokoController extends Controller
 
         }
 
-        return redirect()
-            ->route('cust.formDaftarToko')
+        return redirect()->route('cust.formDaftarToko')
             ->with(
                 'success',
                 'Email berhasil diverifikasi. Pengajuan toko Anda sedang menunggu pemeriksaan admin.'
@@ -431,13 +440,14 @@ class tokoController extends Controller
     public function updateToko(Request $request)
     {
 
-        $request->validate([
+        $validated = $request->validate([
             'nama_toko' => 'required|string|min:3|max:100',
             'deskripsi' => 'required|string|min:10|max:500',
             'no_telepon' => 'required|string|max:15|min:10',
             'provinsi' => 'required|exists:provinsi,id',
             'kota' => 'required|exists:kota,id',
             'kecamatan' => 'required|exists:kecamatan,id',
+            'rajaongkir_lokasi_id' => 'required|integer|exists:rajaongkir_lokasi,id',
             'alamat' => 'required|string|min:10|max:500',
             'foto_profil' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
@@ -449,29 +459,50 @@ class tokoController extends Controller
 
         try {
 
+            $lokasi = rajaongkir_lokasi::where('id', $validated['rajaongkir_lokasi_id'])->where('kecamatan_id', $validated['kecamatan'])->first();
+
+            if (! $lokasi) {
+
+                throw ValidationException::withMessages([
+                    'rajaongkir_lokasi_id' => 'Kelurahan yang dipilih tidak sesuai dengan kecamatan.',
+                ]);
+
+            }
+
+            if (empty($lokasi->postal_code)) {
+
+                throw ValidationException::withMessages([
+                    'rajaongkir_lokasi_id' => 'Kode pos untuk kelurahan ini belum tersedia.',
+                ]);
+
+            }
+
             if ($request->hasFile('foto_profil')) {
-                $fotoBaru = $request->file('foto_profil')
-                    ->store('toko', 'public');
+
+                $fotoBaru = $request->file('foto_profil')->store('toko', 'public');
+
             }
 
-            $noTelepon = $request->no_telepon;
+            $noTelepon = preg_replace('/\D/', '', $validated['no_telepon']);
 
-            if ($noTelepon !== $toko->no_telepon) {
-                if (! str_starts_with($noTelepon, '+62')) {
-                    $noTelepon = '+62'.$noTelepon;
-                }
-            } else {
-                $noTelepon = $toko->no_telepon;
+            if (! str_starts_with($noTelepon, '62')) {
+                $noTelepon = ltrim($noTelepon, '0');
+
+                $noTelepon = '62'.$noTelepon;
             }
+
+            $noTelepon = '+'.$noTelepon;
 
             $toko->update([
-                'nama_toko' => $request->nama_toko,
-                'deskripsi' => $request->deskripsi,
+                'nama_toko' => $validated['nama_toko'],
+                'deskripsi' => $validated['deskripsi'],
                 'no_telepon' => $noTelepon,
-                'provinsi_id' => $request->provinsi,
-                'kota_id' => $request->kota,
-                'kecamatan_id' => $request->kecamatan,
-                'alamat' => $request->alamat,
+                'provinsi_id' => $validated['provinsi'],
+                'kota_id' => $validated['kota'],
+                'kecamatan_id' => $validated['kecamatan'],
+                'rajaongkir_lokasi_id' => $lokasi->id,
+                'kode_pos' => $lokasi->postal_code,
+                'alamat_lengkap' => $validated['alamat'],
                 'foto_profil' => $fotoBaru ?? $fotoLama,
             ]);
 
@@ -482,16 +513,29 @@ class tokoController extends Controller
             return redirect()->back()
                 ->with('success', 'Profil toko berhasil diperbarui.');
 
+        } catch (ValidationException $e) {
+
+            if ($fotoBaru) {
+
+                Storage::disk('public')->delete($fotoBaru);
+
+            }
+
+            throw $e;
         } catch (\Throwable $e) {
 
             if ($fotoBaru) {
+
                 Storage::disk('public')->delete($fotoBaru);
+
             }
 
             report($e);
 
-            return redirect()->back()->withInput()
+            return redirect()->back()
+                ->withInput()
                 ->with('error', 'Gagal memperbarui profil toko. Silakan coba kembali.');
+
         }
     }
 

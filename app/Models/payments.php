@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class payments extends Model
 {
+    use HasFactory;
+
     protected $table = 'payments';
 
     protected $fillable = [
@@ -16,10 +19,12 @@ class payments extends Model
         'jumlah',
     ];
 
+    protected $casts = [
+        'jumlah' => 'decimal:2',
+    ];
+
     public function pesanan()
     {
-
-        return $this->belongsTo(Pesanan::class, 'pesanan_id');
-        
+        return $this->belongsTo(pesanan::class, 'pesanan_id');
     }
 }

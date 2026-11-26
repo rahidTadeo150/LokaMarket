@@ -23,6 +23,7 @@ use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/rajaongkir/test-connection', [ongkirController::class, 'testConnection'])->name('ongkir.testConnection');
+Route::get('/ongkir/pilihan-kode-pos', [ongkirController::class, 'pilihanKodePos'])->name('ongkir.pilihanKodePos');
 
 Route::get('/register/verify', [AuthController::class, 'verificationNotice'])->name('verification.notice');
 Route::get('/register/verify/{token}', [AuthController::class, 'verifyRegistration'])->name('verification.verify');
@@ -102,6 +103,7 @@ Route::middleware(['auth', 'role:customer,pemilik_toko'])->group(function () {
     Route::post('/pesanan/{nomor_pesanan}/selesai', [pesananController::class, 'pesananSelesai'])->name('cust.pesanan.selesai');
 
     Route::get('/checkout', [UserController::class, 'checkoutPage'])->name('cust.checkout');
+    Route::post('/checkout/hitung-ongkir', [ongkirController::class, 'hitungOngkir'])->name('checkout.hitungOngkir');
     Route::post('/checkout/beli-sekarang', [CheckoutController::class, 'beliSekarang'])->name('cust.checkout.beliSekarang');
     Route::get('/checkout/instan', [CheckoutController::class, 'checkoutLangsung'])->name('cust.checkout.langsung');
 
@@ -148,6 +150,8 @@ Route::middleware(['auth', 'role:pemilik_toko'])->group(function () {
         Route::get('/laporan', [sellerController::class, 'laporanToko'])->name('seller.laporan');
 
         Route::get('/saldo-saya', [SaldoController::class, 'saldoSayaPage'])->name('seller.balance');
+        Route::post('/saldo-saya/withdraw', [SaldoController::class, 'ajukanWithdraw'])->name('seller.balance.withdraw');
+        Route::get('/withdraw-saya', [SaldoController::class, 'withdrawSayaPage'])->name('seller.withdraw');
 
         Route::post('/saldo-saya/tambah-rekening', [rekeningSellerController::class, 'storeRekening'])->name('seller.balance.addRekening');
         Route::post('/saldo/rekening/{id}/utama', [rekeningSellerController::class, 'setRekeningUtama'])->name('seller.balance.setUtama');
@@ -182,9 +186,25 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/notifikasi-admin/{id}', [notificationController::class, 'delete'])->name('admin.notifikasi.delete');
     Route::delete('/notifikasi-admin', [notificationController::class, 'deleteAll'])->name('admin.notifikasi.deleteAll');
 
+    Route::get('/ganti-password', [adminController::class, 'gantiPassword'])->name('admin.password.edit');
+    Route::post('/ganti-password/kirim-kode', [adminController::class, 'kirimKodeVerifikasi'])->name('admin.password.sendOtp');
+    Route::post('/ganti-password/verifikasi', [adminController::class, 'verifikasiKode'])->name('admin.password.verifyOtp');
+
+    Route::get('/reset-password', [adminController::class, 'resetPasswordPage'])->name('admin.password.reset');
+    Route::get('/reset-password', [adminController::class, 'resetPasswordPage'])->name('admin.password.reset');
+    Route::post('/reset-password/kirim-otp', [adminController::class, 'kirimOtpResetPassword'])->name('admin.password.reset.sendOtp');
+    Route::post('/reset-password/verifikasi-otp', [adminController::class, 'verifikasiOtpResetPassword'])->name('admin.password.reset.verifyOtp');
+
     Route::get('/dashboard-admin', [adminController::class, 'dashboardAdmin'])->name('admin.dashboard');
     Route::get('/pengguna', [adminController::class, 'penggunaPage'])->name('admin.pengguna');
+
+    Route::get('/statistik', [adminController::class, 'statistikAdminPage'])->name('admin.statistik');
+
     Route::get('/withdraw', [adminController::class, 'withdrawPage'])->name('admin.withdraw');
+    Route::get('/withdraw/{id}', [adminController::class, 'detailWithdraw'])->name('admin.withdraw.detail');
+    Route::post('/withdraw/{id}/setujui', [adminController::class, 'approveWithdraw'])->name('admin.withdraw.approve');
+    Route::post('/withdraw/{id}/tolak', [adminController::class, 'declineWithdraw'])->name('admin.withdraw.decline');
+    Route::post('/withdraw/{id}/selesaikan', [adminController::class, 'selesaikanWithdraw'])->name('admin.withdraw.selesaikan');
 
     Route::get('/pengajuan-return', [returnController::class, 'pengajuanReturnPage'])->name('admin.pengajuanReturn');
 

@@ -377,7 +377,14 @@
 
                             </div>
                             
-                            <x-dropdown-alamat :provinsi="$provinsi" :selectedProvinsi="$toko->provinsi_id" :selectedKota="$toko->kota_id" :selectedKecamatan="$toko->kecamatan_id"/>
+                            <x-dropdown-alamat
+                                :provinsi="$provinsi"
+                                :selectedProvinsi="old('provinsi_id', $toko->provinsi_id)"
+                                :selectedKota="old('kota_id', $toko->kota_id)"
+                                :selectedKecamatan="old('kecamatan_id', $toko->kecamatan_id)"
+                                :selectedRajaongkirLokasi="old('rajaongkir_lokasi_id', $toko->rajaongkir_lokasi_id)"
+                                :selectedKodePos="old('kode_pos', $toko->kode_pos)"
+                            />
 
                             <div>
 
@@ -393,7 +400,7 @@
                                     required
                                     placeholder="Nama jalan, nomor rumah, desa/kelurahan, kecamatan, kota..."
                                     class="w-full resize-y rounded-xl border border-[#EAD8C8] px-4 py-3 text-sm leading-6 text-[#3B2115] outline-none transition placeholder:text-[#B8A79B] focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                >{{ old('alamat', $toko->alamat) }}</textarea>
+                                >{{ old('alamat', $toko->alamat_lengkap) }}</textarea>
 
                                 <p id="alamat-error" class="mt-2 hidden text-xs text-red-600"></p>
 

@@ -18,10 +18,12 @@ return new class extends Migration
             $table->unsignedBigInteger('provinsi_id');
             $table->unsignedBigInteger('kota_id');
             $table->unsignedBigInteger('kecamatan_id');
-            $table->string('kode_pos', 5);
+            $table->foreignId('rajaongkir_lokasi_id')->nullable()->constrained('rajaongkir_lokasi')->nullOnDelete();
+            $table->string('kode_pos', 10)->nullable();
             $table->text('alamat_lengkap');
             $table->boolean('is_default')->default(false);
             $table->timestamps();
+
         });
     }
 

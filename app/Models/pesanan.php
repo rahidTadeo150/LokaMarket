@@ -38,6 +38,7 @@ class pesanan extends Model
         'total_pembayaran' => 'decimal:2',
         'dibayar_at' => 'datetime',
         'selesai_at' => 'datetime',
+        'dikirim_at' => 'datetime',
     ];
 
     public function user()
@@ -86,6 +87,6 @@ class pesanan extends Model
     {
 
         return $this->hasMany(pesanan_toko::class, 'pesanan_id');
-        
+
     }
 }

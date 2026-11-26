@@ -11,7 +11,6 @@ return new class extends Migration
      */
     public function up(): void
     {
-
         Schema::create('rajaongkir_lokasi', function (Blueprint $table) {
             $table->id();
             $table->foreignId('kecamatan_id')->constrained('kecamatan')->cascadeOnDelete();
@@ -24,7 +23,6 @@ return new class extends Migration
             $table->timestamps();
             $table->index(['kecamatan_id', 'postal_code']);
         });
-
     }
 
     /**

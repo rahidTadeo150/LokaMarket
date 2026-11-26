@@ -39,3 +39,7 @@ import "./pages/pengajuan-return-admin";
 import "./pages/saldo-saya";
 import "./pages/rating-produk";
 import "./pages/pengajuan-toko";
+import "./pages/statistik";
+import "./pages/ganti-password";
+import "./pages/withdraw-saya";
+import "./pages/reset-password";

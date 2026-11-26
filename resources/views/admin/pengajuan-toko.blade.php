@@ -7,36 +7,39 @@
 
 @section('content')
 
-    <div class="mb-7">
+    <section class="relative mb-7 overflow-hidden rounded-3xl bg-gradient-to-br from-[#F97316] via-[#EA580C] to-[#C2410C] p-6 text-white shadow-sm sm:p-8">
 
-        <p class="text-xs font-semibold tracking-wide text-[#A58E81]">
-            LOKAMARKET ADMIN
-        </p>
+        <div class="relative z-10 max-w-2xl">
 
-        <div class="mt-1 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-
-            <div>
-
-                <p class="text-2xl font-extrabold text-[#3B2115]">
-                    Pengajuan Toko
-                </p>
-
-                <p class="mt-1 text-sm text-[#8D776A]">
-                    Periksa, tinjau, dan kelola pengajuan toko dari calon penjual.
-                </p>
-
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/15">
+                <i class="fa-solid fa-store text-xl"></i>
             </div>
 
-            <div class="inline-flex w-fit items-center gap-2 rounded-xl border border-orange-100 bg-white px-3 py-2">
-                <i class="fa-solid fa-store text-sm text-[#FF6B00]"></i>
-                <span class="text-xs font-bold text-[#72594B]">
-                    Total {{ $pengajuanToko->total() }} Toko
-                </span>
-            </div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-100">
+                LokaMarket Administration
+            </p>
+
+            <h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                Pengajuan Toko
+            </h1>
+
+            <p class="mt-2 max-w-xl text-xs leading-6 text-orange-50 sm:text-sm">
+                Periksa, tinjau, dan kelola pengajuan pembukaan toko dari calon penjual.
+                Pastikan setiap pengajuan telah memenuhi persyaratan sebelum memberikan
+                persetujuan atau penolakan.
+            </p>
 
         </div>
 
-    </div>
+        <div class="pointer-events-none absolute -right-8 -top-12 h-64 w-64 rounded-full border-[35px] border-white/10"></div>
+
+        <div class="pointer-events-none absolute -bottom-24 right-32 h-56 w-56 rounded-full bg-white/10 blur-2xl"></div>
+
+        <div class="pointer-events-none absolute bottom-5 right-6 hidden text-7xl text-white/10 sm:block">
+            <i class="fa-solid fa-shop"></i>
+        </div>
+
+    </section>
 
     <x-alert-session />
 

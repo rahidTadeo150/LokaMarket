@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('pengajuan_toko', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id') ->constrained('users')->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('nama_toko');
             $table->string('slug')->unique();
             $table->text('deskripsi')->nullable();
@@ -21,6 +21,7 @@ return new class extends Migration
             $table->foreignId('provinsi_id')->constrained('provinsi')->restrictOnDelete();
             $table->foreignId('kota_id')->constrained('kota')->restrictOnDelete();
             $table->foreignId('kecamatan_id')->constrained('kecamatan')->restrictOnDelete();
+            $table->foreignId('rajaongkir_lokasi_id')->nullable()->constrained('rajaongkir_lokasi')->nullOnDelete();
             $table->string('kode_pos', 5);
             $table->text('alamat_lengkap');
             $table->string('no_telepon', 20);
@@ -32,7 +33,7 @@ return new class extends Migration
             $table->enum('status', [
                 'pending',
                 'approved',
-                'rejected'
+                'rejected',
             ])->default('pending');
 
             $table->text('alasan_reject')->nullable();

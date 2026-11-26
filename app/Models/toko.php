@@ -6,8 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class toko extends Model
 {
-
-    protected $table = "toko";
+    protected $table = 'toko';
 
     protected $fillable = [
         'user_id',
@@ -20,7 +19,8 @@ class toko extends Model
         'provinsi_id',
         'kota_id',
         'kecamatan_id',
-        'rajaongkir_origin_id',
+        'rajaongkir_lokasi_id',
+        'kode_pos',
     ];
 
     public function user()
@@ -61,15 +61,21 @@ class toko extends Model
     public function saldoPenjual()
     {
 
-        return $this->hasOne(SaldoPenjual::class, 'toko_id');
+        return $this->hasOne(saldo_penjual::class, 'toko_id');
 
     }
 
     public function rekeningPenjual()
     {
 
-        return $this->hasMany(RekeningPenjual::class, 'toko_id');
+        return $this->hasMany(Rekening_penjual::class, 'toko_id');
 
     }
 
+    public function lokasiRajaOngkir()
+    {
+
+        return $this->belongsTo(rajaongkir_lokasi::class, 'rajaongkir_lokasi_id');
+
+    }
 }

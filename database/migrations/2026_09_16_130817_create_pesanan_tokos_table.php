@@ -28,6 +28,13 @@ return new class extends Migration
                 ['pesanan_id', 'toko_id'],
                 'pesanan_toko_unique'
             );
+            $table->string('kurir', 30)->nullable();
+            $table->string('layanan', 50)->nullable();
+            $table->string('deskripsi_layanan')->nullable();
+            $table->string('estimasi', 50)->nullable();
+            $table->unsignedInteger('berat_gram')->default(0);
+            $table->foreignId('cache_tarif_ongkir_id')->nullable()->constrained('cache_tarif_ongkir')->nullOnDelete();
+            $table->string('sumber_tarif', 30)->nullable();
             $table->index(['toko_id', 'status']);
         });
     }

@@ -278,29 +278,7 @@
 
                 <div class="grid gap-5 p-5 sm:p-6">
 
-                    <x-dropdown-alamat :provinsi="$provinsi" :selectedProvinsi="$alamat->provinsi_id" :selectedKota="$alamat->kota_id" :selectedKecamatan="$alamat->kecamatan_id"/>
-
-                    <div>
-
-                        <label for="kode_pos"
-                            class="mb-2 block text-xs font-bold text-[#3B2115]">
-                            Kode Pos
-                            <span class="text-orange-500">*</span>
-                        </label>
-
-                        <input type="text"
-                            id="kode_pos"
-                            name="kode_pos"
-                            value="{{ old('kode_pos', $alamat->kode_pos) }}"
-                            maxlength="5"
-                            inputmode="numeric"
-                            placeholder="Contoh: 68121"
-                            class="w-full max-w-xs rounded-xl border border-orange-100 bg-[#FFFCF9] px-4 py-3 text-sm text-[#3B2115] outline-none transition placeholder:text-[#C8B5A8] focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
-
-                        <p id="kode-pos-error"
-                        class="mt-2 hidden text-xs font-medium text-red-500"></p>
-
-                    </div>
+                    <x-dropdown-alamat :provinsi="$provinsi" :selectedProvinsi="old('provinsi', $alamat->provinsi_id)" :selectedKota="old('kota', $alamat->kota_id)" :selectedKecamatan="old('kecamatan', $alamat->kecamatan_id)" :selectedRajaongkirLokasi="old('rajaongkir_lokasi_id', $alamat->rajaongkir_lokasi_id)" :selectedKodePos="old('kode_pos', $alamat->kode_pos)"/>
 
                 </div>
 

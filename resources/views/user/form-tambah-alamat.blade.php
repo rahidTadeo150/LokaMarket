@@ -267,22 +267,6 @@
 
                         <x-dropdown-alamat :provinsi="$provinsi" :selectedProvinsi="old('provinsi_id')" :selectedKota="old('kota_id')" :selectedKecamatan="old('kecamatan_id')" />
 
-                        <div>
-
-                            <label for="kode_pos" class="mb-2 block text-xs font-bold text-[#3B2115]">
-                                Kode Pos
-                                <span class="text-orange-500">*</span>
-                            </label>
-
-                            <input type="text" id="kode_pos" 
-                                name="kode_pos" 
-                                maxlength="5" 
-                                inputmode="numeric" 
-                                placeholder="Contoh: 68121"
-                                autocomplete="off"
-                                class="w-full max-w-xs rounded-xl border border-orange-100 bg-[#FFFCF9] px-4 py-3 text-sm text-[#3B2115] outline-none transition placeholder:text-[#C8B5A8] focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
-                            <p id="kode-pos-error" class="mt-2 hidden text-xs font-medium text-red-500"></p>
-                        </div>
 
                     </div>
 

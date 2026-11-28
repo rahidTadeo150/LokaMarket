@@ -489,13 +489,6 @@ class ProductController extends Controller
 
     }
 
-    public function detailTokoPage(Request $request)
-    {
-
-        return view('user.detail-toko');
-
-    }
-
     public function kategoriPage(Request $request)
     {
 

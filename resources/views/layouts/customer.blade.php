@@ -17,6 +17,7 @@
     @yield('content')
     <x-footer></x-footer>
     @stack('scripts')
+    <x-custom-alert-confirmation/>
     
 </body>
 </html>

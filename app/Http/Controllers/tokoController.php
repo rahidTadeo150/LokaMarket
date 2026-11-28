@@ -627,4 +627,35 @@ class tokoController extends Controller
             ->with('success', 'Akses toko berhasil dikunci.');
 
     }
+
+    public function detailTokoPage(Request $request, $slug)
+    {
+        $toko = toko::with([
+            'user',
+            'provinsi',
+            'kota',
+            'kecamatan',
+        ])
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        $produkAktif = $toko->produk()
+            ->where('is_active', true);
+
+        $jumlahProduk = (clone $produkAktif)->count();
+
+        $totalStok = (clone $produkAktif)->sum('stok');
+
+        $produk = (clone $produkAktif)
+            ->with('kategori')
+            ->latest()
+            ->paginate(12);
+
+        return view('user.detail-toko', compact(
+            'toko',
+            'produk',
+            'jumlahProduk',
+            'totalStok'
+        ));
+    }
 }

@@ -78,4 +78,11 @@ class toko extends Model
         return $this->belongsTo(rajaongkir_lokasi::class, 'rajaongkir_lokasi_id');
 
     }
+
+    public function chats()
+    {
+
+        return $this->hasMany(chats::class, 'toko_id');
+
+    }
 }

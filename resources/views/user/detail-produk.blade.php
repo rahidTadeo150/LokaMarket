@@ -773,7 +773,7 @@
 
                             </div>
 
-                            <a href="{{ route('cust.detailToko', ['toko' => $produk->toko->slug]) }}"
+                            <a href="{{ route('cust.detailToko', ['slug' => $produk->toko->slug]) }}"
                             class="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 text-xs font-bold text-white shadow-md shadow-orange-100 transition hover:brightness-105">
 
                                 <i class="fa-solid fa-store"></i>
@@ -880,7 +880,7 @@
                     </p>
                 </div>
 
-                <a href="{{ route('cust.detailToko', ['toko' => $produk->toko->slug]) }}"
+                <a href="{{ route('cust.detailToko', ['slug' => $produk->toko->slug]) }}"
                    class="text-xs font-bold text-orange-600 transition hover:text-orange-700">
                     Lihat semua produk
                     <i class="fa-solid fa-arrow-right ml-1"></i>

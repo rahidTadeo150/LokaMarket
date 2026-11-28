@@ -25,6 +25,8 @@
 
     </div>
 
+    <x-custom-alert-confirmation/>
+
 </body>
 
 </html>

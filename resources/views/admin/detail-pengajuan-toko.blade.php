@@ -10,14 +10,16 @@
 
         <div class="mb-7">
 
-            <button type="button"
-                    id="backButton"
-                    class="group mb-5 inline-flex items-center gap-2 text-xs font-semibold text-[#8D776A] transition hover:text-orange-600">
+            <a href="{{ route('admin.pengajuanToko') }}"
+            id="backButton"
+            class="group mb-5 inline-flex items-center gap-2 text-xs font-semibold text-[#8D776A] transition hover:text-orange-600">
+
                 <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-orange-100 bg-white shadow-sm transition group-hover:border-orange-200 group-hover:bg-orange-50">
                     <i class="fa-solid fa-arrow-left text-[10px]"></i>
                 </span>
+
                 Kembali ke Pengajuan
-            </button>
+            </a>
 
             <x-alert-session/>
 

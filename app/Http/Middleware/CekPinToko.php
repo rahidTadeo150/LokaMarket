@@ -6,10 +6,12 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class CekPinToko {
+class CekPinToko
+{
     public function handle(Request $request, Closure $next): Response
     {
-         if (! $request->user()) {
+
+        if (! $request->user()) {
             return redirect()->route('cust.login');
         }
 

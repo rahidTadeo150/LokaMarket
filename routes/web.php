@@ -3,6 +3,7 @@
 use App\Http\Controllers\adminController;
 use App\Http\Controllers\alamatController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\chatController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\keranjangController;
 use App\Http\Controllers\notificationController;
@@ -69,6 +70,11 @@ Route::middleware(['auth', 'role:customer,pemilik_toko'])->group(function () {
 
     Route::get('/rajaongkir/kecamatan/{kecamatan}/mapping', [ongkirController::class, 'mappingRajaOngkir'])->name('ongkir.mapping');
 
+    Route::get('/chat', [chatController::class, 'daftarCustomer'])->name('cust.chat.index');
+    Route::get('/chat/toko/{tokoId}', [chatController::class, 'mulaiChat'])->name('cust.chat.mulai');
+    Route::get('/chat/{chatsId}', [chatController::class, 'ruangCustomer'])->name('cust.chat.ruang');
+    Route::post('/chat/{chatsId}/kirim', [chatController::class, 'kirimPesan'])->name('cust.chat.kirim');
+
     Route::get('/notifikasi-cust', [notificationController::class, 'index'])->name('cust.notifikasi.index');
     Route::get('/notifikasi-cust/{id}/baca', [notificationController::class, 'read'])->name('cust.notifikasi.read');
     Route::post('/notifikasi-cust/baca-semua', [notificationController::class, 'readAll'])->name('cust.notifikasi.readAll');
@@ -117,7 +123,7 @@ Route::middleware(['auth', 'role:customer,pemilik_toko'])->group(function () {
     Route::get('checkout/invoice', [UserController::class, 'invoicePage'])->name('cust.invoice');
 
     Route::get('/detail-produk/{produk}', [ProductController::class, 'detailProdukPage'])->name('cust.detailProduk');
-    Route::get('/detail-toko', [ProductController::class, 'detailTokoPage'])->name('cust.detailToko');
+    Route::get('/detail-toko/{slug}', [tokoController::class, 'detailTokoPage'])->name('cust.detailToko');
 
     Route::get('/pilih-alamat', [UserController::class, 'pilihAlamat'])->name('cust.pilihAlamat');
     Route::get('/tambah-alamat', [UserController::class, 'formAlamat'])->name('cust.formTambahAlamat');
@@ -139,6 +145,10 @@ Route::middleware(['auth', 'role:pemilik_toko'])->group(function () {
     Route::middleware('cekPinToko')->group(function () {
 
         Route::post('/toko/logout', [tokoController::class, 'lockToko'])->name('seller.logoutToko');
+
+        Route::get('/seller/chat', [chatController::class, 'daftarSeller'])->name('seller.chat.index');
+        Route::get('/seller/chat/{chatsId}', [chatController::class, 'ruangSeller'])->name('seller.chat.ruang');
+        Route::post('/seller/chat/{chatsId}/kirim', [chatController::class, 'kirimPesan'])->name('seller.chat.kirim');
 
         Route::get('/notifikasi-seller', [notificationController::class, 'index'])->name('seller.notifikasi.index');
         Route::get('/notifikasi-seller/{id}/baca', [notificationController::class, 'read'])->name('seller.notifikasi.read');

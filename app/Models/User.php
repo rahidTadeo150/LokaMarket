@@ -75,4 +75,18 @@ class User extends Authenticatable
         return $this->hasMany(alamat_pengguna::class, 'user_id');
 
     }
+
+    public function percakapanCustomer()
+    {
+
+        return $this->hasMany(chats::class, 'customer_id');
+
+    }
+
+    public function pesanChat()
+    {
+
+        return $this->hasMany(pesan_chat::class, 'sender_id');
+
+    }
 }

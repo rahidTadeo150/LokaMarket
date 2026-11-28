@@ -29,6 +29,7 @@ class pesanan extends Model
         'snap_token',
         'payment_method',
         'dibayar_at',
+        'dikirim_at',
         'selesai_at',
     ];
 

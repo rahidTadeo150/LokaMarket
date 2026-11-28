@@ -19,7 +19,7 @@ class SelesaikanPesananOtomatis extends Command
     {
         $batasWaktu = now()->subDays(30);
 
-        pesanan::where('status', 'diantar')
+        pesanan::where('status', 'dikirim')
             ->whereNotNull('dikirim_at')
             ->where('dikirim_at', '<=', $batasWaktu)
             ->select('id')
@@ -36,9 +36,9 @@ class SelesaikanPesananOtomatis extends Command
                             }
 
                             if (
-                                $pesanan->status !== 'diantar' ||
+                                $pesanan->status !== 'dikirim' ||
                                 ! $pesanan->dikirim_at ||
-                                $pesanan->dikirim_at->gt(now()->subMinutes(30))
+                                $pesanan->dikirim_at->gt(now()->subDays(30))
                             ) {
                                 return;
                             }

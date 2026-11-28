@@ -13,5 +13,6 @@
 <body>
     <x-navbar-seller></x-navbar-seller>
     @yield('content')
+    <x-custom-alert-confirmation/>
 </body>
 </html>

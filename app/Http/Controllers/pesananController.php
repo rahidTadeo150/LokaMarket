@@ -217,10 +217,7 @@ class pesananController extends Controller
 
             DB::transaction(function () use ($nomor_pesanan, $saldoService) {
 
-                $pesanan = pesanan::where('nomor_pesanan', $nomor_pesanan)
-                    ->where('user_id', Auth::id())
-                    ->lockForUpdate()
-                    ->firstOrFail();
+                $pesanan = pesanan::where('nomor_pesanan', $nomor_pesanan)->where('user_id', Auth::id())->lockForUpdate()->firstOrFail();
 
                 if (! in_array($pesanan->status, ['diantar', 'dikirim'], true)) {
                     throw new \RuntimeException(
@@ -231,25 +228,46 @@ class pesananController extends Controller
                 $pesanan->status = 'selesai';
                 $pesanan->save();
 
-                pesanan_toko::where('pesanan_id', $pesanan->id)
-                    ->whereIn('status', ['diantar', 'dikirim'])
-                    ->update([
-                        'status' => 'selesai',
-                        'updated_at' => now(),
+                pesanan_toko::where('pesanan_id', $pesanan->id)->whereIn('status', ['diantar', 'dikirim'])->update([
+                    'status' => 'selesai',
+                    'updated_at' => now(),
+                ]);
+
+                $pesanan->load([
+                    'detail.produk',
+                    'detail.ulasan',
+                ]);
+
+                foreach ($pesanan->detail as $detail) {
+
+                    if ($detail->ulasan) {
+                        continue;
+                    }
+
+                    $detail->ulasan()->create([
+                        'user_id' => Auth::id(),
+                        'produk_id' => $detail->produk_id,
+                        'detail_pesanan_id' => $detail->id,
+                        'rating' => 4,
+                        'ulasan' => '',
+                        'tag_ulasan' => null,
                     ]);
+                }
 
                 $saldoService->lepaskanSaldoPesanan($pesanan);
+
             }, 3);
 
             return back()->with(
                 'success',
-                'Pesanan selesai, jangan lupa belanja di Lokamarket lagi. Happy Shipping!'
+                'Pesanan berhasil diselesaikan. Terima kasih sudah berbelanja di LokaMarket!'
             );
 
         } catch (\RuntimeException $e) {
-            return back()->with('error', $e->getMessage());
-        }
 
+            return back()->with('error', $e->getMessage());
+
+        }
     }
 
     public function cancelPesanan(Request $request, string $nomor_pesanan)

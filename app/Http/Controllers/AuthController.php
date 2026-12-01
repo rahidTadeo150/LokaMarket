@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 class AuthController extends Controller
@@ -156,7 +157,7 @@ class AuthController extends Controller
 
     public function registerCustomer(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'username' => 'required|string|max:255',
             'nama' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
@@ -164,8 +165,25 @@ class AuthController extends Controller
             'password' => 'required|min:8',
             'konfirmasi_password' => 'required|same:password',
         ], [
-            'email.unique' => 'Email ini sudah digunakan. Silakan gunakan email lain',
+            'email.unique' => 'Email ini sudah digunakan. Silakan gunakan email lain.',
         ]);
+
+        if ($validator->fails()) {
+
+            if (
+                $request->filled('email') &&
+                $validator->errors()->has('email') &&
+                User::where('email', $request->email)->exists()
+            ) {
+                return redirect()->back()
+                    ->withInput($request->except('password', 'konfirmasi_password'))
+                    ->with('error', 'Email ini sudah digunakan. Silakan gunakan email lain.');
+            }
+
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput($request->except('password', 'konfirmasi_password'));
+        }
 
         $nama = Str::title(strtolower(trim($request->nama)));
 

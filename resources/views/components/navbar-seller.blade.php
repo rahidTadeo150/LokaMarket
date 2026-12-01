@@ -27,6 +27,12 @@
                 @endif
             </a>
 
+            <a href="{{ route('seller.chat.index') }}"
+                class="flex items-center gap-2 rounded-xl px-4 py-2 text-xs transition duration-200 {{ request()->routeIs('seller.chat.*') ? 'bg-[#E85D04] text-white font-bold shadow-sm' : 'font-semibold text-[#72594B] hover:bg-[#FFF3E5] hover:text-[#E85D04]' }}">
+                <i class="fa-solid fa-comments w-4"></i>
+                Chat
+            </a>
+
             <a href="{{ route('seller.produk') }}"
                 class="flex items-center gap-2 rounded-xl px-4 py-2 text-xs transition duration-200 {{ request()->routeIs('seller.produk*') ? 'bg-[#E85D04] text-white font-bold shadow-sm shadow-orange-200' : 'font-semibold text-[#72594B] hover:bg-[#FFF3E5] hover:text-[#E85D04]' }}">
                 <i class="fa-solid fa-box text-[11px]"></i>
@@ -233,6 +239,12 @@
                         {{ $jumlahPesananSeller > 99 ? '99+' : $jumlahPesananSeller }}
                     </span>
                 @endif
+            </a>
+
+            <a href="{{ route('seller.chat.index') }}"
+                class="flex items-center gap-3 rounded-xl px-4 py-3 text-xs transition duration-200 {{ request()->routeIs('seller.chat.*') ? 'bg-[#E85D04] text-white font-bold shadow-sm' : 'font-semibold text-[#72594B] hover:bg-[#FFF3E5] hover:text-[#E85D04]' }}">
+                <i class="fa-solid fa-comments w-4"></i>
+                Chat
             </a>
 
             <a href="{{ route('seller.produk') }}"

@@ -129,7 +129,7 @@ class chatController extends Controller
                 'dibaca_pada' => now(),
             ]);
 
-        return view('chat.ruang', compact('chats'));
+        return view('chats.chat-space', compact('chats'));
     }
 
     // =========================================
@@ -138,12 +138,8 @@ class chatController extends Controller
 
     public function kirimPesan(Request $request, $chatsId)
     {
-        $request->validate([
-            'isi_pesan' => [
-                'required',
-                'string',
-                'max:5000',
-            ],
+        $validated = $request->validate([
+            'isi_pesan' => 'required|string|max:5000',
         ], [
             'isi_pesan.required' => 'Pesan tidak boleh kosong.',
             'isi_pesan.max' => 'Pesan maksimal 5000 karakter.',
@@ -151,14 +147,13 @@ class chatController extends Controller
 
         $user = Auth::user();
 
-        $chats = chats::with('toko')
-            ->findOrFail($chatsId);
+        $chats = chats::with('toko')->findOrFail($chatsId);
 
         $aksesDiizinkan = false;
 
         if (
             $user->role === 'customer' &&
-            $chats->customer_id === $user->id
+            $chats->customer_id == $user->id
         ) {
             $aksesDiizinkan = true;
         }
@@ -166,22 +161,27 @@ class chatController extends Controller
         if (
             $user->role === 'pemilik_toko' &&
             $chats->toko &&
-            $chats->toko->user_id === $user->id
+            $chats->toko->user_id == $user->id
         ) {
             $aksesDiizinkan = true;
         }
 
-        abort_unless($aksesDiizinkan, 403);
+        abort_unless($aksesDiizinkan, 403, 'Anda tidak memiliki akses ke percakapan ini.');
 
-        $pesan = DB::transaction(function () use (
-            $request,
-            $chats,
-            $user
-        ) {
+        $isiPesan = trim($validated['isi_pesan']);
+
+        if ($isiPesan === '') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Pesan tidak boleh kosong.',
+            ], 422);
+        }
+
+        $pesan = DB::transaction(function () use ($chats, $user, $isiPesan) {
             $pesan = pesan_chat::create([
                 'chats_id' => $chats->id,
                 'sender_id' => $user->id,
-                'isi_pesan' => trim($request->isi_pesan),
+                'isi_pesan' => $isiPesan,
             ]);
 
             $chats->update([

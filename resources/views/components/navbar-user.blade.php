@@ -118,6 +118,10 @@
                         class="{{ request()->routeIs('cust.pilihanProduk') ? 'state-navbar-user' : 'hover-navbar-user' }}">
                         Pilihan Produk
                     </a>
+                    <a href="{{ route('cust.listToko') }}"
+                        class="{{ request()->routeIs('cust.listToko') || request()->routeIs('cust.detailToko') ? 'state-navbar-user' : 'hover-navbar-user' }}">
+                        Toko
+                    </a>
                     <a href="{{ route('cust.caraKerja') }}"
                         class="{{ request()->routeIs('cust.caraKerja') ? 'state-navbar-user' : 'hover-navbar-user' }}">
                         Cara Kerja
@@ -131,16 +135,37 @@
                 @auth
                 <div class="flex items-center gap-2 sm:gap-3">
 
-                    <a href="{{ route('cust.keranjang') }}"
-                        class="relative flex h-10 w-10 items-center justify-center rounded-full text-gray-600 transition-all duration-200 hover:bg-orange-50 hover:text-orange-600">
-                        <i class="fa-solid fa-cart-shopping text-lg"></i>
-                        <span data-cart-count
-                            class="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white {{ ($cartCount ?? 0) <= 0 ? 'hidden' : '' }}">
-                            {{ $cartCount }}
-                        </span>
-                    </a>
+                    <div class="flex items-center gap-1 sm:gap-2">
 
-                    <x-notification prefix="cust" :notifikasi="$notifikasiCustomer" :jumlahBelumDibaca="$jumlahNotifikasiBelumDibaca"/>
+                        <a href="{{ route('cust.keranjang') }}"
+                        title="Keranjang"
+                        class="relative flex h-10 w-10 items-center justify-center rounded-full text-gray-600 transition-all duration-200 hover:bg-orange-50 hover:text-orange-600">
+
+                            <i class="fa-solid fa-cart-shopping text-lg"></i>
+
+                            <span data-cart-count
+                                class="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white {{ ($cartCount ?? 0) <= 0 ? 'hidden' : '' }}">
+                                {{ $cartCount ?? 0 }}
+                            </span>
+                        </a>
+
+                        <a href="{{ route('cust.chat.index') }}"
+                        title="Pesan"
+                        class="relative flex h-10 w-10 items-center justify-center rounded-full text-gray-600 transition-all duration-200 hover:bg-orange-50 hover:text-orange-600">
+
+                            <i class="fa-solid fa-comment-dots text-xl"></i>
+
+                            @if (($jumlahPesanBelumDibaca ?? 0) > 0)
+                                <span class="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white">
+                                    {{ $jumlahPesanBelumDibaca > 99 ? '99+' : $jumlahPesanBelumDibaca }}
+                                </span>
+                            @endif
+
+                        </a>
+
+                        <x-notification prefix="cust" :notifikasi="$notifikasiCustomer" :jumlahBelumDibaca="$jumlahNotifikasiBelumDibaca"/>
+
+                    </div>
 
                     <div class="relative">
 

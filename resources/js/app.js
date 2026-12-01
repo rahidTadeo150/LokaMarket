@@ -43,3 +43,4 @@ import "./pages/statistik";
 import "./pages/ganti-password";
 import "./pages/withdraw-saya";
 import "./pages/reset-password";
+import "./pages/chat-space";

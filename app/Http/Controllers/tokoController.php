@@ -20,6 +20,31 @@ use Illuminate\Validation\ValidationException;
 
 class tokoController extends Controller
 {
+    public function indexToko(Request $request)
+    {
+
+        $tokos = toko::query()
+            ->with([
+                'produk' => function ($query) {
+                    $query->where('is_active', true)
+                        ->with('thumbnail')
+                        ->latest()
+                        ->limit(3);
+                },
+            ])
+            ->withCount([
+                'produk as jumlah_produk' => function ($query) {
+                    $query->where('is_active', true);
+                },
+            ])
+            ->orderByDesc('created_at')
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('user.index-toko', compact('tokos'));
+
+    }
+
     public function registerToko(Request $request)
     {
 

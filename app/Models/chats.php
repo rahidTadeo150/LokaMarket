@@ -38,14 +38,14 @@ class chats extends Model
     public function pesan()
     {
 
-        return $this->hasMany(pesan_chat::class, 'percakapan_id');
+        return $this->hasMany(pesan_chat::class, 'chats_id');
 
     }
 
     public function pesanTerakhir()
     {
 
-        return $this->hasOne(pesan_chat::class, 'percakapan_id')->latestOfMany();
+        return $this->hasOne(pesan_chat::class, 'chats_id')->latestOfMany();
 
     }
 }

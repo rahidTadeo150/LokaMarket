@@ -10,16 +10,16 @@
     $isCustomer = auth()->user()->role === 'customer';
 
     $namaPenerima = $isCustomer
-        ? ($percakapan->toko?->nama_toko ?? 'Toko')
-        : ($percakapan->customer?->nama ?? $percakapan->customer?->username ?? 'Customer');
+        ? ($chats->toko?->nama_toko ?? 'Toko')
+        : ($chats->customer?->nama ?? $chats->customer?->username ?? 'Customer');
 
     $fotoPenerima = $isCustomer
-        ? $percakapan->toko?->foto_profil
-        : $percakapan->customer?->foto_profil;
+        ? $chats->toko?->foto_profil
+        : $chats->customer?->foto_profil;
 
     $routeKirim = $isCustomer
-        ? route('cust.chat.kirim', $percakapan->id)
-        : route('seller.chat.kirim', $percakapan->id);
+        ? route('cust.chat.kirim', $chats->id)
+        : route('seller.chat.kirim', $chats->id);
 
     $routeKembali = $isCustomer
         ? route('cust.chat.index')
@@ -74,7 +74,7 @@
         <main
             id="chatMessages"
             data-chat-messages
-            data-percakapan-id="{{ $percakapan->id }}"
+            data-percakapan-id="{{ $chats->id }}"
             class="flex-1 space-y-4 overflow-y-auto bg-[#FFFCF9] px-4 py-5 sm:px-6"
         >
 
@@ -85,7 +85,7 @@
                 </span>
             </div>
 
-            @forelse ($percakapan->pesan as $pesan)
+            @forelse ($chats->pesan as $pesan)
 
                 @php
                     $pesanSaya = $pesan->sender_id === auth()->id();

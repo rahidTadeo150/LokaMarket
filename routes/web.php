@@ -38,10 +38,12 @@ Route::post('/login-admin', [AuthController::class, 'loginAdmin'])->name('admin.
 
 Route::get('/login-user', [AuthController::class, 'showLoginForm'])->name('cust.login');
 Route::post('/login-user', [AuthController::class, 'loginCustomer'])->name('cust.loginCustomer');
+
 Route::get('/lupa-password', [AuthController::class, 'showForgotPasswordForm'])->name('password.request');
 Route::post('/lupa-password', [AuthController::class, 'sendResetLink'])->name('password.email');
 Route::get('/reset-password/{token}', [AuthController::class, 'showResetPasswordForm'])->name('password.reset');
 Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
+
 Route::get('/register-customer', [AuthController::class, 'showRegisterForm'])->name('cust.register');
 Route::post('/register-customer', [AuthController::class, 'registerCustomer'])->name('cust.registerNewCustomer');
 Route::get('/register-penjual', [AuthController::class, 'showRegisterPenjualForm'])->name('seller.register');
@@ -125,6 +127,8 @@ Route::middleware(['auth', 'role:customer,pemilik_toko'])->group(function () {
     Route::get('/detail-produk/{produk}', [ProductController::class, 'detailProdukPage'])->name('cust.detailProduk');
     Route::get('/detail-toko/{slug}', [tokoController::class, 'detailTokoPage'])->name('cust.detailToko');
 
+    Route::get('/list-toko', [tokoController::class, 'indexToko'])->name('cust.listToko');
+
     Route::get('/pilih-alamat', [UserController::class, 'pilihAlamat'])->name('cust.pilihAlamat');
     Route::get('/tambah-alamat', [UserController::class, 'formAlamat'])->name('cust.formTambahAlamat');
     Route::post('/tambah-alamat', [alamatController::class, 'storeAlamat'])->name('cust.storeAlamat');
@@ -149,6 +153,7 @@ Route::middleware(['auth', 'role:pemilik_toko'])->group(function () {
         Route::get('/seller/chat', [chatController::class, 'daftarSeller'])->name('seller.chat.index');
         Route::get('/seller/chat/{chatsId}', [chatController::class, 'ruangSeller'])->name('seller.chat.ruang');
         Route::post('/seller/chat/{chatsId}/kirim', [chatController::class, 'kirimPesan'])->name('seller.chat.kirim');
+        Route::delete('/seller/chat/{chatsId}/hapus', [chatController::class, 'hapusChat'])->name('seller.chat.hapus');
 
         Route::get('/notifikasi-seller', [notificationController::class, 'index'])->name('seller.notifikasi.index');
         Route::get('/notifikasi-seller/{id}/baca', [notificationController::class, 'read'])->name('seller.notifikasi.read');

@@ -49,54 +49,85 @@
 
             @forelse ($chats as $chat)
 
-                <a href="{{ route('cust.chat.ruang', $chat->id) }}"
-                   class="flex items-center gap-4 border-b border-[#F5EAE0] px-5 py-4 transition hover:bg-[#FFF9F2] sm:px-6">
+                <div class="flex items-center gap-3 border-b border-[#F5EAE0] px-4 py-4 transition hover:bg-[#FFF9F2] sm:gap-4 sm:px-6">
 
-                    <div class="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-orange-100">
+                    <a href="{{ route('cust.chat.ruang', $chat->id) }}"
+                       class="flex min-w-0 flex-1 items-center gap-4">
 
-                        @if ($chat->toko?->foto_profil)
-                            <img
-                                src="{{ asset('storage/' . $chat->toko->foto_profil) }}"
-                                alt="{{ $chat->toko->nama_toko }}"
-                                class="h-full w-full object-cover"
-                            >
-                        @else
-                            <i class="fa-solid fa-store text-xl text-[#EA580C]"></i>
-                        @endif
+                        <div class="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-orange-100">
 
-                    </div>
+                            @if ($chat->toko?->foto_profil)
+                                <img
+                                    src="{{ asset('storage/' . $chat->toko->foto_profil) }}"
+                                    alt="{{ $chat->toko->nama_toko }}"
+                                    class="h-full w-full object-cover"
+                                >
+                            @else
+                                <i class="fa-solid fa-store text-xl text-[#EA580C]"></i>
+                            @endif
 
-                    <div class="min-w-0 flex-1">
-
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="truncate font-bold text-[#3B2115]">
-                                {{ $chat->toko?->nama_toko ?? 'Toko tidak tersedia' }}
-                            </h3>
-
-                            <span class="shrink-0 text-xs text-[#A18A7A]">
-                                {{ $chat->pesanTerakhir?->created_at?->format('d M, H:i') ?? $chat->created_at->format('d M Y') }}
-                            </span>
                         </div>
 
-                        <p class="mt-1 truncate text-sm text-[#72594B]">
-                            @if ($chat->pesanTerakhir)
-                                @if ($chat->pesanTerakhir->sender_id === auth()->id())
-                                    <span class="font-medium">Kamu:</span>
-                                @endif
+                        <div class="min-w-0 flex-1">
 
-                                {{ $chat->pesanTerakhir->isi_pesan }}
-                            @else
-                                <span class="italic text-[#A18A7A]">
-                                    Belum ada pesan. Mulai percakapan sekarang.
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="truncate font-bold text-[#3B2115]">
+                                    {{ $chat->toko?->nama_toko ?? 'Toko tidak tersedia' }}
+                                </h3>
+
+                                <span class="shrink-0 text-xs text-[#A18A7A]">
+                                    {{ $chat->pesanTerakhir?->created_at?->format('d M, H:i') ?? $chat->created_at->format('d M Y') }}
                                 </span>
-                            @endif
-                        </p>
+                            </div>
 
-                    </div>
+                            <p class="mt-1 truncate text-sm text-[#72594B]">
+                                @if ($chat->pesanTerakhir)
+                                    @if ($chat->pesanTerakhir->sender_id === auth()->id())
+                                        <span class="font-medium">Kamu:</span>
+                                    @endif
 
-                    <i class="fa-solid fa-chevron-right shrink-0 text-xs text-[#C5A995]"></i>
+                                    {{ $chat->pesanTerakhir->isi_pesan }}
+                                @else
+                                    <span class="italic text-[#A18A7A]">
+                                        Belum ada pesan. Mulai percakapan sekarang.
+                                    </span>
+                                @endif
+                            </p>
 
-                </a>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right shrink-0 text-xs text-[#C5A995]"></i>
+
+                    </a>
+
+                    {{-- Tombol Hapus --}}
+                    <form
+                        id="hapusChatForm{{ $chat->id }}"
+                        action="{{ route('cust.chat.hapus', $chat->id) }}"
+                        method="POST"
+                        class="shrink-0"
+                    >
+                        @csrf
+                        @method('DELETE')
+
+                        <button
+                            type="button"
+                            data-confirm
+                            data-form="hapusChatForm{{ $chat->id }}"
+                            data-theme="red"
+                            data-title="Hapus Percakapan?"
+                            data-message="Apakah kamu yakin ingin menghapus percakapan dengan {{ $chat->toko?->nama_toko ?? 'Toko ini' }}? Percakapan akan disembunyikan dari daftar pesanmu."
+                            data-confirm-text="Ya, Hapus"
+                            data-icon="fa-solid fa-trash-can"
+                            title="Hapus percakapan"
+                            aria-label="Hapus percakapan"
+                            class="flex h-10 w-10 items-center justify-center rounded-xl text-[#A18A7A] transition hover:bg-red-50 hover:text-red-600"
+                        >
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </form>
+
+                </div>
 
             @empty
 

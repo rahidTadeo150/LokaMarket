@@ -68,24 +68,20 @@
                     <a href="{{ route('seller.chat.ruang', $chat->id) }}"
                        class="flex min-w-0 flex-1 items-center gap-4">
 
-                        <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-100">
+                        <div class="relative h-14 w-14 shrink-0">
 
-                            @if ($chat->customer?->foto_profil)
+                            <div class="absolute inset-0 overflow-hidden rounded-full border-2 border-orange-100 bg-[#FFF1E6] p-0.5 shadow-sm">
 
-                                <img
-                                    src="{{ asset('storage/' . $chat->customer->foto_profil) }}"
-                                    alt="{{ $chat->customer->username }}"
-                                    class="h-full w-full object-cover"
-                                >
+                                <div class="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#F97316] to-[#C2410C] text-xl font-bold uppercase text-white">
+                                    {{ strtoupper(substr($chat->customer->nama ?? $chat->customer->username ?? 'U', 0, 1)) }}
+                                </div>
 
-                            @else
+                            </div>
 
-                                <i class="fa-solid fa-user text-xl text-[#EA580C]"></i>
+                            <span class="absolute bottom-0 right-0 z-10 h-3.5 w-3.5 rounded-full border-2 border-white bg-green-500"></span>
 
-                            @endif
-
-                        </div>
-
+                        </div>  
+                        
                         <div class="min-w-0 flex-1">
 
                             <div class="flex items-center justify-between gap-3">

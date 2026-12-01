@@ -9,13 +9,21 @@
 @php
     $isCustomer = auth()->user()->role === 'customer';
 
+    $lawanBicara = $isCustomer
+        ? $chats->toko?->user
+        : $chats->customer;
+
     $namaPenerima = $isCustomer
         ? ($chats->toko?->nama_toko ?? 'Toko')
-        : ($chats->customer?->nama ?? $chats->customer?->username ?? 'Customer');
+        : ($lawanBicara?->nama ?? $lawanBicara?->username ?? 'Customer');
 
     $fotoPenerima = $isCustomer
-        ? $chats->toko?->foto_profil
-        : $chats->customer?->foto_profil;
+        ? ($chats->toko?->foto_profil ?? $lawanBicara?->foto_profil)
+        : $lawanBicara?->foto_profil;
+
+    $inisialPenerima = mb_strtoupper(
+        mb_substr(trim($namaPenerima), 0, 1)
+    );
 
     $routeKirim = $isCustomer
         ? route('cust.chat.kirim', $chats->id)
@@ -34,26 +42,39 @@
         <header class="flex shrink-0 items-center gap-3 border-b border-[#F1DCC8] bg-white px-4 py-4 sm:px-6">
 
             <a href="{{ $routeKembali }}"
-               class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#72594B] transition hover:bg-orange-50 hover:text-[#EA580C]"
-               aria-label="Kembali">
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#72594B] transition hover:bg-orange-50 hover:text-[#EA580C]"
+                aria-label="Kembali">
                 <i class="fa-solid fa-arrow-left"></i>
             </a>
 
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-100">
+            {{-- FOTO PROFIL LAWAN BICARA --}}
+            <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-orange-100 bg-[#FFF1E6] p-0.5 shadow-sm">
 
                 @if ($fotoPenerima)
+
                     <img
                         src="{{ asset('storage/' . $fotoPenerima) }}"
                         alt="{{ $namaPenerima }}"
-                        class="h-full w-full object-cover"
+                        class="h-full w-full rounded-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                     >
+
+                    <div class="hidden h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#F97316] to-[#C2410C] text-lg font-bold uppercase text-white">
+                        {{ $inisialPenerima }}
+                    </div>
+
                 @else
-                    <i class="{{ $isCustomer ? 'fa-solid fa-store' : 'fa-solid fa-user' }} text-lg text-[#EA580C]"></i>
+
+                    <div class="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#F97316] to-[#C2410C] text-lg font-bold uppercase text-white">
+                        {{ $inisialPenerima }}
+                    </div>
+
                 @endif
 
             </div>
 
             <div class="min-w-0 flex-1">
+
                 <h2 class="truncate font-bold text-[#3B2115]">
                     {{ $namaPenerima }}
                 </h2>
@@ -61,6 +82,7 @@
                 <p class="mt-0.5 text-xs text-[#8A7668]">
                     {{ $isCustomer ? 'Pemilik Toko' : 'Customer' }} LokaMarket
                 </p>
+
             </div>
 
             <div class="hidden items-center gap-2 rounded-full bg-green-50 px-3 py-2 text-xs font-semibold text-green-700 sm:flex">
@@ -79,50 +101,88 @@
         >
 
             <div class="mx-auto mb-5 max-w-md text-center">
+
                 <span class="inline-flex items-center gap-2 rounded-full border border-[#F1DCC8] bg-white px-4 py-2 text-xs text-[#8A7668]">
                     <i class="fa-solid fa-lock text-[#EA580C]"></i>
                     Percakapan pribadi antara kamu dan {{ $namaPenerima }}
                 </span>
+
             </div>
 
             @forelse ($chats->pesan as $pesan)
 
                 @php
-                    $pesanSaya = $pesan->sender_id === auth()->id();
+                    $pesanSaya = $pesan->sender_id == auth()->id();
+                    $pesanSistem = ($pesan->jenis_pesan ?? 'text') === 'system';
                 @endphp
 
-                <div
-                    class="flex w-full {{ $pesanSaya ? 'justify-end' : 'justify-start' }}"
-                    data-message-id="{{ $pesan->id }}"
-                >
+                @if ($pesanSistem)
 
-                    <div class="max-w-[85%] sm:max-w-[70%]">
+                    {{-- PESAN SISTEM HAPUS CHAT --}}
+                    <div
+                        class="my-5 flex w-full justify-center"
+                        data-message-id="{{ $pesan->id }}"
+                    >
 
-                        <div class="{{ $pesanSaya ? 'rounded-2xl rounded-br-md bg-[#F97316] text-white' : 'rounded-2xl rounded-bl-md border border-[#F1DCC8] bg-white text-[#3B2115]' }} px-4 py-3 shadow-sm">
+                        <div class="max-w-[90%] rounded-full border border-orange-100 bg-[#FFF4E8] px-4 py-2 text-center shadow-sm">
 
-                            <p class="whitespace-pre-wrap break-words text-sm leading-relaxed">{{ $pesan->isi_pesan }}</p>
+                            <div class="flex items-center justify-center gap-2">
 
-                        </div>
+                                <i class="fa-solid fa-circle-info text-xs text-[#EA580C]"></i>
 
-                        <div class="mt-1 flex items-center gap-1.5 px-1 text-[10px] text-[#A18A7A] {{ $pesanSaya ? 'justify-end' : 'justify-start' }}">
+                                <p class="text-xs font-medium leading-relaxed text-[#A66A3F]">
+                                    {{ $pesan->isi_pesan }}
+                                </p>
 
-                            <span>
+                            </div>
+
+                            <span class="mt-1 block text-[10px] text-[#A18A7A]">
                                 {{ $pesan->created_at->format('H:i') }}
                             </span>
-
-                            @if ($pesanSaya)
-                                @if ($pesan->dibaca_pada)
-                                    <i class="fa-solid fa-check-double text-[#EA580C]" title="Dibaca"></i>
-                                @else
-                                    <i class="fa-solid fa-check" title="Terkirim"></i>
-                                @endif
-                            @endif
 
                         </div>
 
                     </div>
 
-                </div>
+                @else
+
+                    {{-- PESAN BIASA --}}
+                    <div
+                        class="flex w-full {{ $pesanSaya ? 'justify-end' : 'justify-start' }}"
+                        data-message-id="{{ $pesan->id }}"
+                    >
+
+                        <div class="max-w-[85%] sm:max-w-[70%]">
+
+                            <div class="{{ $pesanSaya ? 'rounded-2xl rounded-br-md bg-[#F97316] text-white' : 'rounded-2xl rounded-bl-md border border-[#F1DCC8] bg-white text-[#3B2115]' }} px-4 py-3 shadow-sm">
+
+                                <p class="whitespace-pre-wrap break-words text-sm leading-relaxed">{{ $pesan->isi_pesan }}</p>
+
+                            </div>
+
+                            <div class="mt-1 flex items-center gap-1.5 px-1 text-[10px] text-[#A18A7A] {{ $pesanSaya ? 'justify-end' : 'justify-start' }}">
+
+                                <span>
+                                    {{ $pesan->created_at->format('H:i') }}
+                                </span>
+
+                                @if ($pesanSaya)
+
+                                    @if ($pesan->dibaca_pada)
+                                        <i class="fa-solid fa-check-double text-[#EA580C]" title="Dibaca"></i>
+                                    @else
+                                        <i class="fa-solid fa-check" title="Terkirim"></i>
+                                    @endif
+
+                                @endif
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                @endif
 
             @empty
 
@@ -156,6 +216,7 @@
                 method="POST"
                 class="flex items-end gap-2 sm:gap-3"
             >
+
                 @csrf
 
                 <div class="min-w-0 flex-1">

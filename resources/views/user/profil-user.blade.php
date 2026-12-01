@@ -279,60 +279,124 @@
                         </div>
                     </div>
                 </div>
+                
+                <div class="relative overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
 
-                <div class="rounded-xl border border-orange-100 bg-white p-5 shadow-sm">
+                    <div class="absolute -right-12 -top-16 h-40 w-40 rounded-full bg-orange-50/80"></div>
+                    <div class="absolute -right-5 -top-5 h-24 w-24 rounded-full border border-orange-100/70"></div>
 
-                    @if ($alamatUtama)
+                    <div class="relative p-5 sm:p-6">
 
-                        <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center justify-between gap-3">
 
-                            <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-3">
+                                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+                                    <i class="fa-solid fa-location-dot text-lg"></i>
+                                </div>
 
-                                <p class="text-xl font-bold text-[#3D2418]">
+                                <div>
+                                    <h2 class="text-lg font-bold text-[#3D2418]">
+                                        Alamat Utama
+                                    </h2>
+                                    <p class="mt-0.5 text-xs text-gray-400">
+                                        Alamat pengiriman pilihan Anda
+                                    </p>
+                                </div>
+                            </div>
+
+                            @if ($alamatUtama)
+                                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-orange-600">
+                                    <i class="fa-solid fa-star text-[9px]"></i>
                                     Alamat Utama
-                                </p>
+                                </span>
+                            @endif
 
-                                <div class="mt-3 flex gap-5">
+                        </div>
 
-                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-500">
+                        @if ($alamatUtama)
+
+                            <div class="mt-6 rounded-xl border border-orange-100 bg-[#FFFCF9] p-4 sm:p-5">
+
+                                <div class="flex items-start gap-3">
+
+                                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-sm">
+
                                         @if (strtolower($alamatUtama->label) === 'rumah')
-                                            <i class="fa-solid fa-house text-xs"></i>
+                                            <i class="fa-solid fa-house text-lg"></i>
                                         @elseif (strtolower($alamatUtama->label) === 'kantor')
-                                            <i class="fa-solid fa-building text-xs"></i>
+                                            <i class="fa-solid fa-building text-lg"></i>
                                         @elseif (strtolower($alamatUtama->label) === 'kos')
-                                            <i class="fa-solid fa-door-open text-xs"></i>
+                                            <i class="fa-solid fa-door-open text-lg"></i>
                                         @else
-                                            <i class="fa-solid fa-location-dot text-xs"></i>
+                                            <i class="fa-solid fa-location-dot text-lg"></i>
                                         @endif
+
                                     </div>
 
                                     <div class="min-w-0 flex-1">
 
-                                        <p class="text-sm font-bold text-[#3B2115]">
-                                            {{ $alamatUtama->label }}
-                                        </p>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <h3 class="text-base font-bold text-[#3D2418]">
+                                                {{ $alamatUtama->label }}
+                                            </h3>
+
+                                            <span class="rounded-md bg-orange-100 px-2 py-0.5 text-[9px] font-bold uppercase text-orange-600">
+                                                Default
+                                            </span>
+                                        </div>
 
                                         <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+
                                             <p class="text-sm font-semibold text-[#3B2115]">
                                                 {{ $alamatUtama->nama_penerima }}
                                             </p>
-                                            <span class="text-xs text-[#D2BFB2]">
-                                                •
-                                            </span>
-                                            <p class="text-xs text-[#72594B]">
+
+                                            <span class="hidden text-gray-300 sm:inline">|</span>
+
+                                            <p class="text-xs text-[#8A7264]">
+                                                <i class="fa-solid fa-phone mr-1 text-[10px]"></i>
                                                 {{ $alamatUtama->no_telepon ?? '-' }}
                                             </p>
+
                                         </div>
 
-                                        <p class="mt-3 text-xs leading-relaxed text-[#72594B] sm:text-sm">
+                                    </div>
+
+                                </div>
+
+                                <div class="my-4 border-t border-dashed border-orange-200"></div>
+
+                                <div class="flex items-start gap-3">
+
+                                    <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-500">
+                                        <i class="fa-solid fa-map-location-dot text-sm"></i>
+                                    </div>
+
+                                    <div class="min-w-0 flex-1">
+
+                                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#A18B7D]">
+                                            Detail Alamat
+                                        </p>
+
+                                        <p class="mt-1.5 text-sm leading-6 text-[#72594B]">
+                                            {{ $alamatUtama->alamat_lengkap }}
+                                        </p>
+
+                                        <p class="mt-2 text-xs leading-relaxed text-[#8A7264]">
                                             {{ $alamatUtama->kecamatan->nama ?? '-' }},
                                             {{ $alamatUtama->kota->nama ?? '-' }},
                                             {{ $alamatUtama->provinsi->nama ?? '-' }}
                                         </p>
 
-                                        <p class="mt-0.5 text-xs leading-relaxed text-[#72594B]sm:text-sm">
-                                            {{ $alamatUtama->alamat_lengkap }}, Kode Pos : {{ $alamatUtama->kode_pos ?? '-' }}
-                                        </p>
+                                        <div class="mt-3 inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2">
+                                            <i class="fa-solid fa-envelopes-bulk text-xs text-orange-500"></i>
+                                            <span class="text-[11px] font-medium text-[#72594B]">
+                                                Kode Pos:
+                                            </span>
+                                            <span class="text-xs font-bold text-[#3D2418]">
+                                                {{ $alamatUtama->kode_pos ?? '-' }}
+                                            </span>
+                                        </div>
 
                                     </div>
 
@@ -340,63 +404,53 @@
 
                             </div>
 
-                            <span class="shrink-0 rounded-full bg-orange-50 px-2.5 py-1 text-[10px] font-bold uppercase text-orange-600">
-                                Utama
-                            </span>
+                            <div class="mt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
 
-                        </div>
-
-                        <div class="mt-4 flex justify-end border-t border-gray-200 pt-4">
-
-                            <a href="{{ route('cust.pilihAlamat') }}"
-                            class="text-xs px-6 py-2 font-medium text-white bg-orange-500 rounded-lg   transition hover:scale-95">
-                                Ubah Alamat
-                            </a>
-
-                        </div>
-
-
-                    @else
-
-                        <div class="flex items-center gap-4">
-
-                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-400">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-
-                            <div class="flex-1">
-                                <p class="text-xl font-bold text-[#3D2418]">
-                                    Alamat Utama
-                                </p>
-                                <p class="mt-1 text-sm text-gray-500">
-                                    Kamu belum memiliki alamat utama.
-                                </p>
-                            </div>
-
-                        </div>
-
-                        <div class="mt-4 rounded-lg border border-orange-100 bg-orange-50/70 px-4 py-3">
-
-                            <div class="flex items-center justify-between gap-4">
-
-                                <div class="flex items-center gap-2 text-xs text-orange-700">
-                                    <i class="fa-solid fa-circle-info"></i>
-                                    <span>
-                                        Pilih alamat utama untuk mempermudah
-                                        proses pemesanan.
-                                    </span>
+                                <div class="flex items-center gap-2 text-[11px] text-gray-400">
+                                    <i class="fa-solid fa-circle-check text-orange-500"></i>
+                                    <span>Digunakan sebagai alamat pengiriman utama.</span>
                                 </div>
 
                                 <a href="{{ route('cust.pilihAlamat') }}"
-                                class="shrink-0 rounded-lg bg-orange-500 px-3 py-2 text-xs font-semibold text-white transition hover:bg-orange-600">
-                                    Pilih Alamat
+                                class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm shadow-orange-200 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-orange-200">
+
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                    Kelola Alamat
+                                    <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i>
+
                                 </a>
 
                             </div>
 
-                        </div>
+                        @else
 
-                    @endif
+                            <div class="mt-6 rounded-xl border border-dashed border-orange-200 bg-orange-50/40 px-5 py-8 text-center">
+
+                                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-orange-400 shadow-sm">
+                                    <i class="fa-solid fa-map-location-dot text-2xl"></i>
+                                </div>
+
+                                <h3 class="mt-4 text-base font-bold text-[#3D2418]">
+                                    Belum Ada Alamat Utama
+                                </h3>
+
+                                <p class="mx-auto mt-2 max-w-xs text-xs leading-6 text-gray-500">
+                                    Tambahkan dan pilih alamat utama agar proses pemesanan di LokaMarket menjadi lebih mudah.
+                                </p>
+
+                                <a href="{{ route('cust.pilihAlamat') }}"
+                                class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-orange-600">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Tambahkan Alamat
+
+                                </a>
+
+                            </div>
+
+                        @endif
+
+                    </div>
 
                 </div>
                 

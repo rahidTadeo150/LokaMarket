@@ -76,6 +76,7 @@ Route::middleware(['auth', 'role:customer,pemilik_toko'])->group(function () {
     Route::get('/chat/toko/{tokoId}', [chatController::class, 'mulaiChat'])->name('cust.chat.mulai');
     Route::get('/chat/{chatsId}', [chatController::class, 'ruangCustomer'])->name('cust.chat.ruang');
     Route::post('/chat/{chatsId}/kirim', [chatController::class, 'kirimPesan'])->name('cust.chat.kirim');
+    Route::delete('/chat/{chatsId}/hapus', [chatController::class, 'hapusChat'])->name('cust.chat.hapus');
 
     Route::get('/notifikasi-cust', [notificationController::class, 'index'])->name('cust.notifikasi.index');
     Route::get('/notifikasi-cust/{id}/baca', [notificationController::class, 'read'])->name('cust.notifikasi.read');

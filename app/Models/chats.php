@@ -12,6 +12,8 @@ class chats extends Model
         'customer_id',
         'toko_id',
         'last_message_at',
+        'dihapus_customer_pada',
+        'dihapus_seller_pada',
     ];
 
     protected function casts(): array

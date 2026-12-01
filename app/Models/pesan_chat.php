@@ -12,6 +12,7 @@ class pesan_chat extends Model
         'chats_id',
         'sender_id',
         'isi_pesan',
+        'jenis_pesan',
         'dibaca_pada',
     ];
 

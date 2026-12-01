@@ -348,10 +348,15 @@
                             Batal
                         </button>
 
-                        <button type="submit"
-                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-600 active:scale-[0.98]">
-                            <i class="fa-solid fa-check text-xs"></i>
+                        <button
+                            type="submit"
+                            id="submitBtn"
+                            disabled
+                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3 font-semibold text-white opacity-50 cursor-not-allowed transition-all duration-200 hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed">
+
+                            <i class="fas fa-save"></i>
                             Simpan Alamat
+
                         </button>
 
                     </div>

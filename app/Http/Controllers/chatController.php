@@ -12,10 +12,6 @@ use Illuminate\Support\Facades\DB;
 
 class chatController extends Controller
 {
-    // =========================================
-    // DAFTAR CHAT CUSTOMER
-    // =========================================
-
     public function daftarCustomer()
     {
         $chats = chats::with([
@@ -23,6 +19,7 @@ class chatController extends Controller
             'pesanTerakhir.pengirim',
         ])
             ->where('customer_id', Auth::id())
+            ->whereNull('dihapus_customer_pada')
             ->orderByDesc('last_message_at')
             ->orderByDesc('updated_at')
             ->get();
@@ -30,37 +27,58 @@ class chatController extends Controller
         return view('user.chat-index', compact('chats'));
     }
 
-    // =========================================
-    // MULAI CHAT DENGAN TOKO
-    // =========================================
-
     public function mulaiChat($tokoId)
     {
+        $user = Auth::user();
+
         $toko = toko::findOrFail($tokoId);
 
-        if ($toko->user_id === Auth::id()) {
-            return back()->with(
-                'error',
-                'Kamu tidak dapat menghubungi toko milik sendiri.'
-            );
-        }
+        abort_if($toko->user_id == $user->id, 403, 'Anda tidak dapat menghubungi toko sendiri.');
 
-        $chats = chats::firstOrCreate(
+        $chat = chats::firstOrCreate(
             [
-                'customer_id' => Auth::id(),
+                'customer_id' => $user->id,
                 'toko_id' => $toko->id,
+            ],
+            [
+                'last_message_at' => now(),
             ]
         );
 
-        return redirect()->route(
-            'cust.chat.ruang',
-            $chats->id
-        );
-    }
+        DB::transaction(function () use ($chat, $user) {
+            $chat = chats::whereKey($chat->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-    // =========================================
-    // RUANG CHAT CUSTOMER
-    // =========================================
+            if (
+                $chat->dihapus_customer_pada !== null &&
+                $chat->dihapus_seller_pada !== null
+            ) {
+                return;
+            }
+
+            $chat->update([
+                'dihapus_customer_pada' => null,
+            ]);
+
+            $sudahAdaPesan = pesan_chat::where('chats_id', $chat->id)->exists();
+
+            if (! $sudahAdaPesan) {
+                pesan_chat::create([
+                    'chats_id' => $chat->id,
+                    'sender_id' => $user->id,
+                    'isi_pesan' => ($user->nama ?? $user->username ?? 'Customer').' memulai obrolan.',
+                    'jenis_pesan' => 'system',
+                ]);
+
+                $chat->update([
+                    'last_message_at' => now(),
+                ]);
+            }
+        });
+
+        return redirect()->route('cust.chat.ruang', $chat->id);
+    }
 
     public function ruangCustomer($chatsId)
     {
@@ -69,6 +87,7 @@ class chatController extends Controller
             'pesan.pengirim',
         ])
             ->where('customer_id', Auth::id())
+            ->whereNull('dihapus_customer_pada')
             ->findOrFail($chatsId);
 
         pesan_chat::where('chats_id', $chats->id)
@@ -81,10 +100,6 @@ class chatController extends Controller
         return view('chats.chat-space', compact('chats'));
     }
 
-    // =========================================
-    // DAFTAR CHAT SELLER
-    // =========================================
-
     public function daftarSeller()
     {
         $toko = toko::where('user_id', Auth::id())
@@ -95,6 +110,7 @@ class chatController extends Controller
             'pesanTerakhir.pengirim',
         ])
             ->where('toko_id', $toko->id)
+            ->whereNull('dihapus_seller_pada')
             ->orderByDesc('last_message_at')
             ->orderByDesc('updated_at')
             ->get();
@@ -104,10 +120,6 @@ class chatController extends Controller
             'toko'
         ));
     }
-
-    // =========================================
-    // RUANG CHAT SELLER
-    // =========================================
 
     public function ruangSeller($chatsId)
     {
@@ -120,6 +132,7 @@ class chatController extends Controller
             'pesan.pengirim',
         ])
             ->where('toko_id', $toko->id)
+            ->whereNull('dihapus_seller_pada')
             ->findOrFail($chatsId);
 
         pesan_chat::where('chats_id', $chats->id)
@@ -132,10 +145,6 @@ class chatController extends Controller
         return view('chats.chat-space', compact('chats'));
     }
 
-    // =========================================
-    // KIRIM PESAN
-    // =========================================
-
     public function kirimPesan(Request $request, $chatsId)
     {
         $validated = $request->validate([
@@ -147,27 +156,6 @@ class chatController extends Controller
 
         $user = Auth::user();
 
-        $chats = chats::with('toko')->findOrFail($chatsId);
-
-        $aksesDiizinkan = false;
-
-        if (
-            $user->role === 'customer' &&
-            $chats->customer_id == $user->id
-        ) {
-            $aksesDiizinkan = true;
-        }
-
-        if (
-            $user->role === 'pemilik_toko' &&
-            $chats->toko &&
-            $chats->toko->user_id == $user->id
-        ) {
-            $aksesDiizinkan = true;
-        }
-
-        abort_unless($aksesDiizinkan, 403, 'Anda tidak memiliki akses ke percakapan ini.');
-
         $isiPesan = trim($validated['isi_pesan']);
 
         if ($isiPesan === '') {
@@ -177,7 +165,39 @@ class chatController extends Controller
             ], 422);
         }
 
-        $pesan = DB::transaction(function () use ($chats, $user, $isiPesan) {
+        $chats = chats::with('toko')
+            ->findOrFail($chatsId);
+
+        $aksesDiizinkan = false;
+
+        if (
+            $user->role === 'customer' &&
+            $chats->customer_id == $user->id &&
+            $chats->dihapus_customer_pada === null
+        ) {
+            $aksesDiizinkan = true;
+        }
+
+        if (
+            $user->role === 'pemilik_toko' &&
+            $chats->toko &&
+            $chats->toko->user_id == $user->id &&
+            $chats->dihapus_seller_pada === null
+        ) {
+            $aksesDiizinkan = true;
+        }
+
+        abort_unless(
+            $aksesDiizinkan,
+            403,
+            'Anda tidak memiliki akses ke percakapan ini.'
+        );
+
+        $pesan = DB::transaction(function () use (
+            $chats,
+            $user,
+            $isiPesan
+        ) {
             $pesan = pesan_chat::create([
                 'chats_id' => $chats->id,
                 'sender_id' => $user->id,
@@ -186,6 +206,8 @@ class chatController extends Controller
 
             $chats->update([
                 'last_message_at' => now(),
+                'dihapus_customer_pada' => null,
+                'dihapus_seller_pada' => null,
             ]);
 
             return $pesan->load('pengirim');
@@ -204,5 +226,73 @@ class chatController extends Controller
                 'pengirim' => $pesan->pengirim->username,
             ],
         ]);
+    }
+
+    public function hapusChat($chatsId)
+    {
+        $user = Auth::user();
+
+        $chats = chats::with('toko')->findOrFail($chatsId);
+
+        if ($user->role === 'customer') {
+            abort_unless($chats->customer_id == $user->id, 403);
+
+            $kolomHapus = 'dihapus_customer_pada';
+            $namaPenghapus = $user->nama ?? $user->username ?? 'Customer';
+        } elseif ($user->role === 'pemilik_toko') {
+            abort_unless(
+                $chats->toko && $chats->toko->user_id == $user->id,
+                403
+            );
+
+            $kolomHapus = 'dihapus_seller_pada';
+            $namaPenghapus = $chats->toko->nama_toko ?? 'Seller';
+        } else {
+            abort(403);
+        }
+
+        DB::transaction(function () use ($chatsId, $kolomHapus, $namaPenghapus) {
+            $chat = chats::with('toko')
+                ->whereKey($chatsId)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($chat->{$kolomHapus} !== null) {
+                return;
+            }
+
+            pesan_chat::create([
+                'chats_id' => $chat->id,
+                'sender_id' => Auth::id(),
+                'isi_pesan' => $namaPenghapus.' telah menghapus chat ini.',
+                'jenis_pesan' => 'system',
+            ]);
+
+            $chat->update([
+                $kolomHapus => now(),
+                'last_message_at' => now(),
+            ]);
+
+            $chat->refresh();
+
+            if (
+                $chat->dihapus_customer_pada !== null &&
+                $chat->dihapus_seller_pada !== null
+            ) {
+                pesan_chat::where('chats_id', $chat->id)->delete();
+
+                $chat->delete();
+            }
+        });
+
+        if ($user->role === 'customer') {
+            return redirect()
+                ->route('cust.chat.index')
+                ->with('success', 'Chat berhasil dihapus.');
+        }
+
+        return redirect()
+            ->route('seller.chat.index')
+            ->with('success', 'Chat berhasil dihapus.');
     }
 }

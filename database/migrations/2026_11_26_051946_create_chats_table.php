@@ -16,6 +16,8 @@ return new class extends Migration
             $table->foreignId('customer_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('toko_id')->constrained('toko')->cascadeOnDelete();
             $table->timestamp('last_message_at')->nullable();
+            $table->timestamp('dihapus_customer_pada')->nullable();
+            $table->timestamp('dihapus_seller_pada')->nullable();
             $table->timestamps();
             $table->unique(['customer_id', 'toko_id'], 'chats_customer_toko_unique');
             $table->index('last_message_at');

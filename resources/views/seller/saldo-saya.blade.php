@@ -422,11 +422,10 @@
     </div>
     
     <div id="rekeningModal"
-        class="fixed inset-0 z-[100] hidden items-center justify-center overflow-y-auto bg-[#24150F]/60 p-4 backdrop-blur-sm">
+        class="fixed inset-0 z-100 hidden items-center justify-center overflow-y-auto bg-[#24150F]/60 p-4 backdrop-blur-sm">
 
         <div class="my-auto w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl">
 
-            <!-- Header -->
             <div class="flex items-center justify-between border-b border-orange-100 p-5">
 
                 <div>
@@ -460,7 +459,6 @@
 
                 @csrf
 
-                <!-- Jenis rekening -->
                 <div>
 
                     <label class="mb-3 block text-xs font-extrabold text-[#3B2115]">
@@ -559,7 +557,6 @@
 
                 </div>
 
-                <!-- Bank -->
                 <div id="bankFields" class="space-y-4">
 
                     <div class="rounded-2xl border border-orange-100 bg-orange-50/50 p-4">
@@ -620,7 +617,6 @@
 
                 </div>
 
-                <!-- E-Wallet -->
                 <div id="ewalletFields" class="hidden space-y-4">
 
                     <div class="rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
@@ -676,7 +672,6 @@
 
                 </div>
 
-                <!-- Pemilik -->
                 <div>
 
                     <label for="nama_pemilik" class="mb-2 block text-xs font-bold text-[#3B2115]">
@@ -698,7 +693,6 @@
 
                 </div>
 
-                <!-- Nomor rekening / HP -->
                 <div>
 
                     <label for="nomor_rekening" class="mb-2 block text-xs font-bold text-[#3B2115]">
@@ -706,20 +700,33 @@
                     </label>
 
                     <div class="relative">
-
-                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-orange-500">
+                        <!-- Ikon bank -->
+                        <div
+                            id="numberIconWrapper"
+                            class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-orange-500"
+                        >
                             <i id="numberIcon" class="fa-solid fa-building-columns"></i>
                         </div>
 
-                        <input id="nomor_rekening"
+                        <!-- Prefix +62 E-Wallet -->
+                        <div
+                            id="numberPrefix"
+                            class="pointer-events-none absolute inset-y-0 left-0 hidden items-center pl-4 text-sm font-bold text-blue-600"
+                        >
+                            +62
+                        </div>
+
+                        <!-- Input nomor -->
+                        <input
+                            id="nomor_rekening"
                             name="nomor_rekening"
                             type="text"
                             maxlength="50"
                             value="{{ old('nomor_rekening') }}"
                             required
                             placeholder="Masukkan nomor rekening"
-                            class="w-full rounded-xl border border-orange-100 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
-
+                            class="w-full rounded-xl border border-orange-100 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+                        >
                     </div>
 
                     <p id="numberHelp" class="mt-2 text-[10px] leading-4 text-[#A58E81]">
@@ -729,7 +736,6 @@
                     @error('nomor_rekening')
                         <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
                     @enderror
-
                 </div>
 
                 <!-- Utama -->
@@ -763,7 +769,7 @@
                     </button>
 
                     <button type="submit"
-                        class="flex-1 rounded-xl bg-gradient-to-r from-orange-500 to-[#D9490B] px-4 py-3 text-xs font-extrabold text-white shadow-lg shadow-orange-200/50 transition hover:-translate-y-0.5">
+                        class="flex-1 rounded-xl bg-linear-to-r from-orange-500 to-[#D9490B] px-4 py-3 text-xs font-extrabold text-white shadow-lg shadow-orange-200/50 transition hover:-translate-y-0.5">
                         <i class="fa-solid fa-floppy-disk mr-1"></i>
                         Simpan Rekening
                     </button>
@@ -777,14 +783,14 @@
     </div>
 
     <div id="withdrawModal"
-        class="fixed inset-0 z-[100] hidden items-center justify-center overflow-y-auto bg-[#24150F]/60 p-4 backdrop-blur-sm">
+        class="fixed inset-0 z-100 hidden items-center justify-center overflow-y-auto bg-[#24150F]/60 p-4 backdrop-blur-sm">
 
         <div class="my-auto w-full max-w-lg overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-2xl">
 
             <!-- Header -->
-            <div class="relative overflow-hidden bg-gradient-to-br from-[#F97316] to-[#D9490B] px-6 py-6 text-white">
+            <div class="relative overflow-hidden bg-linear-to-br from-[#F97316] to-[#D9490B] px-6 py-6 text-white">
 
-                <div class="pointer-events-none absolute -right-8 -top-12 h-40 w-40 rounded-full border-[20px] border-white/10"></div>
+                <div class="pointer-events-none absolute -right-8 -top-12 h-40 w-40 rounded-full border-20px border-white/10"></div>
                 <div class="pointer-events-none absolute -bottom-16 right-24 h-32 w-32 rounded-full bg-white/10"></div>
 
                 <div class="relative flex items-start justify-between gap-4">
@@ -823,7 +829,7 @@
 
                 @csrf
 
-                <div class="rounded-2xl border border-orange-100 bg-gradient-to-br from-[#FFF7ED] to-[#FFFDFB] p-5">
+                <div class="rounded-2xl border border-orange-100 bg-linear-to-br from-[#FFF7ED] to-[#FFFDFB] p-5">
 
                     <div class="flex items-center justify-between gap-3">
 
@@ -992,7 +998,6 @@
 
                 </div>
 
-                <!-- Alur pencairan -->
                 <div class="rounded-2xl border border-blue-100 bg-blue-50/60 p-4">
 
                     <div class="flex items-start gap-3">
@@ -1034,7 +1039,6 @@
 
                 </div>
 
-                <!-- Tombol -->
                 <div class="flex gap-3 border-t border-orange-50 pt-4">
 
                     <button type="button"
@@ -1045,7 +1049,7 @@
 
                     <button id="submitWithdrawButton"
                         type="submit"
-                        class="flex-1 rounded-xl bg-gradient-to-r from-orange-500 to-[#D9490B] px-4 py-3.5 text-xs font-extrabold text-white shadow-lg shadow-orange-200/50 transition hover:-translate-y-0.5 hover:shadow-orange-300/60 disabled:cursor-not-allowed disabled:opacity-50">
+                        class="flex-1 rounded-xl bg-linear-to-r from-orange-500 to-[#D9490B] px-4 py-3.5 text-xs font-extrabold text-white shadow-lg shadow-orange-200/50 transition hover:-translate-y-0.5 hover:shadow-orange-300/60 disabled:cursor-not-allowed disabled:opacity-50">
 
                         <i class="fa-solid fa-paper-plane mr-1"></i>
                         Ajukan Pencairan

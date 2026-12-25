@@ -1,7 +1,7 @@
 @extends('layouts.auth-customer')
 
 @section('content')
-    <div class="flex min-h-screen items-center justify-center bg-[#FFF9F2] px-5 py-10">
+    <div class="flex min-h-screen items-center justify-center bg-[#FFF9F2] px-5 py-15">
 
         <div
             class="w-full max-w-md rounded-3xl border border-orange-100/70 bg-white p-6 text-center shadow-xl shadow-orange-900/5 sm:p-8">

@@ -10,7 +10,6 @@
 
     <x-alert-session />
 
-    {{-- HEADER --}}
     <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F97316] via-[#EA580C] to-[#C2410C] p-6 text-white shadow-sm">
 
         <div class="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full border-[30px] border-white/10"></div>

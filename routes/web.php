@@ -46,7 +46,7 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('
 
 Route::get('/register-customer', [AuthController::class, 'showRegisterForm'])->name('cust.register');
 Route::post('/register-customer', [AuthController::class, 'registerCustomer'])->name('cust.registerNewCustomer');
-Route::get('/register-penjual', [AuthController::class, 'showRegisterPenjualForm'])->name('seller.register');
+// Route::get('/register-penjual', [AuthController::class, 'showRegisterPenjualForm'])->name('seller.register');
 Route::post('/logout', [AuthController::class, 'logout'])->name('auth.logout');
 
 Route::get('/', [UserController::class, 'landingPage'])->name('cust.landingPage');

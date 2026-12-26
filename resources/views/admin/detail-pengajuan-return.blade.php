@@ -261,16 +261,18 @@
                             <div class="mt-5 space-y-3">
 
                                 <form action="{{ route('admin.pengajuanReturn.approve', ['id' => $pengajuan->id]) }}"
-                                    method="POST" id="approveReturn" @csrf @method('PATCH') <button type="button"
-                                    data-confirm data-form="approveReturn" data-theme="green"
-                                    data-title="Approve Pengajuan Return?"
-                                    data-message="Apakah kamu yakin ingin approve pengajuan ini?"
-                                    data-confirm-text="Ya, approve" data-icon="fa-solid fa-check-to-slot"
-                                    class="cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl bg-green-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-green-600 focus:outline-none focus:ring-4 focus:ring-emerald-100">
-                                    <i class="fa-solid fa-check"></i>
-                                    Approve Pengajuan
+                                    method="POST" id="approveReturn"> 
+                                    @csrf 
+                                    @method('PATCH')
+                                    <button type="button"
+                                            data-confirm data-form="approveReturn" data-theme="green"
+                                            data-title="Approve Pengajuan Return?"
+                                            data-message="Apakah kamu yakin ingin approve pengajuan ini?"
+                                            data-confirm-text="Ya, approve" data-icon="fa-solid fa-check-to-slot"
+                                            class="cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl bg-green-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-green-600 focus:outline-none focus:ring-4 focus:ring-emerald-100">
+                                        <i class="fa-solid fa-check"></i>
+                                        Approve Pengajuan
                                     </button>
-
                                 </form>
 
                                 <button type="button" id="openRejectModal"

@@ -118,7 +118,7 @@
             <span>Ganti Password</span>
         </a>
 
-        <a href="{{ route('admin.password.reset') }}"
+        {{-- <a href="{{ route('admin.password.reset') }}"
             class="{{ request()->routeIs('admin.password.reset') ? 'sidebar-admin-active' : 'sidebar-admin-default' }}">
 
             <span class="flex h-8 w-8 items-center justify-center rounded-lg {{ request()->routeIs('admin.password.reset') ? 'bg-white/15' : 'bg-orange-50 text-orange-500 group-hover:bg-white' }}">
@@ -127,7 +127,7 @@
 
             <span>Reset Password</span>
 
-        </a>
+        </a> --}}
 
     </nav>
 

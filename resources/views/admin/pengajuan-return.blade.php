@@ -1,3 +1,4 @@
+
 @extends('layouts.admin')
 
 @section('title', 'Pengajuan Return - LokaMarket')
@@ -45,11 +46,8 @@
 
         </section>
 
-
-        {{-- STATISTIK --}}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
-            {{-- TOTAL --}}
             <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
 
                 <div class="flex items-center justify-between">
@@ -74,8 +72,6 @@
 
             </div>
 
-
-            {{-- MENUNGGU --}}
             <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
 
                 <div class="flex items-center justify-between">
@@ -100,8 +96,6 @@
 
             </div>
 
-
-            {{-- DISETUJUI --}}
             <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
 
                 <div class="flex items-center justify-between">
@@ -126,8 +120,6 @@
 
             </div>
 
-
-            {{-- DITOLAK --}}
             <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
 
                 <div class="flex items-center justify-between">
@@ -154,11 +146,8 @@
 
         </div>
 
-
-        {{-- DAFTAR PENGAJUAN --}}
         <section class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
 
-            {{-- HEADER TABEL DAN PENCARIAN --}}
             <div class="border-b border-gray-100 p-5 sm:p-6">
 
                 <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -175,8 +164,6 @@
 
                     </div>
 
-
-                    {{-- FORM PENCARIAN --}}
                     <form
                         id="formSearchReturn"
                         method="GET"
@@ -206,7 +193,6 @@
 
                         </div>
 
-
                         <button
                             id="btnSearchReturn"
                             type="submit"
@@ -215,7 +201,6 @@
                             <i class="fa-solid fa-magnifying-glass"></i>
                             Cari
                         </button>
-
 
                         @if (request()->filled('search'))
 
@@ -236,8 +221,6 @@
 
             </div>
 
-
-            {{-- TAB FILTER STATUS --}}
             <div class="border-b border-gray-100 px-5 sm:px-6">
 
                 <div class="-mb-px flex gap-6 overflow-x-auto">
@@ -276,11 +259,18 @@
 
             </div>
 
-
-            {{-- TABEL --}}
             <div class="overflow-x-auto">
 
-                <table class="w-full min-w-[900px] text-left text-sm">
+                <table class="w-full min-w-[900px] table-fixed text-left text-sm">
+
+                    <colgroup>
+                        <col class="w-[18%]">
+                        <col class="w-[17%]">
+                        <col class="w-[25%]">
+                        <col class="w-[13%]">
+                        <col class="w-[13%]">
+                        <col class="w-[14%]">
+                    </colgroup>
 
                     <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
 
@@ -314,7 +304,6 @@
 
                     </thead>
 
-
                     <tbody class="divide-y divide-gray-100">
 
                         @forelse ($pengajuan as $item)
@@ -331,49 +320,41 @@
 
                             @endphp
 
-
                             <tr class="transition hover:bg-orange-50/50">
 
-                                {{-- PENGAJUAN --}}
-                                <td class="px-6 py-4">
+                                <td class="px-6 py-4 align-top">
 
-                                    <p class="font-semibold text-gray-800">
+                                    <p class="max-w-full whitespace-normal break-words [overflow-wrap:anywhere] font-semibold leading-5 text-gray-800">
                                         {{ $item->pesanan?->nomor_pesanan ?? '-' }}
                                     </p>
 
-                                    <p class="mt-1 max-w-xs text-xs text-gray-500">
+                                    <p class="mt-1 max-w-full whitespace-normal break-words [overflow-wrap:anywhere] text-xs leading-5 text-gray-500">
                                         {{ $item->alasan ?? '-' }}
                                     </p>
 
                                 </td>
 
+                                <td class="px-6 py-4 align-top">
 
-                                {{-- CUSTOMER --}}
-                                <td class="px-6 py-4">
-
-                                    <p class="font-medium text-gray-800">
+                                    <p class="max-w-full whitespace-normal break-words [overflow-wrap:anywhere] font-medium leading-5 text-gray-800">
                                         {{ $item->user?->nama ?? 'Customer tidak ditemukan' }}
                                     </p>
 
-                                    <p class="mt-1 text-xs text-gray-500">
+                                    <p class="mt-1 max-w-full whitespace-normal break-words [overflow-wrap:anywhere] text-xs leading-5 text-gray-500">
                                         {{ $item->user?->email ?? '-' }}
                                     </p>
 
                                 </td>
 
+                                <td class="px-6 py-4 align-top">
 
-                                {{-- KETERANGAN --}}
-                                <td class="px-6 py-4">
-
-                                    <p class="max-w-xs whitespace-normal leading-6 text-gray-600">
+                                    <p class="max-w-full whitespace-normal break-words [overflow-wrap:anywhere] leading-6 text-gray-600">
                                         {{ $item->keterangan ?: '-' }}
                                     </p>
 
                                 </td>
 
-
-                                {{-- TANGGAL --}}
-                                <td class="whitespace-nowrap px-6 py-4 text-gray-600">
+                                <td class="whitespace-nowrap px-6 py-4 align-top text-gray-600">
 
                                     @if ($item->created_at)
 
@@ -391,9 +372,7 @@
 
                                 </td>
 
-
-                                {{-- STATUS --}}
-                                <td class="px-6 py-4">
+                                <td class="px-6 py-4 align-top">
 
                                     <span class="inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold {{ $classItem }}">
                                         {{ $labelItem }}
@@ -401,13 +380,11 @@
 
                                 </td>
 
-
-                                {{-- AKSI --}}
-                                <td class="px-6 py-4 text-right">
+                                <td class="px-6 py-4 text-right align-top">
 
                                     <a
                                         href="{{ route('admin.pengajuanReturn.detail', ['id' => $item->id]) }}"
-                                        class="inline-flex items-center gap-2 rounded-lg bg-[#FFF1E5] px-3 py-2 text-sm font-semibold text-[#D9490B] transition hover:bg-[#FFE4CC] active:scale-[0.98]"
+                                        class="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#FFF1E5] px-3 py-2 text-sm font-semibold text-[#D9490B] transition hover:bg-[#FFE4CC] active:scale-[0.98]"
                                     >
                                         <i class="fa-solid fa-eye"></i>
                                         Detail
@@ -417,10 +394,8 @@
 
                             </tr>
 
-
                         @empty
 
-                            {{-- DATA KOSONG --}}
                             <tr>
 
                                 <td colspan="6" class="px-6 py-14 text-center">
@@ -447,7 +422,6 @@
 
                                     </p>
 
-
                                     @if (request()->filled('search') || $statusAktif !== 'semua')
 
                                         <a
@@ -472,8 +446,6 @@
 
             </div>
 
-
-            {{-- PAGINATION --}}
             <div class="flex flex-col gap-3 border-t border-gray-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
 
                 <p class="text-sm text-gray-500">
@@ -493,7 +465,6 @@
                     pengajuan
 
                 </p>
-
 
                 <div>
                     {{ $pengajuan->withQueryString()->links() }}

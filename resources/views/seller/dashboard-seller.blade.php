@@ -380,7 +380,7 @@
                         Nilai penjualan
                     </div>
 
-                    <a href="#"
+                    <a href="{{ route('seller.laporan') }}"
                         class="text-xs font-bold text-[#E85D04] transition hover:text-[#B94300]">
                         Lihat laporan lengkap
                         <i class="fa-solid fa-arrow-right ml-1"></i>

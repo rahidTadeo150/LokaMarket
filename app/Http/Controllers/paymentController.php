@@ -611,13 +611,7 @@ class paymentController extends Controller
     ) {
         $data = $request->all();
 
-        if (
-            empty($data['order_id']) ||
-            empty($data['status_code']) ||
-            ! isset($data['gross_amount']) ||
-            empty($data['signature_key']) ||
-            empty($data['transaction_status'])
-        ) {
+        if (empty($data['order_id']) || empty($data['status_code']) || ! isset($data['gross_amount']) || empty($data['signature_key']) || empty($data['transaction_status'])) {
             return response()->json([
                 'message' => 'Data notifikasi tidak lengkap.',
             ], 400);
@@ -641,10 +635,7 @@ class paymentController extends Controller
             $serverKey
         );
 
-        if (! hash_equals(
-            $signatureExpected,
-            (string) $data['signature_key']
-        )) {
+        if (! hash_equals($signatureExpected, (string) $data['signature_key'])) {
             Log::warning('Signature notifikasi Midtrans tidak valid.', [
                 'order_id' => $data['order_id'],
             ]);
@@ -657,11 +648,9 @@ class paymentController extends Controller
         try {
             DB::transaction(function () use ($data, $saldoService) {
                 $pesanan = pesanan::where(
-                    'nomor_pesanan',
-                    $data['order_id']
-                )
-                    ->lockForUpdate()
-                    ->first();
+                        'nomor_pesanan',
+                        $data['order_id']
+                    )->lockForUpdate()->first();
 
                 if (! $pesanan) {
                     throw new \RuntimeException(
@@ -700,12 +689,7 @@ class paymentController extends Controller
                 $statusTransaksi = $data['transaction_status'];
                 $fraudStatus = $data['fraud_status'] ?? null;
 
-                $pembayaranBerhasil =
-                    $statusTransaksi === 'settlement' ||
-                    (
-                        $statusTransaksi === 'capture' &&
-                        $fraudStatus === 'accept'
-                    );
+                $pembayaranBerhasil = $statusTransaksi === 'settlement' || ( $statusTransaksi === 'capture' && $fraudStatus === 'accept');
 
                 if ($pembayaranBerhasil) {
                     if (in_array(

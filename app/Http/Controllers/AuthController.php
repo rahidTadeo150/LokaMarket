@@ -22,10 +22,10 @@ class AuthController extends Controller
         return view('auth.register-pembeli');
     }
 
-    public function showRegisterPenjualForm()
-    {
-        return view('auth.register-penjual');
-    }
+    // public function showRegisterPenjualForm()
+    // {
+    //     return view('auth.register-penjual');
+    // }
 
     public function showLoginForm()
     {
@@ -157,15 +157,29 @@ class AuthController extends Controller
 
     public function registerCustomer(Request $request)
     {
+        $noTelp = preg_replace('/\D/', '', (string) $request->no_telp);
+        $noTelp = ltrim($noTelp, '0');
+
+        if (str_starts_with($noTelp, '62')) {
+            $noTelp = substr($noTelp, 2);
+        }
+
+        $noTelp = '+62' . $noTelp;
+
+        $request->merge([
+            'no_telp' => $noTelp,
+        ]);
+
         $validator = Validator::make($request->all(), [
             'username' => 'required|string|max:255',
             'nama' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
-            'no_telp' => 'required|string|max:15|min:10',
+            'no_telp' => 'required|string|max:15|unique:users,no_telp',
             'password' => 'required|min:8',
             'konfirmasi_password' => 'required|same:password',
         ], [
             'email.unique' => 'Email ini sudah digunakan. Silakan gunakan email lain.',
+            'no_telp.unique' => 'Nomor telepon ini sudah digunakan. Silakan gunakan nomor telepon lain.',
         ]);
 
         if ($validator->fails()) {
@@ -180,15 +194,22 @@ class AuthController extends Controller
                     ->with('error', 'Email ini sudah digunakan. Silakan gunakan email lain.');
             }
 
+            if (
+                $request->filled('no_telp') &&
+                $validator->errors()->has('no_telp') &&
+                User::where('no_telp', $noTelp)->exists()
+            ) {
+                return redirect()->back()
+                    ->withInput($request->except('password', 'konfirmasi_password'))
+                    ->with('error', 'Nomor telepon ini sudah digunakan. Silakan gunakan nomor telepon lain.');
+            }
+
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput($request->except('password', 'konfirmasi_password'));
         }
 
         $nama = Str::title(strtolower(trim($request->nama)));
-
-        $noTelp = preg_replace('/\D/', '', $request->no_telp);
-        $noTelp = '+62'.$noTelp;
 
         $token = Str::random(64);
 

@@ -23,7 +23,6 @@
 
     <div class="mx-auto max-w-7xl space-y-7 px-4 py-6 sm:px-6 lg:px-8">
 
-        {{-- NAVIGASI --}}
         <div class="flex items-center justify-between">
             <a href="{{ route('cust.pilihanProduk') }}"
                class="group inline-flex items-center gap-2.5 text-sm font-semibold text-[#72594B] transition hover:text-orange-600">
@@ -39,10 +38,8 @@
             </span>
         </div>
 
-        {{-- DETAIL PRODUK --}}
         <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
 
-            {{-- GALERI FOTO --}}
             <div class="space-y-3 lg:col-span-7">
 
                 <div class="relative overflow-hidden rounded-3xl border border-[#F1DCC8] bg-white p-2 shadow-sm">
@@ -100,7 +97,6 @@
 
                 </div>
 
-                {{-- THUMBNAIL --}}
                 @if ($fotoProduk->isNotEmpty())
 
                     <div class="flex gap-3 overflow-x-auto pb-2">
@@ -123,7 +119,6 @@
 
                 @endif
 
-                {{-- INFORMASI SINGKAT --}}
                 <div class="grid grid-cols-3 gap-3">
 
                     <div class="rounded-2xl border border-[#F1DCC8] bg-white p-3 text-center">
@@ -154,12 +149,10 @@
 
             </div>
 
-            {{-- INFORMASI PRODUK --}}
             <div class="lg:col-span-5">
 
                 <div class="sticky top-24 space-y-5 rounded-3xl border border-[#F1DCC8] bg-white p-5 shadow-sm sm:p-7">
 
-                    {{-- KATEGORI --}}
                     <div class="flex flex-wrap items-center justify-between gap-3">
 
                         <span class="inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-600">
@@ -174,13 +167,11 @@
 
                     </div>
 
-                    {{-- NAMA PRODUK --}}
                     <div>
                         <h1 class="text-2xl font-extrabold leading-snug tracking-tight text-[#3B2115] sm:text-3xl">
                             {{ $produk->nama }}
                         </h1>
 
-                        {{-- RATING --}}
                         <div class="mt-3 flex flex-wrap items-center gap-2.5">
 
                             <div class="flex items-center gap-0.5 text-sm text-amber-400">
@@ -206,7 +197,6 @@
                         </div>
                     </div>
 
-                    {{-- HARGA --}}
                     <div class="rounded-2xl bg-[#FFF7EE] p-4 sm:p-5">
 
                         <p class="text-xs font-semibold text-[#8A7568]">
@@ -227,7 +217,6 @@
 
                     </div>
 
-                    {{-- STOK --}}
                     <div class="flex items-center justify-between gap-3 rounded-2xl border border-[#F1DCC8] p-4">
 
                         <div class="flex items-center gap-3">
@@ -252,7 +241,6 @@
 
                     </div>
 
-                    {{-- LOKASI --}}
                     <div class="flex items-start gap-3">
 
                         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
@@ -272,7 +260,6 @@
 
                     <div class="border-t border-dashed border-[#F1DCC8]"></div>
 
-                    {{-- TOMBOL PEMESANAN --}}
                     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
                         <button type="button"
@@ -307,7 +294,6 @@
         <section id="productInformation"
                 class="overflow-hidden rounded-3xl border border-[#F1DCC8] bg-white shadow-sm">
 
-            {{-- HEADER TAB --}}
             <div class="border-b border-[#F1DCC8] bg-gradient-to-r from-[#FFFCF9] to-white px-5 pt-5 sm:px-7 sm:pt-7">
 
                 <div class="mb-5">
@@ -319,7 +305,6 @@
                     </p>
                 </div>
 
-                {{-- TAB NAVIGATION --}}
                 <div class="flex w-full gap-2 overflow-x-auto pb-3 hide-scrollbar"
                     role="tablist"
                     aria-label="Informasi produk">
@@ -331,10 +316,8 @@
                             aria-controls="tabContent-deskripsi"
                             aria-selected="true"
                             class="product-tab-button flex shrink-0 items-center gap-2 rounded-xl border border-orange-200 bg-orange-500 px-4 py-3 text-xs font-bold text-white shadow-sm shadow-orange-100 transition-all duration-200">
-
                         <i class="fa-solid fa-align-left"></i>
                         Deskripsi
-
                     </button>
 
                     <button type="button"
@@ -347,11 +330,9 @@
 
                         <i class="fa-solid fa-star"></i>
                         Ulasan
-
                         <span class="rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-orange-600">
                             {{ $jumlahUlasan }}
                         </span>
-
                     </button>
 
                     <button type="button"
@@ -361,22 +342,16 @@
                             aria-controls="tabContent-penjual"
                             aria-selected="false"
                             class="product-tab-button flex shrink-0 items-center gap-2 rounded-xl border border-transparent bg-white px-4 py-3 text-xs font-semibold text-[#806B5D] transition-all duration-200 hover:border-orange-100 hover:bg-orange-50 hover:text-orange-600">
-
                         <i class="fa-solid fa-store"></i>
                         Penjual
-
                     </button>
 
                 </div>
 
             </div>
 
-            {{-- TAB CONTENT --}}
             <div class="p-5 sm:p-7 lg:p-8">
 
-                {{-- ==========================================
-                    TAB DESKRIPSI
-                =========================================== --}}
                 <div id="tabContent-deskripsi"
                     data-tab-content="deskripsi"
                     role="tabpanel"
@@ -385,7 +360,6 @@
 
                     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
 
-                        {{-- DESKRIPSI UTAMA --}}
                         <div class="space-y-5 lg:col-span-2">
 
                             <div class="flex items-center gap-3">
@@ -413,7 +387,6 @@
 
                         </div>
 
-                        {{-- INFORMASI SINGKAT --}}
                         <div class="space-y-3">
 
                             <h3 class="text-sm font-extrabold text-[#3B2115]">
@@ -459,7 +432,7 @@
 
                             </div>
 
-                            <div class="rounded-2xl bg-gradient-to-br from-orange-500 to-[#D9490B] p-4 text-white">
+                            <div class="rounded-2xl bg-linear-to-br from-orange-500 to-[#D9490B] p-4 text-white">
 
                                 <div class="flex items-center gap-2">
                                     <i class="fa-solid fa-heart"></i>
@@ -478,17 +451,12 @@
 
                 </div>
 
-
-                {{-- ==========================================
-                    TAB ULASAN
-                =========================================== --}}
                 <div id="tabContent-ulasan"
                     data-tab-content="ulasan"
                     role="tabpanel"
                     aria-labelledby="tabButton-ulasan"
                     class="product-tab-content hidden">
 
-                    {{-- HEADER ULASAN --}}
                     <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
 
                         <div>
@@ -507,7 +475,6 @@
 
                     </div>
 
-                    {{-- RINGKASAN RATING --}}
                     <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
 
                         <div class="flex flex-col items-center justify-center rounded-2xl border border-orange-100 bg-gradient-to-br from-[#FFFAF5] to-white p-5 text-center">
@@ -560,7 +527,6 @@
 
                     </div>
 
-                    {{-- DAFTAR ULASAN --}}
                     <div class="mt-7">
 
                         <div class="mb-4 flex items-center justify-between gap-3">
@@ -579,7 +545,6 @@
 
                                 <article class="rounded-2xl border border-[#F1DCC8] bg-white p-4 transition hover:border-orange-200 sm:p-5">
 
-                                    {{-- IDENTITAS PEMBELI --}}
                                     <div class="flex items-start justify-between gap-3">
 
                                         <div class="flex min-w-0 items-center gap-3">
@@ -607,7 +572,6 @@
 
                                     </div>
 
-                                    {{-- RATING --}}
                                     <div class="mt-4 flex items-center gap-2">
 
                                         <div class="flex gap-0.5 text-xs text-amber-400">
@@ -624,14 +588,12 @@
 
                                     </div>
 
-                                    {{-- ISI ULASAN --}}
                                     @if ($item->ulasan)
                                         <p class="mt-3 whitespace-pre-line break-words text-sm leading-7 text-[#72594B]">
                                             {{ $item->ulasan }}
                                         </p>
                                     @endif
 
-                                    {{-- TAG ULASAN --}}
                                     @if (!empty($item->tag_ulasan))
                                         <div class="mt-3 flex flex-wrap gap-2">
 
@@ -645,7 +607,6 @@
                                         </div>
                                     @endif
 
-                                    {{-- FOTO ULASAN --}}
                                     @if ($item->foto->isNotEmpty())
 
                                         <div class="mt-4 flex flex-wrap gap-2">
@@ -694,7 +655,6 @@
 
                         </div>
 
-                        {{-- PAGINATION --}}
                         @if ($ulasan->hasPages())
                             <div class="mt-6 border-t border-[#F1DCC8] pt-5">
                                 {{ $ulasan->links() }}
@@ -705,10 +665,6 @@
 
                 </div>
 
-
-                {{-- ==========================================
-                    TAB PENJUAL
-                =========================================== --}}
                 <div id="tabContent-penjual"
                     data-tab-content="penjual"
                     role="tabpanel"
@@ -717,7 +673,6 @@
 
                     <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
 
-                        {{-- PROFIL TOKO --}}
                         <div class="rounded-2xl border border-[#F1DCC8] bg-gradient-to-br from-[#FFFAF5] to-white p-5 sm:p-6 lg:col-span-2">
 
                             <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -766,7 +721,9 @@
                                     </div>
 
                                     <p class="text-xs leading-6 text-[#72594B]">
-                                        {{ $produk->toko->alamat ?: 'Alamat toko belum tersedia.' }}
+                                        {{ $produk->toko->kecamatan->nama ?? 'Kecamatan belum tersedia' }},
+                                        {{ $produk->toko->kota->nama ?? '-' }},
+                                        {{ $produk->toko->provinsi->nama ?? '-' }}
                                     </p>
 
                                 </div>
@@ -784,7 +741,6 @@
 
                         </div>
 
-                        {{-- STATISTIK TOKO --}}
                         <div class="space-y-3">
 
                             <h4 class="text-sm font-extrabold text-[#3B2115]">
@@ -864,8 +820,6 @@
 
         </section>
 
-
-        {{-- PRODUK LAINNYA --}}
         <section class="space-y-5">
 
             <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -916,8 +870,7 @@
 
         </section>
 
-        {{-- BANNER --}}
-        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#D9490B] via-orange-500 to-[#FF922E] px-6 py-8 shadow-sm sm:px-8 lg:px-10">
+        <section class="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#D9490B] via-orange-500 to-[#FF922E] px-6 py-8 shadow-sm sm:px-8 lg:px-10">
 
             <div class="pointer-events-none absolute -right-12 -top-20 h-56 w-56 rounded-full bg-white/10 blur-2xl"></div>
             <div class="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-white/10 blur-2xl"></div>
@@ -952,7 +905,6 @@
 
         </section>
 
-        {{-- MODAL PEMESANAN --}}
         <div id="orderSheet"
              data-product-id="{{ $produk->id }}"
              data-product-price="{{ $produk->harga }}"
@@ -1020,10 +972,8 @@
 
                     </div>
 
-                    {{-- BODY MODAL --}}
                     <div class="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5">
 
-                        {{-- PRODUK --}}
                         <div class="flex items-center gap-3">
 
                             <div class="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-orange-100 bg-orange-50">
@@ -1064,7 +1014,6 @@
 
                         <div class="border-t border-dashed border-orange-200"></div>
 
-                        {{-- KUANTITAS --}}
                         <div class="flex items-center justify-between gap-3">
 
                             <div>
@@ -1106,7 +1055,6 @@
 
                         </div>
 
-                        {{-- RINGKASAN --}}
                         <div class="rounded-2xl border border-orange-100 bg-[#FFFAF5] p-4">
 
                             <div class="flex items-center justify-between gap-3">
@@ -1146,7 +1094,6 @@
 
                     </div>
 
-                    {{-- FOOTER MODAL --}}
                     <div class="shrink-0 border-t border-orange-100 bg-white px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
 
                         <button type="button"

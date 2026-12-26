@@ -379,7 +379,7 @@ class returnController extends Controller
                 $pesanan = pesanan::whereKey($pengajuan->pesanan_id)->lockForUpdate()->firstOrFail();
 
                 $pengajuan->update([
-                    'status' => 'diproses',
+                    'status' => 'disetujui',
                     'catatan_admin' => null,
                 ]);
 
@@ -438,7 +438,6 @@ class returnController extends Controller
                 );
 
         } catch (ValidationException $e) {
-
             throw $e;
         } catch (\Throwable $e) {
 

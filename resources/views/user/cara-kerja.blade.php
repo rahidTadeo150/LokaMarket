@@ -5,7 +5,6 @@
 @section('content')
     <main>
         
-        {{-- Header Page --}}
         <section class="bg-orange-100 m-10 rounded-md">
             <div class="mx-auto flex min-h-65 max-w-7xl flex-col items-center justify-center px-4 text-center">
                 <span class="mb-1.5 text-sm font-extrabold uppercase tracking-wider text-orange-600">
@@ -21,7 +20,6 @@
             </div>
         </section>
     
-        {{-- Tata Cara Pembeli --}}
         <section class="bg-white py-16">
             <div class="mx-auto max-w-7xl px-4">
                 <div class="mb-10 text-center">
@@ -98,7 +96,6 @@
                     </div>
     
     
-                    {{-- Step 04 --}}
                     <div class="group relative rounded-2xl border border-orange-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                         <div class="mb-5 flex items-center justify-between">
                             <span class="text-3xl font-bold text-orange-400">
@@ -118,7 +115,7 @@
                     </div>
                 </div>
                 <div class="mt-10 text-center">
-                    <a href="#"
+                    <a href="{{ route('cust.pilihanProduk') }}"
                        class="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-[#F2600C] to-[#FDB813] px-6 py-3 text-sm font-semibold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">
                         Mulai Belanja
                         <i class="fa-solid fa-arrow-right text-xs"></i>
@@ -126,7 +123,7 @@
                 </div>
             </div>
         </section>
-        {{-- Tata Cara Penjual --}}
+
         <section class="bg-orange-50 py-16">
             <div class="mx-auto max-w-7xl px-4">
                 <div class="mb-10 text-center">
@@ -246,7 +243,7 @@
                     </div>
                 </div>
                 <div class="mt-10 text-center">
-                    <a href="#"
+                    <a href="{{ route('cust.benefitUpgradeAccount') }}"
                        class="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-[#F2600C] to-[#FDB813] px-6 py-3 text-sm font-semibold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">
                         Upgrade Sebagai Penjual
                         <i class="fa-solid fa-arrow-right text-xs"></i>

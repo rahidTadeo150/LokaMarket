@@ -83,12 +83,6 @@
                             </p>
                         @endif
 
-                        @if ($rekening->isEmpty())
-                            <p class="mt-2 text-xs text-orange-50">
-                                Tambahkan rekening terlebih dahulu untuk melakukan pencairan.
-                            </p>
-                        @endif
-
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">

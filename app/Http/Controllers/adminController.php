@@ -31,18 +31,60 @@ class adminController extends Controller
     public function dashboardAdmin()
     {
 
+        $tanggalSekarang = now();
+
         $totalPengguna = User::count();
         $totalToko = toko::count();
         $totalProduk = produk::count();
 
-        $totalPengajuan = pengajuan_toko::where(
-            'status',
-            'pending'
-        )->count();
-
+        $totalPengajuan = pengajuan_toko::where('status', 'pending')->count();
         $pengajuanToko = pengajuan_toko::with('user')->where('status', 'pending')->latest()->take(5)->get();
-
         $tokoTerbaru = toko::with('user')->latest()->take(5)->get();
+        $pesananTerbaru = pesanan::with('user')->latest()->take(5)->get();
+        $awalGrafik = $tanggalSekarang->copy()->subMonths(5)->startOfMonth();
+
+        $dataGrafik = User::selectRaw("
+                DATE_FORMAT(created_at, '%Y-%m') as periode,
+                COUNT(*) as total
+            ")->whereBetween('created_at', [
+            $awalGrafik,
+            $tanggalSekarang,
+        ])->groupBy('periode')->pluck('total', 'periode');
+
+        $grafikPengguna = collect();
+
+        for ($i = 5; $i >= 0; $i--) {
+            $tanggal = $tanggalSekarang->copy()->subMonths($i);
+            $periode = $tanggal->format('Y-m');
+
+            $grafikPengguna->push([
+                'bulan' => $tanggal->translatedFormat('M'),
+                'total' => (int) ($dataGrafik[$periode] ?? 0),
+            ]);
+        }
+
+        $totalPenggunaPeriode = $grafikPengguna->sum('total');
+
+        $penggunaBulanIni = User::whereBetween('created_at', [
+            $tanggalSekarang->copy()->startOfMonth(),
+            $tanggalSekarang->copy()->endOfMonth(),
+        ])->count();
+
+        $penggunaBulanLalu = User::whereBetween('created_at', [
+            $tanggalSekarang->copy()->subMonth()->startOfMonth(),
+            $tanggalSekarang->copy()->subMonth()->endOfMonth(),
+        ])->count();
+
+        if ($penggunaBulanLalu > 0) {
+            $pertumbuhanPengguna = round(
+                (($penggunaBulanIni - $penggunaBulanLalu) / $penggunaBulanLalu) * 100,
+                1
+            );
+        } elseif ($penggunaBulanIni > 0) {
+            $pertumbuhanPengguna = 100;
+        } else {
+            $pertumbuhanPengguna = 0;
+        }
 
         return view('admin.dashboard-admin', compact(
             'totalPengguna',
@@ -50,17 +92,25 @@ class adminController extends Controller
             'totalProduk',
             'totalPengajuan',
             'pengajuanToko',
-            'tokoTerbaru'
+            'tokoTerbaru',
+            'pesananTerbaru',
+            'grafikPengguna',
+            'totalPenggunaPeriode',
+            'penggunaBulanIni',
+            'pertumbuhanPengguna'
         ));
+
     }
 
     public function penggunaPage()
     {
+
         $users = User::where('role', '!=', 'admin')->latest()->paginate(20);
 
         return view('admin.admin-pengguna', compact(
             'users'
         ));
+
     }
 
     public function statistikAdminPage()

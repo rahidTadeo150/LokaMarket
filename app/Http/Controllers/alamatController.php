@@ -181,8 +181,14 @@ class alamatController extends Controller
 
     public function setDefault(Request $request, $id)
     {
-
         $user = Auth::user();
+
+        if ($user->alamat()->count() <= 1) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Alamat utama tidak dapat diubah karena Anda hanya memiliki satu alamat.',
+            ], 422);
+        }
 
         DB::transaction(function () use ($user, $id, &$alamat) {
 
@@ -204,6 +210,5 @@ class alamatController extends Controller
             'message' => 'Alamat utama berhasil diperbarui.',
             'alamat' => $alamat->id,
         ]);
-
     }
 }

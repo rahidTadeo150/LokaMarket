@@ -12,18 +12,9 @@ document.addEventListener("DOMContentLoaded", () => {
             input: addressForm.querySelector("#label"),
             error: addressForm.querySelector("#label-error"),
             validate: (value) => {
-                if (!value) {
-                    return "Nama alamat tidak boleh kosong!";
-                }
-
-                if (value.length < 2) {
-                    return "Nama alamat minimal 2 karakter!";
-                }
-
-                if (value.length > 50) {
-                    return "Nama alamat maksimal 50 karakter!";
-                }
-
+                if (!value) return "Nama alamat tidak boleh kosong!";
+                if (value.length < 2) return "Nama alamat minimal 2 karakter!";
+                if (value.length > 50) return "Nama alamat maksimal 50 karakter!";
                 return "";
             },
         },
@@ -32,17 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
             input: addressForm.querySelector("#nama_penerima"),
             error: addressForm.querySelector("#nama-penerima-error"),
             validate: (value) => {
-                if (!value) {
-                    return "Nama penerima tidak boleh kosong!";
-                }
-
-                if (value.length < 3) {
-                    return "Nama penerima minimal 3 karakter!";
-                }
-
-                if (value.length > 100) {
-                    return "Nama penerima maksimal 100 karakter!";
-                }
+                if (!value) return "Nama penerima tidak boleh kosong!";
+                if (value.length < 3) return "Nama penerima minimal 3 karakter!";
+                if (value.length > 100) return "Nama penerima maksimal 100 karakter!";
 
                 if (!/^[a-zA-Z\s.'-]+$/.test(value)) {
                     return "Nama penerima hanya boleh berisi huruf!";
@@ -56,24 +39,12 @@ document.addEventListener("DOMContentLoaded", () => {
             input: addressForm.querySelector("#no_telepon"),
             error: addressForm.querySelector("#no-telepon-error"),
             validate: (value) => {
-                value = value.replace(/\D/g, "");
-                value = value.replace(/^0+/, "");
+                const nomor = value.replace(/\D/g, "");
 
-                if (!value) {
-                    return "Nomor telepon tidak boleh kosong!";
-                }
-
-                if (!value.startsWith("8")) {
-                    return "Nomor telepon harus diawali angka 8!";
-                }
-
-                if (value.length < 9) {
-                    return "Nomor telepon minimal 9 digit!";
-                }
-
-                if (value.length > 14) {
-                    return "Nomor telepon maksimal 14 digit!";
-                }
+                if (!nomor) return "Nomor telepon tidak boleh kosong!";
+                if (!/^8/.test(nomor)) return "Nomor telepon harus diawali angka 8!";
+                if (nomor.length < 9) return "Nomor telepon minimal 9 digit!";
+                if (nomor.length > 12) return "Nomor telepon maksimal 12 digit!";
 
                 return "";
             },
@@ -85,13 +56,8 @@ document.addEventListener("DOMContentLoaded", () => {
             validate: (value) => {
                 value = value.replace(/\D/g, "");
 
-                if (!value) {
-                    return "Kode pos tidak boleh kosong!";
-                }
-
-                if (value.length !== 5) {
-                    return "Kode pos harus terdiri dari 5 digit!";
-                }
+                if (!value) return "Kode pos tidak boleh kosong!";
+                if (value.length !== 5) return "Kode pos harus terdiri dari 5 digit!";
 
                 return "";
             },
@@ -101,17 +67,9 @@ document.addEventListener("DOMContentLoaded", () => {
             input: addressForm.querySelector("#alamat_lengkap"),
             error: addressForm.querySelector("#alamat-lengkap-error"),
             validate: (value) => {
-                if (!value) {
-                    return "Alamat lengkap tidak boleh kosong!";
-                }
-
-                if (value.length < 10) {
-                    return "Alamat lengkap minimal 10 karakter!";
-                }
-
-                if (value.length > 500) {
-                    return "Alamat lengkap maksimal 500 karakter!";
-                }
+                if (!value) return "Alamat lengkap tidak boleh kosong!";
+                if (value.length < 10) return "Alamat lengkap minimal 10 karakter!";
+                if (value.length > 500) return "Alamat lengkap maksimal 500 karakter!";
 
                 return "";
             },
@@ -161,9 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function validateField(field) {
-        if (!field.input) {
-            return false;
-        }
+        if (!field.input) return false;
 
         const value = field.input.value.trim();
         const message = field.validate(value);
@@ -174,7 +130,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         clearError(field);
-
         return true;
     }
 
@@ -189,7 +144,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!field.input.value) {
                 showError(field, field.message);
-
                 valid = false;
             } else {
                 clearError(field);
@@ -227,9 +181,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         field.input.addEventListener("input", () => {
             if (field.input.id === "no_telepon") {
-                field.input.value = field.input.value
-                    .replace(/\D/g, "")
-                    .replace(/^0+/, "");
+                let nomor = field.input.value.replace(/\D/g, "");
+
+                if (nomor.startsWith("62")) {
+                    nomor = nomor.substring(2);
+                }
+
+                nomor = nomor.replace(/^0+/, "").slice(0, 12);
+
+                field.input.value = nomor;
             }
 
             if (field.input.id === "kode_pos") {
@@ -248,9 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
     locationFields.forEach((field) => {
         if (!field.input) return;
 
-        field.input.addEventListener("change", () => {
-            validateForm();
-        });
+        field.input.addEventListener("change", validateForm);
     });
 
     addressForm.addEventListener("submit", (event) => {
@@ -264,18 +222,28 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             });
 
-            if (firstInvalidField && firstInvalidField.input) {
+            if (firstInvalidField?.input) {
                 firstInvalidField.input.focus();
             } else {
                 const firstInvalidLocation = locationFields.find((field) => {
                     return !field.input || !field.input.value;
                 });
 
-                if (firstInvalidLocation && firstInvalidLocation.input) {
+                if (firstInvalidLocation?.input) {
                     firstInvalidLocation.input.focus();
                 }
             }
+
+            return;
         }
+
+        const phoneInput = inputForm.no_telepon.input;
+
+        if (phoneInput) {
+            phoneInput.value = "0" + phoneInput.value.replace(/\D/g, "");
+        }
+
+        submitBtn.disabled = true;
     });
 
     validateForm();

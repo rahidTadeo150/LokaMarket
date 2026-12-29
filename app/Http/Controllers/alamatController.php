@@ -13,17 +13,17 @@ class alamatController extends Controller
 {
     private function formatNomorTelepon($nomor)
     {
-
         $nomor = preg_replace('/\D/', '', $nomor);
 
         if (str_starts_with($nomor, '0')) {
             $nomor = substr($nomor, 1);
-        } elseif (str_starts_with($nomor, '62')) {
+        }
+
+        if (str_starts_with($nomor, '62')) {
             $nomor = substr($nomor, 2);
         }
 
-        return '+62'.$nomor;
-
+        return '+62' . $nomor;
     }
 
     private function validasiLokasi(Request $request)
@@ -55,7 +55,7 @@ class alamatController extends Controller
         $validated = $request->validate([
             'label' => 'required|string|max:50',
             'nama_penerima' => 'required|string|max:100',
-            'no_telepon' => 'required|string|max:20|min:10',
+            'no_telepon' => 'required|string|regex:/^8[0-9]{8,11}$/',
 
             'provinsi' => 'required|exists:provinsi,id',
             'kota' => 'required|exists:kota,id',
@@ -89,7 +89,7 @@ class alamatController extends Controller
     }
 
     public function storeAlamat(Request $request)
-    {
+    {   
 
         $user = Auth::user();
 

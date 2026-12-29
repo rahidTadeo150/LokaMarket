@@ -227,10 +227,10 @@
                                     autocomplete="off"
                                     placeholder="8123456789" 
                                     inputmode="numeric"
+                                    maxlength="12"
                                     class="min-w-0 flex-1 rounded-r-xl border border-orange-100 bg-[#FFFCF9] px-4 py-3 text-sm text-[#3B2115] outline-none transition placeholder:text-[#C8B5A8] focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
                             
                             </div>
-
                             <p id="no-telepon-error" class="mt-2 hidden text-xs font-medium text-red-500"></p>
 
                         </div>

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\produk;
-use App\Models\Wishlist;
+use App\Models\wishlist;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,7 +14,7 @@ class WishlistController extends Controller {
 
         $produk = produk::where('slug', $slug)->firstOrFail();
 
-        $wishlist = Wishlist::where('user_id', Auth::id())->where('produk_id', $produk->id)->first();
+        $wishlist = wishlist::where('user_id', Auth::id())->where('produk_id', $produk->id)->first();
 
         if ($wishlist) {
             $wishlist->delete();
@@ -27,7 +27,7 @@ class WishlistController extends Controller {
 
         }
 
-        Wishlist::create([
+        wishlist::create([
             'user_id' => Auth::id(),
             'produk_id' => $produk->id,
         ]);

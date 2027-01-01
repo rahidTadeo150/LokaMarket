@@ -2,7 +2,7 @@
 
 namespace App\View\Composers;
 
-use App\Models\Pesanan;
+use App\Models\pesanan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
@@ -25,7 +25,7 @@ class SellerLayoutComposer
 
                 $tokoId = $user->toko->id;
 
-                $jumlahPesananSeller = Pesanan::query()->whereIn('status', [
+                $jumlahPesananSeller = pesanan::query()->whereIn('status', [
                     'dibayar',
                     'diproses',
                 ])->whereHas('detail.produk', function ($query) use ($tokoId) {

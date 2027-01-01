@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\penarikan_saldo;
+use App\Models\Penarikan_saldo;
 use App\Models\Rekening_penjual;
 use App\Models\toko;
 use Illuminate\Http\Request;
@@ -101,7 +101,7 @@ class rekeningSellerController extends Controller
 
                 $rekening = Rekening_penjual::where('toko_id', $toko->id)->whereKey($id)->lockForUpdate()->firstOrFail();
 
-                $masihDigunakan = penarikan_saldo::where(
+                $masihDigunakan = Penarikan_saldo::where(
                     'rekening_penjual_id',
                     $rekening->id
                 )->exists();

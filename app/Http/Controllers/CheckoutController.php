@@ -88,7 +88,7 @@ class CheckoutController extends Controller
     public function pesananSayaPage(Request $request)
     {
 
-        $query = Pesanan::where('user_id', $request->user()->id)->with('detail')->latest();
+        $query = pesanan::where('user_id', $request->user()->id)->with('detail')->latest();
 
         if ($request->filled('q')) {
 
@@ -112,7 +112,7 @@ class CheckoutController extends Controller
 
         $pesanan = $query->paginate(5)->withQueryString();
 
-        $pesananPengguna = Pesanan::where('user_id', $request->user()->id);
+        $pesananPengguna = pesanan::where('user_id', $request->user()->id);
 
         $jumlahPesanan = (clone $pesananPengguna)->count();
         $jumlahMenunggu = (clone $pesananPengguna)->where('status', 'menunggu_pembayaran')->count();

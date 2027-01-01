@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\Pesanan;
+use App\Models\pesanan;
 use App\Models\saldo_penjual;
 use App\Models\SaldoPenjual;
 use App\Models\transaksi_saldo;
@@ -16,7 +16,7 @@ class SaldoPenjualService
 
         DB::transaction(function () use ($pesanan) {
 
-            $pesanan = Pesanan::with('detail.produk.toko')->whereKey($pesanan->id)->lockForUpdate()->firstOrFail();
+            $pesanan = pesanan::with('detail.produk.toko')->whereKey($pesanan->id)->lockForUpdate()->firstOrFail();
 
             foreach ($pesanan->detail as $detail) {
 

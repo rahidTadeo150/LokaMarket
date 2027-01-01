@@ -60,7 +60,7 @@ class produk extends Model
     public function wishlist()
     {
 
-        return $this->hasMany(Wishlist::class, 'produk_id');
+        return $this->hasMany(wishlist::class, 'produk_id');
 
     }
 

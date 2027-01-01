@@ -21,7 +21,7 @@ class return_produk extends Model
     public function pesanan()
     {
 
-        return $this->belongsTo(Pesanan::class, 'pesanan_id');
+        return $this->belongsTo(pesanan::class, 'pesanan_id');
         
     }
 

@@ -2,7 +2,7 @@
 
 namespace App\View\Composers;
 
-use App\Models\Keranjang;
+use App\Models\keranjang;
 use App\Models\pesan_chat;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -20,7 +20,7 @@ class CustomerLayoutComposer
 
         if ($user) {
 
-            $keranjang = Keranjang::where('user_id', $user->id)
+            $keranjang = keranjang::where('user_id', $user->id)
                 ->first();
 
             if ($keranjang) {

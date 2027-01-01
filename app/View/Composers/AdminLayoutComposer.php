@@ -3,7 +3,7 @@
 namespace App\View\Composers;
 
 use App\Models\Penarikan_saldo;
-use App\Models\Pengajuan_toko;
+use App\Models\pengajuan_toko;
 use App\Models\return_produk;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -29,7 +29,7 @@ class AdminLayoutComposer
 
             $jumlahWithdraw = Penarikan_saldo::where('status', 'pending')->count();
 
-            $jumlahPengajuanToko = Pengajuan_toko::where('status', 'pending')->count();
+            $jumlahPengajuanToko = pengajuan_toko::where('status', 'pending')->count();
 
             $jumlahPengajuanReturn = return_produk::where('status', 'pending')->count();
         }

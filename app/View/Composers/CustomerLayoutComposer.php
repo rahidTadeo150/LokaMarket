@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\composers;
+namespace App\View\Composers;
 
 use App\Models\Keranjang;
 use App\Models\pesan_chat;

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Kategori;
+use App\Models\kategori;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -84,7 +84,7 @@ class KategoriSeeder extends Seeder
         ];
 
         foreach ($kategoriList as $kategori) {
-            Kategori::create([
+            kategori::create([
                 'nama' => $kategori['nama'],
                 'slug' => Str::slug($kategori['nama']),
                 'icon' => $kategori['icon'],

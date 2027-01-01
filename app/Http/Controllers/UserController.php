@@ -238,7 +238,7 @@ class UserController extends Controller
             return redirect()->route('cust.statusPengajuan');
         }
 
-        $provinsi = Provinsi::orderBy('nama')->get();
+        $provinsi = provinsi::orderBy('nama')->get();
 
         return view('user.form-daftar-toko', compact('provinsi'));
     }
@@ -338,7 +338,7 @@ class UserController extends Controller
             'kecamatan'
         ])->findOrFail($id);
 
-        $provinsi = Provinsi::orderBy('nama')->get();
+        $provinsi = provinsi::orderBy('nama')->get();
 
         return view('user.form-edit-alamat', compact(
             'alamat',

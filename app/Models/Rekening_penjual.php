@@ -29,7 +29,7 @@ class Rekening_penjual extends Model
     public function toko()
     {
 
-        return $this->belongsTo(Toko::class, 'toko_id');
+        return $this->belongsTo(toko::class, 'toko_id');
 
     }
 }

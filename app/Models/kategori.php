@@ -16,7 +16,7 @@ class kategori extends Model
     public function produk()
     {
 
-        return $this->hasMany(Produk::class);
+        return $this->hasMany(produk::class);
         
     }
 }

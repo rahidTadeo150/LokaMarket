@@ -32,7 +32,7 @@ class produk extends Model
     public function toko()
     {
 
-        return $this->belongsTo(Toko::class);
+        return $this->belongsTo(toko::class);
 
     }
 

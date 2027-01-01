@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\alamat_pengguna;
-use App\Models\Kecamatan;
+use App\Models\kecamatan;
 use App\Models\keranjang;
 use App\Models\produk;
 use App\Services\RajaOngkirPostalCodeService;
@@ -43,7 +43,7 @@ class ongkirController extends Controller
                 ],
             ]);
 
-            $kecamatan = Kecamatan::findOrFail(
+            $kecamatan = kecamatan::findOrFail(
                 $validated['kecamatan_id']
             );
 

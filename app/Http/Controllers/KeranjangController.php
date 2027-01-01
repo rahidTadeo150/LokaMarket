@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\detail_keranjang;
 use App\Models\Keranjang;
 use App\Models\DetailKeranjang;
-use App\Models\Produk;
+use App\Models\produk;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -18,7 +18,7 @@ class KeranjangController extends Controller
             'quantity' => 'required|integer|min:1',
         ]);
 
-        $produk = Produk::findOrFail(
+        $produk = produk::findOrFail(
             $validated['produk_id']
         );
 

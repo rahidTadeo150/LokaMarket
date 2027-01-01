@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use App\View\Composers\AdminLayoutComposer;
-use App\View\composers\CustomerLayoutComposer;
+use App\View\Composers\CustomerLayoutComposer;
 use App\View\Composers\SellerLayoutComposer;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;

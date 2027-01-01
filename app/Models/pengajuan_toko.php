@@ -50,21 +50,21 @@ class pengajuan_toko extends Model
     public function provinsi()
     {
 
-        return $this->belongsTo(Provinsi::class, 'provinsi_id');
+        return $this->belongsTo(provinsi::class, 'provinsi_id');
 
     }
 
     public function kota()
     {
 
-        return $this->belongsTo(Kota::class, 'kota_id');
+        return $this->belongsTo(kota::class, 'kota_id');
 
     }
 
     public function kecamatan()
     {
 
-        return $this->belongsTo(Kecamatan::class, 'kecamatan_id');
+        return $this->belongsTo(kecamatan::class, 'kecamatan_id');
 
     }
 

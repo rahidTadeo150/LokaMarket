@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\penarikan_saldo;
 use App\Models\Rekening_penjual;
-use App\Models\Toko;
+use App\Models\toko;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -97,7 +97,7 @@ class rekeningSellerController extends Controller
 
             DB::transaction(function () use ($id, $toko) {
 
-                Toko::whereKey($toko->id)->lockForUpdate()->firstOrFail();
+                toko::whereKey($toko->id)->lockForUpdate()->firstOrFail();
 
                 $rekening = Rekening_penjual::where('toko_id', $toko->id)->whereKey($id)->lockForUpdate()->firstOrFail();
 
@@ -163,7 +163,7 @@ class rekeningSellerController extends Controller
 
             DB::transaction(function () use ($id, $toko) {
 
-                Toko::whereKey($toko->id)->lockForUpdate()->firstOrFail();
+                toko::whereKey($toko->id)->lockForUpdate()->firstOrFail();
 
                 $rekening = Rekening_penjual::where('toko_id', $toko->id)->whereKey($id)->lockForUpdate()->firstOrFail();
 

@@ -12,7 +12,7 @@ class WishlistController extends Controller {
 
     public function toggle(string $slug): JsonResponse {
 
-        $produk = Produk::where('slug', $slug)->firstOrFail();
+        $produk = produk::where('slug', $slug)->firstOrFail();
 
         $wishlist = Wishlist::where('user_id', Auth::id())->where('produk_id', $produk->id)->first();
 

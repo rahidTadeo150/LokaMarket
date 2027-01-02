@@ -1,10 +1,11 @@
+
 @extends('layouts.seller')
 
 @section('title', 'Saldo Penjual - LokaMarket')
 
 @section('content')
 
-    <div class="min-h-screen bg-[#FFF9F4] px-4 py-6 sm:px-6 lg:px-8">
+    <div class="min-h-screen bg-[#FFFBF2] px-4 py-6 sm:px-6 lg:px-8">
 
         <div class="mx-auto max-w-7xl space-y-6">
 
@@ -13,27 +14,27 @@
             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#008779]">
                         Keuangan Toko
                     </p>
-                    <h1 class="mt-2 text-2xl font-extrabold tracking-tight text-[#3B2115] sm:text-3xl">
+                    <h1 class="mt-2 text-2xl font-extrabold tracking-tight text-[#102A24] sm:text-3xl">
                         Saldo Penjual
                     </h1>
-                    <p class="mt-2 text-sm text-[#8A7264]">
+                    <p class="mt-2 text-sm text-[#72594B]">
                         Pantau pendapatan dan kelola pencairan dana toko kamu.
                     </p>
                 </div>
 
                 <div class="flex flex-col gap-2 sm:flex-row">
 
-                    <a href="{{ route('seller.withdraw') }}"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-200 bg-white px-5 py-3 text-sm font-bold text-orange-600 shadow-sm transition hover:border-orange-400 hover:bg-orange-50">
+                    <a href="{{ route('seller.balance.history') }}"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#008779]/20 bg-white px-5 py-3 text-sm font-bold text-[#008779] shadow-sm transition hover:border-[#008779] hover:bg-[#FFFBF2]">
                         <i class="fa-solid fa-clock-rotate-left"></i>
                         Riwayat Withdraw
                     </a>
 
                     <button type="button" onclick="openRekeningModal()"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F97316] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-orange-200/60 transition hover:bg-[#D9490B]">
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#008779] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#008779]/20 transition hover:bg-[#006F63]">
                         <i class="fa-solid fa-plus"></i>
                         Tambah Rekening
                     </button>
@@ -42,7 +43,7 @@
 
             </div>
 
-            <section class="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#F97316] via-[#F56713] to-[#C1440E] p-6 text-white shadow-xl shadow-orange-200/50 sm:p-8">
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F9BA32] to-[#008779] p-6 text-white shadow-xl shadow-[#008779]/20 sm:p-8">
 
                 <div class="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border-35 border-white/10"></div>
                 <div class="pointer-events-none absolute -bottom-24 right-32 h-48 w-48 rounded-full bg-white/5"></div>
@@ -51,7 +52,7 @@
 
                     <div>
 
-                        <div class="flex items-center gap-2 text-sm text-orange-50">
+                        <div class="flex items-center gap-2 text-sm text-white/90">
                             <i class="fa-solid fa-wallet"></i>
                             Total saldo tersedia
                         </div>
@@ -60,25 +61,25 @@
                             Rp {{ number_format($saldo->saldo_tersedia, 0, ',', '.') }}
                         </p>
 
-                        <p class="mt-3 max-w-md text-xs leading-5 text-orange-50">
+                        <p class="mt-3 max-w-md text-xs leading-5 text-white/90">
                             Dana yang dapat digunakan untuk mengajukan pencairan ke rekening terdaftar.
                         </p>
 
                         <button type="button"
                             onclick="openWithdrawModal()"
                             @disabled($rekening->isEmpty() || (int) $saldo->saldo_tersedia < 10000)
-                            class="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-[#D9490B] shadow-sm transition hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-60">
+                            class="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-[#008779] shadow-sm transition hover:bg-[#FFFBF2] disabled:cursor-not-allowed disabled:opacity-60">
 
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             Tarik Saldo
                         </button>
 
                         @if ($rekening->isEmpty())
-                            <p class="mt-2 text-xs text-orange-50">
+                            <p class="mt-2 text-xs text-white/90">
                                 Tambahkan rekening terlebih dahulu untuk melakukan pencairan.
                             </p>
                         @elseif ((int) $saldo->saldo_tersedia < 10000)
-                            <p class="mt-2 text-xs text-orange-50">
+                            <p class="mt-2 text-xs text-white/90">
                                 Saldo belum mencukupi minimum pencairan Rp10.000.
                             </p>
                         @endif
@@ -89,7 +90,7 @@
 
                         <div class="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
 
-                            <div class="flex items-center gap-2 text-xs text-orange-50">
+                            <div class="flex items-center gap-2 text-xs text-white/90">
                                 <i class="fa-regular fa-clock"></i>
                                 Saldo pending
                             </div>
@@ -98,15 +99,15 @@
                                 Rp {{ number_format($saldo->saldo_pending, 0, ',', '.') }}
                             </p>
 
-                            <p class="mt-2 text-[10px] leading-4 text-orange-100">
+                            <p class="mt-2 text-[10px] leading-4 text-white/80">
                                 Menunggu pesanan selesai
                             </p>
 
                         </div>
 
                         <div class="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
-                            
-                            <div class="flex items-center gap-2 text-xs text-orange-50">
+
+                            <div class="flex items-center gap-2 text-xs text-white/90">
                                 <i class="fa-solid fa-lock"></i>
                                 Saldo ditahan
                             </div>
@@ -115,7 +116,7 @@
                                 Rp {{ number_format($saldo->saldo_ditahan, 0, ',', '.') }}
                             </p>
 
-                            <p class="mt-2 text-[10px] leading-4 text-orange-100">
+                            <p class="mt-2 text-[10px] leading-4 text-white/80">
                                 Dalam proses pencairan
                             </p>
 
@@ -128,51 +129,51 @@
             </section>
 
             <div class="grid gap-4 md:grid-cols-3">
-                
-                <div class="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm">
-                    
+
+                <div class="rounded-2xl border border-[#008779]/15 bg-white p-5 shadow-sm">
+
                     <div class="flex items-center gap-3">
 
-                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#008779]/10 text-[#008779]">
                             <i class="fa-solid fa-percent"></i>
                         </div>
 
                         <div>
-                            <p class="text-xs text-[#8A7264]">Komisi marketplace</p>
-                            <p class="mt-1 text-lg font-extrabold text-[#3B2115]">3%</p>
+                            <p class="text-xs text-[#72594B]">Komisi marketplace</p>
+                            <p class="mt-1 text-lg font-extrabold text-[#102A24]">3%</p>
                         </div>
 
                     </div>
 
                 </div>
 
-                <div class="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm">
-                    
+                <div class="rounded-2xl border border-[#008779]/15 bg-white p-5 shadow-sm">
+
                     <div class="flex items-center gap-3">
-                        
-                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-green-600">
+
+                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#3DA652]/10 text-[#3DA652]">
                             <i class="fa-solid fa-money-bill-transfer"></i>
                         </div>
                         <div>
-                            <p class="text-xs text-[#8A7264]">Minimum withdraw</p>
-                            <p class="mt-1 text-lg font-extrabold text-[#3B2115]">Rp10.000</p>
+                            <p class="text-xs text-[#72594B]">Minimum withdraw</p>
+                            <p class="mt-1 text-lg font-extrabold text-[#102A24]">Rp10.000</p>
                         </div>
 
                     </div>
 
                 </div>
 
-                <div class="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm">
-                    
+                <div class="rounded-2xl border border-[#008779]/15 bg-white p-5 shadow-sm">
+
                     <div class="flex items-center gap-3">
-                        
-                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+
+                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F9BA32]/20 text-[#8A6500]">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
 
                         <div>
-                            <p class="text-xs text-[#8A7264]">Keamanan saldo</p>
-                            <p class="mt-1 text-sm font-extrabold text-[#3B2115]">Transaksi tercatat</p>
+                            <p class="text-xs text-[#72594B]">Keamanan saldo</p>
+                            <p class="mt-1 text-sm font-extrabold text-[#102A24]">Transaksi tercatat</p>
                         </div>
 
                     </div>
@@ -181,21 +182,21 @@
 
             </div>
 
-            <section class="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
-                
-                <div class="flex flex-col gap-3 border-b border-orange-50 p-5 sm:flex-row sm:items-center sm:justify-between">
-                    
+            <section class="overflow-hidden rounded-2xl border border-[#008779]/15 bg-white shadow-sm">
+
+                <div class="flex flex-col gap-3 border-b border-[#008779]/10 p-5 sm:flex-row sm:items-center sm:justify-between">
+
                     <div>
-                        <p class="text-lg font-extrabold text-[#3B2115]">
+                        <p class="text-lg font-extrabold text-[#102A24]">
                             Rekening Pencairan
                         </p>
-                        <p class="mt-1 text-xs text-[#8A7264]">
+                        <p class="mt-1 text-xs text-[#72594B]">
                             Rekening yang terdaftar untuk menerima pencairan saldo.
                         </p>
                     </div>
 
                     <button type="button" onclick="openRekeningModal()"
-                        class="inline-flex items-center gap-2 self-start rounded-lg border border-orange-200 px-3 py-2 text-xs font-bold text-orange-600 transition hover:bg-orange-50 sm:self-auto">
+                        class="inline-flex items-center gap-2 self-start rounded-lg border border-[#008779]/20 px-3 py-2 text-xs font-bold text-[#008779] transition hover:bg-[#008779]/5 sm:self-auto">
                         <i class="fa-solid fa-plus"></i>
                         Tambah rekening
                     </button>
@@ -203,11 +204,11 @@
                 </div>
 
                 <div class="space-y-3 p-5">
-                    
-                @forelse ($rekening as $item)
-                    <div class="flex items-start gap-3 rounded-2xl border border-orange-100 p-4 transition hover:border-orange-300 hover:bg-orange-50/40">
 
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+                @forelse ($rekening as $item)
+                    <div class="flex items-start gap-3 rounded-2xl border border-[#008779]/15 p-4 transition hover:border-[#008779]/40 hover:bg-[#FFFBF2]">
+
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#008779]/10 text-[#008779]">
                             <i class="{{ $item->metode === 'bank' ? 'fa-solid fa-building-columns' : 'fa-solid fa-mobile-screen-button' }}"></i>
                         </span>
 
@@ -215,12 +216,12 @@
 
                             <div class="flex flex-wrap items-center gap-2">
 
-                                <p class="text-sm font-extrabold text-[#3B2115]">
+                                <p class="text-sm font-extrabold text-[#102A24]">
                                     {{ $item->nama_bank }}
                                 </p>
 
                                 @if ($item->is_default)
-                                    <span class="rounded-full bg-green-50 px-2 py-1 text-[9px] font-bold text-green-600">
+                                    <span class="rounded-full bg-[#3DA652]/10 px-2 py-1 text-[9px] font-bold text-[#3DA652]">
                                         <i class="fa-solid fa-check mr-1"></i>
                                         Utama
                                     </span>
@@ -232,14 +233,14 @@
                                 {{ $item->nama_pemilik }}
                             </p>
 
-                            <p class="mt-1 break-all text-sm font-semibold tracking-wide text-[#3B2115]">
+                            <p class="mt-1 break-all text-sm font-semibold tracking-wide text-[#102A24]">
                                 {{ $item->nomor_rekening }}
                             </p>
 
-                            <p class="mt-1 text-[10px] uppercase text-[#A58E81]">
+                            <p class="mt-1 text-[10px] uppercase text-[#8A7264]">
                                 {{ $item->metode === 'bank' ? 'Transfer bank' : 'E-wallet' }}
                             </p>
-                                
+
                             <div class="mt-3 flex flex-wrap items-center gap-2">
 
                                 @unless ($item->is_default)
@@ -249,7 +250,7 @@
                                         @csrf
 
                                         <button type="submit"
-                                            class="inline-flex items-center gap-1.5 rounded-lg border border-orange-200 px-3 py-2 text-[10px] font-bold text-orange-600 transition hover:bg-orange-50 hover:border-orange-400">
+                                            class="inline-flex items-center gap-1.5 rounded-lg border border-[#008779]/20 px-3 py-2 text-[10px] font-bold text-[#008779] transition hover:bg-[#008779]/5 hover:border-[#008779]/40">
 
                                             <i class="fa-solid fa-star"></i>
                                             Jadikan Utama
@@ -289,40 +290,39 @@
 
                     </div>
                 @empty
-                    <div class="rounded-2xl border border-dashed border-orange-200 bg-[#FFFCF9] px-5 py-10 text-center">
+                    <div class="rounded-2xl border border-dashed border-[#008779]/30 bg-[#FFFBF2] px-5 py-10 text-center">
 
-                        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#008779]/10 text-[#008779]">
                             <i class="fa-solid fa-building-columns text-xl"></i>
                         </div>
 
-                        <p class="mt-4 text-sm font-extrabold text-[#3B2115]">
+                        <p class="mt-4 text-sm font-extrabold text-[#102A24]">
                             Belum ada rekening
                         </p>
 
-                        <p class="mx-auto mt-2 max-w-sm text-xs leading-5 text-[#8A7264]">
+                        <p class="mx-auto mt-2 max-w-sm text-xs leading-5 text-[#72594B]">
                             Tambahkan rekening bank atau e-wallet untuk menerima pencairan saldo.
                         </p>
 
                         <button type="button" onclick="openRekeningModal()"
-                            class="mt-5 rounded-xl bg-orange-500 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-orange-600">
+                            class="mt-5 rounded-xl bg-[#008779] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#006F63]">
                             Tambah rekening pertama
                         </button>
 
                     </div>
                 @endforelse
 
-
                 </div>
 
             </section>
 
-            <section class="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
-                
-                <div class="border-b border-orange-50 p-5">
-                    <p class="text-lg font-extrabold text-[#3B2115]">
+            <section class="overflow-hidden rounded-2xl border border-[#008779]/15 bg-white shadow-sm">
+
+                <div class="border-b border-[#008779]/10 p-5">
+                    <p class="text-lg font-extrabold text-[#102A24]">
                         Riwayat Saldo
                     </p>
-                    <p class="mt-1 text-xs text-[#8A7264]">
+                    <p class="mt-1 text-xs text-[#72594B]">
                         Catatan pendapatan, pelepasan saldo, dan pencairan.
                     </p>
                 </div>
@@ -330,8 +330,8 @@
                 <div class="overflow-x-auto">
 
                     <table class="w-full min-w-190 text-left">
-                        
-                        <thead class="bg-[#FFFCF9] text-[11px] uppercase tracking-wide text-[#8A7264]">
+
+                        <thead class="bg-[#FFFBF2] text-[11px] uppercase tracking-wide text-[#72594B]">
                             <tr>
                                 <th class="px-5 py-4 font-bold">Transaksi</th>
                                 <th class="px-5 py-4 font-bold">Referensi</th>
@@ -341,7 +341,7 @@
                             </tr>
                         </thead>
 
-                        <tbody class="divide-y divide-orange-50">
+                        <tbody class="divide-y divide-[#008779]/10">
 
                             @forelse ($transaksi as $item)
                                 @php
@@ -353,13 +353,13 @@
                                     };
                                 @endphp
 
-                                <tr class="transition hover:bg-orange-50/30">
-                                    
+                                <tr class="transition hover:bg-[#FFFBF2]">
+
                                     <td class="px-5 py-4">
-                                        <p class="text-xs font-bold text-[#3B2115]">
+                                        <p class="text-xs font-bold text-[#102A24]">
                                             {{ ucfirst(str_replace('_', ' ', $item->jenis)) }}
                                         </p>
-                                        <p class="mt-1 max-w-55 truncate text-[10px] text-[#A58E81]">
+                                        <p class="mt-1 max-w-55 truncate text-[10px] text-[#8A7264]">
                                             {{ $item->keterangan ?: 'Tidak ada keterangan' }}
                                         </p>
                                     </td>
@@ -378,19 +378,19 @@
                                         </span>
                                     </td>
 
-                                    <td class="whitespace-nowrap px-5 py-4 text-right text-xs font-extrabold text-[#3B2115]">
+                                    <td class="whitespace-nowrap px-5 py-4 text-right text-xs font-extrabold text-[#102A24]">
                                         Rp {{ number_format($item->jumlah, 0, ',', '.') }}
                                     </td>
-                                    
+
                                 </tr>
                             @empty
                                 <tr>
                                     <td colspan="5" class="px-5 py-12 text-center">
-                                        <i class="fa-solid fa-receipt text-2xl text-orange-200"></i>
-                                        <p class="mt-3 text-sm font-bold text-[#3B2115]">
+                                        <i class="fa-solid fa-receipt text-2xl text-[#F9BA32]"></i>
+                                        <p class="mt-3 text-sm font-bold text-[#102A24]">
                                             Belum ada transaksi saldo
                                         </p>
-                                        <p class="mt-1 text-xs text-[#A58E81]">
+                                        <p class="mt-1 text-xs text-[#8A7264]">
                                             Riwayat akan muncul setelah ada transaksi.
                                         </p>
                                     </td>
@@ -404,43 +404,43 @@
                 </div>
 
                 @if ($transaksi->hasPages())
-                    <div class="border-t border-orange-50 p-5">
+                    <div class="border-t border-[#008779]/10 p-5">
                         {{ $transaksi->links() }}
                     </div>
                 @endif
-                
+
             </section>
 
         </div>
 
     </div>
-    
+
     <div id="rekeningModal"
-        class="fixed inset-0 z-100 hidden items-center justify-center overflow-y-auto bg-[#24150F]/60 p-4 backdrop-blur-sm">
+        class="fixed inset-0 z-100 hidden items-center justify-center overflow-y-auto bg-[#102A24]/60 p-4 backdrop-blur-sm">
 
         <div class="my-auto w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl">
 
-            <div class="flex items-center justify-between border-b border-orange-100 p-5">
+            <div class="flex items-center justify-between border-b border-[#008779]/15 p-5">
 
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#008779]/10 text-[#008779]">
                             <i class="fa-solid fa-wallet"></i>
                         </span>
 
-                        <h2 class="text-lg font-extrabold text-[#3B2115]">
+                        <h2 class="text-lg font-extrabold text-[#102A24]">
                             Tambah Rekening
                         </h2>
                     </div>
 
-                    <p class="mt-2 text-xs text-[#8A7264]">
+                    <p class="mt-2 text-xs text-[#72594B]">
                         Tambahkan rekening untuk menerima pencairan saldo.
                     </p>
                 </div>
 
                 <button type="button"
                     onclick="closeRekeningModal()"
-                    class="flex h-9 w-9 items-center justify-center rounded-xl text-[#8A7264] transition hover:bg-orange-50 hover:text-orange-600">
+                    class="flex h-9 w-9 items-center justify-center rounded-xl text-[#72594B] transition hover:bg-[#FFFBF2] hover:text-[#008779]">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
 
@@ -455,7 +455,7 @@
 
                 <div>
 
-                    <label class="mb-3 block text-xs font-extrabold text-[#3B2115]">
+                    <label class="mb-3 block text-xs font-extrabold text-[#102A24]">
                         Pilih jenis rekening
                     </label>
 
@@ -469,21 +469,21 @@
                                 class="peer sr-only"
                                 @checked(old('metode', 'bank') === 'bank')>
 
-                            <div class="rounded-2xl border-2 border-orange-100 bg-white p-4 transition
-                                peer-checked:border-orange-500 peer-checked:bg-orange-50
-                                hover:border-orange-300">
+                            <div class="rounded-2xl border-2 border-[#008779]/15 bg-white p-4 transition
+                                peer-checked:border-[#008779] peer-checked:bg-[#008779]/5
+                                hover:border-[#008779]/40">
 
                                 <div class="flex items-center gap-3">
 
-                                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+                                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#008779]/10 text-[#008779]">
                                         <i class="fa-solid fa-building-columns text-lg"></i>
                                     </div>
 
                                     <div>
-                                        <p class="text-sm font-extrabold text-[#3B2115]">
+                                        <p class="text-sm font-extrabold text-[#102A24]">
                                             Bank
                                         </p>
-                                        <p class="mt-1 text-[10px] text-[#8A7264]">
+                                        <p class="mt-1 text-[10px] text-[#72594B]">
                                             Transfer bank
                                         </p>
                                     </div>
@@ -491,11 +491,11 @@
                                 </div>
 
                                 <div class="mt-3 flex items-center justify-between">
-                                    <span class="text-[10px] font-semibold text-orange-600">
+                                    <span class="text-[10px] font-semibold text-[#008779]">
                                         Rekening bank
                                     </span>
 
-                                    <i class="fa-solid fa-circle-check text-orange-500 opacity-0 transition peer-checked:opacity-100"></i>
+                                    <i class="fa-solid fa-circle-check text-[#008779] opacity-0 transition peer-checked:opacity-100"></i>
                                 </div>
 
                             </div>
@@ -510,21 +510,21 @@
                                 class="peer sr-only"
                                 @checked(old('metode') === 'ewallet')>
 
-                            <div class="rounded-2xl border-2 border-orange-100 bg-white p-4 transition
-                                peer-checked:border-blue-500 peer-checked:bg-blue-50
-                                hover:border-blue-300">
+                            <div class="rounded-2xl border-2 border-[#008779]/15 bg-white p-4 transition
+                                peer-checked:border-[#008779] peer-checked:bg-[#008779]/5
+                                hover:border-[#008779]/40">
 
                                 <div class="flex items-center gap-3">
 
-                                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F9BA32]/20 text-[#F9BA32]">
                                         <i class="fa-solid fa-wallet text-lg"></i>
                                     </div>
 
                                     <div>
-                                        <p class="text-sm font-extrabold text-[#3B2115]">
+                                        <p class="text-sm font-extrabold text-[#102A24]">
                                             E-Wallet
                                         </p>
-                                        <p class="mt-1 text-[10px] text-[#8A7264]">
+                                        <p class="mt-1 text-[10px] text-[#72594B]">
                                             Dompet digital
                                         </p>
                                     </div>
@@ -532,11 +532,11 @@
                                 </div>
 
                                 <div class="mt-3 flex items-center justify-between">
-                                    <span class="text-[10px] font-semibold text-blue-600">
+                                    <span class="text-[10px] font-semibold text-[#008779]">
                                         Akun digital
                                     </span>
 
-                                    <i class="fa-solid fa-circle-check text-blue-500 opacity-0 transition peer-checked:opacity-100"></i>
+                                    <i class="fa-solid fa-circle-check text-[#008779] opacity-0 transition peer-checked:opacity-100"></i>
                                 </div>
 
                             </div>
@@ -553,20 +553,20 @@
 
                 <div id="bankFields" class="space-y-4">
 
-                    <div class="rounded-2xl border border-orange-100 bg-orange-50/50 p-4">
+                    <div class="rounded-2xl border border-[#008779]/15 bg-[#FFFBF2] p-4">
 
                         <div class="flex items-center gap-3">
 
-                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#008779]/10 text-[#008779]">
                                 <i class="fa-solid fa-building-columns"></i>
                             </div>
 
                             <div>
-                                <p class="text-sm font-extrabold text-[#3B2115]">
+                                <p class="text-sm font-extrabold text-[#102A24]">
                                     Informasi rekening bank
                                 </p>
 
-                                <p class="mt-1 text-[10px] text-[#8A7264]">
+                                <p class="mt-1 text-[10px] text-[#72594B]">
                                     Masukkan rekening bank yang aktif.
                                 </p>
                             </div>
@@ -577,7 +577,7 @@
 
                     <div>
 
-                        <label for="bankProvider" class="mb-2 block text-xs font-bold text-[#3B2115]">
+                        <label for="bankProvider" class="mb-2 block text-xs font-bold text-[#102A24]">
                             Pilih bank
                         </label>
 
@@ -585,7 +585,7 @@
                             name="nama_bank"
                             data-provider
                             data-required="true"
-                            class="w-full rounded-xl border border-orange-100 bg-white px-4 py-3 text-sm outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
+                            class="w-full rounded-xl border border-[#008779]/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#008779] focus:ring-4 focus:ring-[#008779]/10">
 
                             <option value="">Pilih bank tujuan</option>
 
@@ -613,20 +613,20 @@
 
                 <div id="ewalletFields" class="hidden space-y-4">
 
-                    <div class="rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
+                    <div class="rounded-2xl border border-[#F9BA32]/30 bg-[#F9BA32]/10 p-4">
 
                         <div class="flex items-center gap-3">
 
-                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F9BA32]/20 text-[#F9BA32]">
                                 <i class="fa-solid fa-wallet"></i>
                             </div>
 
                             <div>
-                                <p class="text-sm font-extrabold text-[#3B2115]">
+                                <p class="text-sm font-extrabold text-[#102A24]">
                                     Informasi E-Wallet
                                 </p>
 
-                                <p class="mt-1 text-[10px] text-[#8A7264]">
+                                <p class="mt-1 text-[10px] text-[#72594B]">
                                     Gunakan nomor HP yang terdaftar.
                                 </p>
                             </div>
@@ -637,7 +637,7 @@
 
                     <div>
 
-                        <label for="ewalletProvider" class="mb-2 block text-xs font-bold text-[#3B2115]">
+                        <label for="ewalletProvider" class="mb-2 block text-xs font-bold text-[#102A24]">
                             Pilih penyedia E-Wallet
                         </label>
 
@@ -646,7 +646,7 @@
                             data-provider
                             data-required="true"
                             disabled
-                            class="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                            class="w-full rounded-xl border border-[#008779]/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#008779] focus:ring-4 focus:ring-[#008779]/10">
 
                             <option value="">Pilih E-Wallet</option>
 
@@ -668,7 +668,7 @@
 
                 <div>
 
-                    <label for="nama_pemilik" class="mb-2 block text-xs font-bold text-[#3B2115]">
+                    <label for="nama_pemilik" class="mb-2 block text-xs font-bold text-[#102A24]">
                         <span id="ownerLabel">Nama pemilik rekening</span>
                     </label>
 
@@ -679,7 +679,7 @@
                         value="{{ old('nama_pemilik') }}"
                         required
                         placeholder="Masukkan nama sesuai rekening"
-                        class="w-full rounded-xl border border-orange-100 px-4 py-3 text-sm outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
+                        class="w-full rounded-xl border border-[#008779]/15 px-4 py-3 text-sm outline-none transition focus:border-[#008779] focus:ring-4 focus:ring-[#008779]/10">
 
                     @error('nama_pemilik')
                         <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
@@ -689,28 +689,25 @@
 
                 <div>
 
-                    <label for="nomor_rekening" class="mb-2 block text-xs font-bold text-[#3B2115]">
+                    <label for="nomor_rekening" class="mb-2 block text-xs font-bold text-[#102A24]">
                         <span id="numberLabel">Nomor rekening</span>
                     </label>
 
                     <div class="relative">
-                        <!-- Ikon bank -->
                         <div
                             id="numberIconWrapper"
-                            class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-orange-500"
+                            class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#008779]"
                         >
                             <i id="numberIcon" class="fa-solid fa-building-columns"></i>
                         </div>
 
-                        <!-- Prefix +62 E-Wallet -->
                         <div
                             id="numberPrefix"
-                            class="pointer-events-none absolute inset-y-0 left-0 hidden items-center pl-4 text-sm font-bold text-blue-600"
+                            class="pointer-events-none absolute inset-y-0 left-0 hidden items-center pl-4 text-sm font-bold text-[#008779]"
                         >
                             +62
                         </div>
 
-                        <!-- Input nomor -->
                         <input
                             id="nomor_rekening"
                             name="nomor_rekening"
@@ -719,11 +716,11 @@
                             value="{{ old('nomor_rekening') }}"
                             required
                             placeholder="Masukkan nomor rekening"
-                            class="w-full rounded-xl border border-orange-100 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+                            class="w-full rounded-xl border border-[#008779]/15 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[#008779] focus:ring-4 focus:ring-[#008779]/10"
                         >
                     </div>
 
-                    <p id="numberHelp" class="mt-2 text-[10px] leading-4 text-[#A58E81]">
+                    <p id="numberHelp" class="mt-2 text-[10px] leading-4 text-[#8A7264]">
                         Pastikan nomor rekening benar dan masih aktif.
                     </p>
 
@@ -732,38 +729,36 @@
                     @enderror
                 </div>
 
-                <!-- Utama -->
-                <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-orange-100 bg-orange-50/50 p-4 transition hover:bg-orange-50">
+                <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#008779]/15 bg-[#FFFBF2] p-4 transition hover:bg-[#008779]/5">
 
                     <input name="is_default"
                         value="1"
                         type="checkbox"
                         @checked(old('is_default'))
-                        class="mt-0.5 h-4 w-4 accent-orange-600">
+                        class="mt-0.5 h-4 w-4 accent-[#008779]">
 
                     <span>
-                        <span class="block text-xs font-extrabold text-[#3B2115]">
+                        <span class="block text-xs font-extrabold text-[#102A24]">
                             Jadikan rekening utama
                         </span>
 
-                        <span class="mt-1 block text-[10px] leading-4 text-[#8A7264]">
+                        <span class="mt-1 block text-[10px] leading-4 text-[#72594B]">
                             Rekening ini akan otomatis dipilih saat mengajukan withdraw.
                         </span>
                     </span>
 
                 </label>
 
-                <!-- Tombol -->
-                <div class="flex gap-3 border-t border-orange-50 pt-4">
+                <div class="flex gap-3 border-t border-[#008779]/10 pt-4">
 
                     <button type="button"
                         onclick="closeRekeningModal()"
-                        class="flex-1 rounded-xl border border-orange-100 px-4 py-3 text-xs font-bold text-[#72594B] transition hover:bg-orange-50">
+                        class="flex-1 rounded-xl border border-[#008779]/15 px-4 py-3 text-xs font-bold text-[#72594B] transition hover:bg-[#FFFBF2]">
                         Batal
                     </button>
 
                     <button type="submit"
-                        class="flex-1 rounded-xl bg-linear-to-r from-orange-500 to-[#D9490B] px-4 py-3 text-xs font-extrabold text-white shadow-lg shadow-orange-200/50 transition hover:-translate-y-0.5">
+                        class="flex-1 rounded-xl bg-[#F9BA32] px-4 py-3 text-xs font-extrabold text-white shadow-lg shadow-[#008779]/15 transition hover:-translate-y-0.5">
                         <i class="fa-solid fa-floppy-disk mr-1"></i>
                         Simpan Rekening
                     </button>
@@ -777,12 +772,11 @@
     </div>
 
     <div id="withdrawModal"
-        class="fixed inset-0 z-100 hidden items-center justify-center overflow-y-auto bg-[#24150F]/60 p-4 backdrop-blur-sm">
+        class="fixed inset-0 z-100 hidden items-center justify-center overflow-y-auto bg-[#102A24]/60 p-4 backdrop-blur-sm">
 
-        <div class="my-auto w-full max-w-lg overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-2xl">
+        <div class="my-auto w-full max-w-lg overflow-hidden rounded-3xl border border-[#008779]/15 bg-white shadow-2xl">
 
-            <!-- Header -->
-            <div class="relative overflow-hidden bg-linear-to-br from-[#F97316] to-[#D9490B] px-6 py-6 text-white">
+            <div class="relative overflow-hidden bg-gradient-to-br from-[#F9BA32] to-[#008779] px-6 py-6 text-white">
 
                 <div class="pointer-events-none absolute -right-8 -top-12 h-40 w-40 rounded-full border-20px border-white/10"></div>
                 <div class="pointer-events-none absolute -bottom-16 right-24 h-32 w-32 rounded-full bg-white/10"></div>
@@ -799,7 +793,7 @@
                                 <h2 class="text-xl font-extrabold">
                                     Tarik Saldo
                                 </h2>
-                                <p class="mt-1 text-xs text-orange-100">
+                                <p class="mt-1 text-xs text-white/90">
                                     Pencairan dana toko LokaMarket
                                 </p>
                             </div>
@@ -823,43 +817,42 @@
 
                 @csrf
 
-                <div class="rounded-2xl border border-orange-100 bg-linear-to-br from-[#FFF7ED] to-[#FFFDFB] p-5">
+                <div class="rounded-2xl border border-[#008779]/15 bg-gradient-to-br from-[#FFFBF2] to-white p-5">
 
                     <div class="flex items-center justify-between gap-3">
 
                         <div>
-                            <p class="text-xs font-semibold text-[#8A7264]">
+                            <p class="text-xs font-semibold text-[#72594B]">
                                 Saldo tersedia
                             </p>
 
-                            <p class="mt-2 text-2xl font-extrabold tracking-tight text-[#D9490B] sm:text-3xl">
+                            <p class="mt-2 text-2xl font-extrabold tracking-tight text-[#008779] sm:text-3xl">
                                 Rp {{ number_format($saldo->saldo_tersedia, 0, ',', '.') }}
                             </p>
                         </div>
 
-                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-xl text-orange-600">
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#008779]/10 text-xl text-[#008779]">
                             <i class="fa-solid fa-wallet"></i>
                         </div>
 
                     </div>
 
-                    <div class="mt-4 flex items-center gap-2 border-t border-orange-100 pt-3 text-[11px] text-[#8A7264]">
-                        <i class="fa-solid fa-circle-info text-orange-500"></i>
+                    <div class="mt-4 flex items-center gap-2 border-t border-[#008779]/10 pt-3 text-[11px] text-[#72594B]">
+                        <i class="fa-solid fa-circle-info text-[#008779]"></i>
                         Minimum pencairan Rp10.000
                     </div>
 
                 </div>
 
-                <!-- Rekening tujuan -->
                 <div>
 
                     <div class="mb-2 flex items-center justify-between">
                         <label for="rekening_withdraw"
-                            class="text-xs font-extrabold text-[#3B2115]">
+                            class="text-xs font-extrabold text-[#102A24]">
                             Rekening tujuan
                         </label>
 
-                        <span class="text-[10px] font-semibold text-orange-600">
+                        <span class="text-[10px] font-semibold text-[#008779]">
                             <i class="fa-solid fa-shield-halved mr-1"></i>
                             Terdaftar
                         </span>
@@ -867,14 +860,14 @@
 
                     <div class="relative">
 
-                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-orange-500">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#008779]">
                             <i class="fa-solid fa-building-columns"></i>
                         </div>
 
                         <select id="rekening_withdraw"
                             name="rekening_penjual_id"
                             required
-                            class="w-full appearance-none rounded-xl border border-orange-100 bg-white py-3.5 pl-11 pr-10 text-sm font-semibold text-[#3B2115] outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
+                            class="w-full appearance-none rounded-xl border border-[#008779]/15 bg-white py-3.5 pl-11 pr-10 text-sm font-semibold text-[#102A24] outline-none transition focus:border-[#008779] focus:ring-4 focus:ring-[#008779]/10">
 
                             <option value="">Pilih rekening tujuan</option>
 
@@ -892,7 +885,7 @@
 
                         </select>
 
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-[#A58E81]">
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-[#8A7264]">
                             <i class="fa-solid fa-chevron-down text-xs"></i>
                         </div>
 
@@ -904,25 +897,24 @@
 
                 </div>
 
-                <!-- Nominal -->
                 <div>
 
                     <div class="mb-2 flex items-center justify-between">
 
                         <label for="jumlah_withdraw"
-                            class="text-xs font-extrabold text-[#3B2115]">
+                            class="text-xs font-extrabold text-[#102A24]">
                             Nominal pencairan
                         </label>
 
-                        <span class="text-[10px] text-[#A58E81]">
+                        <span class="text-[10px] text-[#8A7264]">
                             Dalam Rupiah
                         </span>
 
                     </div>
 
-                    <div class="flex overflow-hidden rounded-xl border border-orange-100 bg-white transition focus-within:border-orange-400 focus-within:ring-4 focus-within:ring-orange-100">
+                    <div class="flex overflow-hidden rounded-xl border border-[#008779]/15 bg-white transition focus-within:border-[#008779] focus-within:ring-4 focus-within:ring-[#008779]/10">
 
-                        <span class="flex items-center border-r border-orange-100 bg-orange-50 px-4 text-sm font-extrabold text-orange-700">
+                        <span class="flex items-center border-r border-[#008779]/15 bg-[#FFFBF2] px-4 text-sm font-extrabold text-[#008779]">
                             Rp
                         </span>
 
@@ -936,11 +928,11 @@
                             required
                             inputmode="numeric"
                             placeholder="Masukkan nominal"
-                            class="w-full min-w-0 bg-transparent px-4 py-4 text-lg font-extrabold text-[#3B2115] outline-none placeholder:text-sm placeholder:font-normal placeholder:text-[#B9A69B]">
+                            class="w-full min-w-0 bg-transparent px-4 py-4 text-lg font-extrabold text-[#102A24] outline-none placeholder:text-sm placeholder:font-normal placeholder:text-[#8A7264]">
 
                     </div>
 
-                    <div class="mt-2 flex justify-between gap-3 text-[10px] text-[#A58E81]">
+                    <div class="mt-2 flex justify-between gap-3 text-[10px] text-[#8A7264]">
                         <span>Minimum Rp10.000</span>
                         <span>Maksimal Rp{{ number_format($saldo->saldo_tersedia, 0, ',', '.') }}</span>
                     </div>
@@ -949,10 +941,9 @@
                         <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
                     @enderror
 
-                    <!-- Nominal cepat -->
                     <div class="mt-4">
 
-                        <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#A58E81]">
+                        <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#8A7264]">
                             Pilih nominal cepat
                         </p>
 
@@ -960,25 +951,25 @@
 
                             <button type="button"
                                 data-withdraw-amount="10000"
-                                class="withdraw-quick-amount rounded-lg border border-orange-100 px-2 py-2.5 text-[10px] font-bold text-orange-600 transition hover:border-orange-400 hover:bg-orange-50">
+                                class="withdraw-quick-amount rounded-lg border border-[#008779]/15 px-2 py-2.5 text-[10px] font-bold text-[#008779] transition hover:border-[#008779] hover:bg-[#008779]/5">
                                 10 Ribu
                             </button>
 
                             <button type="button"
                                 data-withdraw-amount="50000"
-                                class="withdraw-quick-amount rounded-lg border border-orange-100 px-2 py-2.5 text-[10px] font-bold text-orange-600 transition hover:border-orange-400 hover:bg-orange-50">
+                                class="withdraw-quick-amount rounded-lg border border-[#008779]/15 px-2 py-2.5 text-[10px] font-bold text-[#008779] transition hover:border-[#008779] hover:bg-[#008779]/5">
                                 50 Ribu
                             </button>
 
                             <button type="button"
                                 data-withdraw-amount="100000"
-                                class="withdraw-quick-amount rounded-lg border border-orange-100 px-2 py-2.5 text-[10px] font-bold text-orange-600 transition hover:border-orange-400 hover:bg-orange-50">
+                                class="withdraw-quick-amount rounded-lg border border-[#008779]/15 px-2 py-2.5 text-[10px] font-bold text-[#008779] transition hover:border-[#008779] hover:bg-[#008779]/5">
                                 100 Ribu
                             </button>
 
                             <button type="button"
                                 id="withdrawMaxButton"
-                                class="rounded-lg border border-orange-200 bg-orange-50 px-2 py-2.5 text-[10px] font-extrabold text-orange-700 transition hover:bg-orange-100">
+                                class="rounded-lg border border-[#F9BA32]/40 bg-[#F9BA32]/10 px-2 py-2.5 text-[10px] font-extrabold text-[#8A6500] transition hover:bg-[#F9BA32]/20">
                                 Maksimal
                             </button>
 
@@ -992,16 +983,16 @@
 
                 </div>
 
-                <div class="rounded-2xl border border-blue-100 bg-blue-50/60 p-4">
+                <div class="rounded-2xl border border-[#008779]/15 bg-[#FFFBF2] p-4">
 
                     <div class="flex items-start gap-3">
 
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#008779]/10 text-[#008779]">
                             <i class="fa-solid fa-shield-halved"></i>
                         </span>
 
                         <div>
-                            <p class="text-xs font-extrabold text-[#3B2115]">
+                            <p class="text-xs font-extrabold text-[#102A24]">
                                 Proses pencairan dana
                             </p>
 
@@ -1015,17 +1006,17 @@
                     <div class="mt-4 grid grid-cols-3 gap-2">
 
                         <div class="text-center">
-                            <span class="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-[10px] font-extrabold text-blue-600">1</span>
+                            <span class="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-[#008779]/10 text-[10px] font-extrabold text-[#008779]">1</span>
                             <p class="mt-1 text-[9px] font-semibold text-[#72594B]">Pengajuan</p>
                         </div>
 
                         <div class="text-center">
-                            <span class="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-[10px] font-extrabold text-blue-600">2</span>
+                            <span class="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-[#008779]/10 text-[10px] font-extrabold text-[#008779]">2</span>
                             <p class="mt-1 text-[9px] font-semibold text-[#72594B]">Persetujuan admin</p>
                         </div>
 
                         <div class="text-center">
-                            <span class="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-[10px] font-extrabold text-blue-600">3</span>
+                            <span class="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-[#008779]/10 text-[10px] font-extrabold text-[#008779]">3</span>
                             <p class="mt-1 text-[9px] font-semibold text-[#72594B]">Pencairan</p>
                         </div>
 
@@ -1033,17 +1024,17 @@
 
                 </div>
 
-                <div class="flex gap-3 border-t border-orange-50 pt-4">
+                <div class="flex gap-3 border-t border-[#008779]/10 pt-4">
 
                     <button type="button"
                         onclick="closeWithdrawModal()"
-                        class="flex-1 rounded-xl border border-orange-100 px-4 py-3.5 text-xs font-bold text-[#72594B] transition hover:bg-orange-50">
+                        class="flex-1 rounded-xl border border-[#008779]/15 px-4 py-3.5 text-xs font-bold text-[#72594B] transition hover:bg-[#FFFBF2]">
                         Batal
                     </button>
 
                     <button id="submitWithdrawButton"
                         type="submit"
-                        class="flex-1 rounded-xl bg-linear-to-r from-orange-500 to-[#D9490B] px-4 py-3.5 text-xs font-extrabold text-white shadow-lg shadow-orange-200/50 transition hover:-translate-y-0.5 hover:shadow-orange-300/60 disabled:cursor-not-allowed disabled:opacity-50">
+                        class="flex-1 rounded-xl bg-gradient-to-r from-[#F9BA32] to-[#008779] px-4 py-3.5 text-xs font-extrabold text-white shadow-lg shadow-[#008779]/15 transition hover:-translate-y-0.5 hover:shadow-[#008779]/25 disabled:cursor-not-allowed disabled:opacity-50">
 
                         <i class="fa-solid fa-paper-plane mr-1"></i>
                         Ajukan Pencairan
@@ -1072,6 +1063,6 @@
         ]) ? 'true' : 'false' }}"
         hidden></div>
 
-    <x-custom-alert-confirmation/>  
+    <x-custom-alert-confirmation/>
 
 @endsection

@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\VerifikasiPengajuanTokoMail;
 use App\Models\pending_pengajuan_toko;
-use App\Models\pengajuan_Toko;
+use App\Models\pengajuan_toko;
 use App\Models\provinsi;
 use App\Models\rajaongkir_lokasi;
 use App\Models\toko;
@@ -118,7 +118,7 @@ class tokoController extends Controller
             }
         }
 
-        $pengajuanAktif = pengajuan_Toko::where('user_id', Auth::id())->where('status', 'pending')->exists();
+        $pengajuanAktif = pengajuan_toko::where('user_id', Auth::id())->where('status', 'pending')->exists();
 
         if ($pengajuanAktif) {
 
@@ -147,7 +147,7 @@ class tokoController extends Controller
         $counter = 1;
 
         while (
-            pengajuan_Toko::where('slug', $slug)->exists() ||
+            pengajuan_toko::where('slug', $slug)->exists() ||
             pending_pengajuan_toko::where('slug', $slug)->exists()
         ) {
             $slug = $slugAwal.'-'.$counter;
@@ -255,7 +255,7 @@ class tokoController extends Controller
 
         }
 
-        $pengajuan = pengajuan_Toko::create([
+        $pengajuan = pengajuan_toko::create([
             'user_id' => $pending->user_id,
             'nama_toko' => $pending->nama_toko,
             'slug' => $pending->slug,
@@ -371,7 +371,7 @@ class tokoController extends Controller
 
         $user = auth()->user();
 
-        $pengajuanTerakhir = pengajuan_Toko::where('user_id', $user->id)->latest()->first();
+        $pengajuanTerakhir = pengajuan_toko::where('user_id', $user->id)->latest()->first();
 
         if (! $pengajuanTerakhir) {
             return redirect()->route('cust.formDaftarToko')

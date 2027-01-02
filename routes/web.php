@@ -167,7 +167,7 @@ Route::middleware(['auth', 'role:pemilik_toko'])->group(function () {
 
         Route::get('/saldo-saya', [SaldoController::class, 'saldoSayaPage'])->name('seller.balance');
         Route::post('/saldo-saya/withdraw', [SaldoController::class, 'ajukanWithdraw'])->name('seller.balance.withdraw');
-        Route::get('/withdraw-saya', [SaldoController::class, 'withdrawSayaPage'])->name('seller.withdraw');
+        Route::get('/withdraw-saya', [SaldoController::class, 'withdrawSayaPage'])->name('seller.balance.history');
 
         Route::post('/saldo-saya/tambah-rekening', [rekeningSellerController::class, 'storeRekening'])->name('seller.balance.addRekening');
         Route::post('/saldo/rekening/{id}/utama', [rekeningSellerController::class, 'setRekeningUtama'])->name('seller.balance.setUtama');
@@ -182,7 +182,7 @@ Route::middleware(['auth', 'role:pemilik_toko'])->group(function () {
         Route::put('/form-edit-toko/update', [tokoController::class, 'updateToko'])->name('seller.formEditToko.update');
 
         Route::get('/produk-seller', [ProductController::class, 'produkSeller'])->name('seller.produk');
-        Route::get('/form-tambah-produk', [ProductController::class, 'tambahProdukPage'])->name('seller.FormTambahProduk');
+        Route::get('/form-tambah-produk', [ProductController::class, 'tambahProdukPage'])->name('seller.produk.FormTambahProduk');
         Route::post('/form-tambah-produk/store', [ProductController::class, 'storeProduk'])->name('seller.storeProduk');
 
         Route::get('/edit-produk/{slug}', [ProductController::class, 'editProdukPage'])->name('seller.editProduk');

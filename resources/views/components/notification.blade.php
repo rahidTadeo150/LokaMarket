@@ -15,12 +15,12 @@
             id="notificationButton"
             aria-expanded="false"
             aria-controls="notificationDropdown"
-            class="relative flex h-9 w-9 items-center justify-center rounded-full text-[#72594B] transition hover:bg-[#FFF3E5] hover:text-[#E85D04]">
+            class="relative flex h-9 w-9 items-center justify-center rounded-full text-[#102A24] transition hover:bg-[#FFFBF2] hover:text-[#008779]">
 
         <i class="fa-regular fa-bell text-sm"></i>
 
         @if ($jumlahBelumDibaca > 0)
-            <span class="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E85D04] px-1 text-[10px] font-bold leading-none text-white">
+            <span class="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#008779] px-1 text-[10px] font-bold leading-none text-white">
                 {{ $jumlahBelumDibaca > 99 ? '99+' : $jumlahBelumDibaca }}
             </span>
         @endif
@@ -28,9 +28,9 @@
     </button>
 
     <div id="notificationDropdown"
-        class="absolute right-0 top-12 z-50 hidden w-[370px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-[#F1DCC8] bg-white shadow-2xl shadow-[#3B2115]/10">
+        class="absolute right-0 top-12 z-50 hidden w-[370px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-[#F9BA32]/30 bg-white shadow-2xl shadow-[#102A24]/10">
 
-        <div class="border-b border-[#F5E9DF] bg-gradient-to-r from-[#FFF9F2] to-white px-5 py-4">
+        <div class="border-b border-[#F9BA32]/30 bg-gradient-to-r from-[#FFFBF2] to-white px-5 py-4">
 
             <div class="flex items-center justify-between gap-3">
 
@@ -38,25 +38,25 @@
 
                     <div class="flex items-center gap-2">
 
-                        <h3 class="text-sm font-bold text-[#3B2115]">
+                        <h3 class="text-sm font-bold text-[#102A24]">
                             Notifikasi
                         </h3>
 
                         @if ($jumlahBelumDibaca > 0)
-                            <span class="rounded-full bg-[#FFF0DE] px-2 py-0.5 text-[9px] font-bold text-[#E85D04]">
+                            <span class="rounded-full bg-[#008779]/10 px-2 py-0.5 text-[9px] font-bold text-[#008779]">
                                 {{ $jumlahBelumDibaca > 99 ? '99+' : $jumlahBelumDibaca }} Baru
                             </span>
                         @endif
 
                     </div>
 
-                    <p class="mt-1 text-[10px] text-[#A58C7D]">
+                    <p class="mt-1 text-[10px] text-[#C27D44]">
                         Informasi terbaru aktivitas akun Anda
                     </p>
 
                 </div>
 
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF0DE] text-[#E85D04]">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#008779]/10 text-[#008779]">
                     <i class="fa-regular fa-bell text-base"></i>
                 </div>
 
@@ -74,7 +74,7 @@
                             @csrf
 
                             <button type="submit"
-                                    class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[10px] font-bold text-[#E85D04] transition hover:bg-[#FFF0DE]">
+                                    class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[10px] font-bold text-[#008779] transition hover:bg-[#008779]/10">
 
                                 <i class="fa-solid fa-check-double"></i>
                                 Baca semua
@@ -85,7 +85,7 @@
 
                     @else
 
-                        <span class="text-[10px] font-medium text-[#A58C7D]">
+                        <span class="text-[10px] font-medium text-[#C27D44]">
                             Semua notifikasi sudah dibaca
                         </span>
 
@@ -125,9 +125,9 @@
 
             @forelse ($notifikasi as $item)
 
-                <div class="relative flex gap-3 border-b border-[#F8F0E9] px-5 py-4 transition hover:bg-[#FFFAF5] {{ $item->read_at ? 'bg-white' : 'bg-[#FFF9F2]' }}">
+                <div class="relative flex gap-3 border-b border-[#F9BA32]/20 px-5 py-4 transition hover:bg-[#FFFBF2] {{ $item->read_at ? 'bg-white' : 'bg-[#FFFBF2]' }}">
 
-                    <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {{ $item->read_at ? 'bg-[#F5F0EC] text-[#967D6D]' : 'bg-[#FFF0DE] text-[#E85D04]' }}">
+                    <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {{ $item->read_at ? 'bg-[#C27D44]/10 text-[#C27D44]' : 'bg-[#008779]/10 text-[#008779]' }}">
                         <i class="fa-solid {{ $item->data['icon'] ?? 'fa-bell' }} text-sm"></i>
                     </div>
 
@@ -135,21 +135,21 @@
 
                         <div class="flex items-start justify-between gap-2">
 
-                            <p class="text-xs font-bold leading-relaxed text-[#3B2115]">
+                            <p class="text-xs font-bold leading-relaxed text-[#102A24]">
                                 {{ $item->data['judul'] ?? 'Notifikasi' }}
                             </p>
 
                             @if (!$item->read_at)
-                                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#E85D04]"></span>
+                                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#008779]"></span>
                             @endif
 
                         </div>
 
-                        <p class="mt-1 text-[11px] leading-relaxed text-[#72594B]">
+                        <p class="mt-1 text-[11px] leading-relaxed text-[#102A24]">
                             {{ $item->data['pesan'] ?? '' }}
                         </p>
 
-                        <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[9px] text-[#A58C7D]">
+                        <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[9px] text-[#C27D44]">
 
                             <i class="fa-regular fa-clock"></i>
 
@@ -158,11 +158,11 @@
                             </span>
 
                             @if (!$item->read_at)
-                                <span class="ml-1 rounded-full bg-[#FFF0DE] px-2 py-0.5 font-semibold text-[#E85D04]">
+                                <span class="ml-1 rounded-full bg-[#008779]/10 px-2 py-0.5 font-semibold text-[#008779]">
                                     Belum dibaca
                                 </span>
                             @else
-                                <span class="ml-1 text-[#8A7467]">
+                                <span class="ml-1 text-[#3DA652]">
                                     Sudah dibaca
                                 </span>
                             @endif
@@ -175,15 +175,15 @@
             @empty
                 <div class="px-6 py-12 text-center">
 
-                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF5EA]">
-                        <i class="fa-regular fa-bell-slash text-2xl text-[#D9BCA5]"></i>
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFFBF2]">
+                        <i class="fa-regular fa-bell-slash text-2xl text-[#C27D44]"></i>
                     </div>
 
-                    <h4 class="mt-4 text-xs font-bold text-[#3B2115]">
+                    <h4 class="mt-4 text-xs font-bold text-[#102A24]">
                         Belum Ada Notifikasi
                     </h4>
 
-                    <p class="mx-auto mt-1 max-w-[220px] text-[10px] leading-relaxed text-[#A58C7D]">
+                    <p class="mx-auto mt-1 max-w-[220px] text-[10px] leading-relaxed text-[#C27D44]">
                         Semua informasi pesanan, ulasan, dan aktivitas akun Anda akan muncul di sini.
                     </p>
 
@@ -193,8 +193,8 @@
         </div>
 
         @if ($notifikasi->isNotEmpty())
-            <div class="border-t border-[#F5E9DF] bg-[#FFFCF9] px-5 py-3">
-                <p class="text-center text-[9px] text-[#A58C7D]">
+            <div class="border-t border-[#F9BA32]/30 bg-[#FFFBF2] px-5 py-3">
+                <p class="text-center text-[9px] text-[#C27D44]">
                     Menampilkan {{ $notifikasi->count() }} notifikasi terbaru
                 </p>
             </div>

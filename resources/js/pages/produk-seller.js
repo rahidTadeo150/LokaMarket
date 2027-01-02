@@ -33,19 +33,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const aktif = tab === tabTerpilih;
 
-            tab.classList.toggle('bg-orange-500', aktif);
+            tab.classList.toggle('bg-[#008779]', aktif);
             tab.classList.toggle('text-white', aktif);
             tab.classList.toggle('font-bold', aktif);
             tab.classList.toggle('shadow-md', aktif);
-            tab.classList.toggle('shadow-orange-200', aktif);
+            tab.classList.toggle('shadow-[#008779]/20', aktif);
             tab.classList.toggle('cursor-default', aktif);
 
             tab.classList.toggle('bg-white', !aktif);
-            tab.classList.toggle('text-[#806B5D]', !aktif);
+            tab.classList.toggle('text-[#72594B]', !aktif);
             tab.classList.toggle('font-semibold', !aktif);
-            tab.classList.toggle('hover:bg-orange-50', !aktif);
-            tab.classList.toggle('hover:text-orange-600', !aktif);
-            
+            tab.classList.toggle('hover:bg-[#FFFBF2]', !aktif);
+            tab.classList.toggle('hover:text-[#008779]', !aktif);
+
         });
 
     }
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     statusTabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
-            
+
             if (statusProduk) {
                 statusProduk.value = tab.dataset.status || 'semua';
             }

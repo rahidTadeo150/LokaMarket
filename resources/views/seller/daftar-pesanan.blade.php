@@ -9,34 +9,33 @@
         $jumlahDiHalaman = $pesanan->count();
     @endphp
 
-    <main class="min-h-screen bg-[#FFF9F4] px-4 py-6 text-[#3B2115] sm:px-6 lg:px-8">
+    <main class="min-h-screen bg-[#FFFBF2] px-4 py-6 text-[#102A24] sm:px-6 lg:px-8">
 
         <div class="mx-auto max-w-7xl space-y-7">
 
             <section
-                class="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#FFF0DF] via-[#FFE0BD] to-[#FFB56B] p-6 sm:p-8">
+                class="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#F9BA32] via-[#E87A1E] to-[#3DA652] p-6 sm:p-8">
 
                 <div class="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-white/30 blur-3xl">
                 </div>
                 <div
-                    class="pointer-events-none absolute -bottom-20 right-1/3 h-48 w-48 rounded-full bg-orange-300/30 blur-3xl">
+                    class="pointer-events-none absolute -bottom-20 right-1/3 h-48 w-48 rounded-full bg-[#3DA652]/30 blur-3xl">
                 </div>
 
                 <div class="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
 
                     <div>
 
-                        <div
-                            class="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#C1440E]">
+                        <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-[#F9BA32]/40 bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#102A24]">
                             <i class="fa-solid fa-store"></i>
                             Seller Center
                         </div>
 
-                        <p class="text-2xl font-extrabold tracking-tight text-[#3B2115] sm:text-3xl">
+                        <p class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                             Daftar Pesanan Masuk
                         </p>
 
-                        <p class="mt-2 max-w-xl text-sm leading-6 text-[#72594B] sm:text-base">
+                        <p class="mt-2 max-w-xl text-sm leading-6 text-white sm:text-base">
                             Halo, {{ $toko->nama_toko }}. Kelola pesanan yang telah dibayar dan berisi produk dari tokomu.
                         </p>
 
@@ -47,13 +46,13 @@
                         <div
                             class="flex items-center gap-3 rounded-2xl border border-white/70 bg-white/70 px-4 py-3 shadow-sm backdrop-blur-sm">
 
-                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-[#E85D04]">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F9BA32]/20 text-[#E87A1E]">
                                 <i class="fa-regular fa-calendar text-lg"></i>
                             </div>
 
                             <div>
-                                <p class="text-xs text-[#927B6D]">Tanggal hari ini</p>
-                                <p class="mt-1 text-sm font-bold text-[#3B2115]">
+                                <p class="text-xs text-[#C27D44]">Tanggal hari ini</p>
+                                <p class="mt-1 text-sm font-bold text-[#102A24]">
                                     {{ now()->locale('id')->translatedFormat('d M Y') }}
                                 </p>
                             </div>
@@ -61,7 +60,7 @@
                         </div>
 
                         <a href="{{ route('seller.pesanan', request()->query()) }}" aria-label="Muat ulang pesanan"
-                            class="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/70 bg-white/70 text-[#B9571D] shadow-sm transition hover:-translate-y-0.5 hover:bg-white">
+                            class="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/70 bg-white/70 text-[#008779] shadow-sm transition hover:-translate-y-0.5 hover:bg-white">
                             <i class="fa-solid fa-rotate-right text-lg"></i>
                         </a>
 
@@ -71,24 +70,24 @@
 
             </section>
 
-            <div class="flex gap-2 overflow-x-auto rounded-2xl border border-[#F1DCC8] bg-white p-2">
-                
+            <div class="flex gap-2 overflow-x-auto rounded-2xl border border-[#C27D44]/30 bg-white p-2">
+
                 <a href="{{ route('seller.pesanan', ['status' => 'dibayar']) }}"
-                class="shrink-0 rounded-xl px-4 py-3 text-sm font-bold transition {{ $status === 'dibayar' ? 'bg-orange-500 text-white' : 'text-[#72594B] hover:bg-orange-50' }}">
+                class="shrink-0 rounded-xl px-4 py-3 text-sm font-bold transition {{ $status === 'dibayar' ? 'bg-[#008779] text-white' : 'text-[#C27D44] hover:bg-[#FFFBF2]' }}">
                     <i class="fa-solid fa-bell mr-1"></i>
                     Pesanan Baru
                     <span class="ml-1">{{ $jumlahDibayar }}</span>
                 </a>
 
                 <a href="{{ route('seller.pesanan', ['status' => 'diproses']) }}"
-                class="shrink-0 rounded-xl px-4 py-3 text-sm font-bold transition {{ $status === 'diproses' ? 'bg-orange-500 text-white' : 'text-[#72594B] hover:bg-orange-50' }}">
+                class="shrink-0 rounded-xl px-4 py-3 text-sm font-bold transition {{ $status === 'diproses' ? 'bg-[#008779] text-white' : 'text-[#C27D44] hover:bg-[#FFFBF2]' }}">
                     <i class="fa-solid fa-box mr-1"></i>
                     Belum Dikirim
                     <span class="ml-1">{{ $jumlahDiproses }}</span>
                 </a>
 
                 <a href="{{ route('seller.pesanan', ['status' => 'dikirim']) }}"
-                class="shrink-0 rounded-xl px-4 py-3 text-sm font-bold transition {{ $status === 'dikirim' ? 'bg-orange-500 text-white' : 'text-[#72594B] hover:bg-orange-50' }}">
+                class="shrink-0 rounded-xl px-4 py-3 text-sm font-bold transition {{ $status === 'dikirim' ? 'bg-[#008779] text-white' : 'text-[#C27D44] hover:bg-[#FFFBF2]' }}">
                     <i class="fa-solid fa-truck-fast mr-1"></i>
                     Dalam Pengiriman
                     <span class="ml-1">{{ $jumlahDikirim }}</span>
@@ -100,44 +99,44 @@
 
             <section class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
 
-                <div class="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <div class="rounded-2xl border border-[#3DA652]/30 bg-white p-4 shadow-sm sm:p-5">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3DA652]/10 text-[#3DA652]">
                         <i class="fa-solid fa-bell"></i>
                     </div>
-                    <p class="mt-4 text-xs font-medium text-[#927B6D]">Pesanan Menunggu Diproses</p>
+                    <p class="mt-4 text-xs font-medium text-[#C27D44]">Pesanan Menunggu Diproses</p>
                     <p class="mt-1 text-2xl font-black">{{ $jumlahPesanan }}</p>
-                    <p class="mt-1 text-[11px] text-[#A18B7D]">Pesanan berstatus sudah dibayar</p>
+                    <p class="mt-1 text-[11px] text-[#C27D44]">Pesanan berstatus sudah dibayar</p>
                 </div>
 
-                <div class="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm sm:p-5">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                <div class="rounded-2xl border border-[#3DA652]/30 bg-white p-4 shadow-sm sm:p-5">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3DA652]/10 text-[#3DA652]">
                         <i class="fa-solid fa-store"></i>
                     </div>
-                    <p class="mt-4 text-xs font-medium text-[#927B6D]">Toko</p>
-                    <p class="mt-1 truncate text-lg font-black">{{ $toko->nama_toko }}</p>
-                    <p class="mt-1 text-[11px] text-[#A18B7D]">Pesanan untuk tokomu</p>
+                    <p class="mt-4 text-xs font-medium text-[#C27D44]">Toko</p>
+                    <p class="mt-1 truncate text-2xl font-black">{{ $toko->nama_toko }}</p>
+                    <p class="mt-1 text-[11px] text-[#C27D44]">Pesanan untuk tokomu</p>
                 </div>
 
-                <div class="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-5">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <div class="rounded-2xl border border-[#3DA652]/30 bg-white p-4 shadow-sm sm:p-5">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3DA652]/10 text-[#3DA652]">
                         <i class="fa-solid fa-list-check"></i>
                     </div>
-                    <p class="mt-4 text-xs font-medium text-[#927B6D]">Ditampilkan</p>
+                    <p class="mt-4 text-xs font-medium text-[#C27D44]">Ditampilkan</p>
                     <p class="mt-1 text-2xl font-black">{{ $jumlahDiHalaman }}</p>
-                    <p class="mt-1 text-[11px] text-[#A18B7D]">Pesanan pada halaman ini</p>
+                    <p class="mt-1 text-[11px] text-[#C27D44]">Pesanan pada halaman ini</p>
                 </div>
 
             </section>
 
-            <section class="overflow-hidden rounded-3xl border border-[#F1DCC8] bg-white shadow-sm">
+            <section class="overflow-hidden rounded-3xl border border-[#C27D44]/30 bg-white shadow-sm">
 
-                <div class="border-b border-[#F5EAE1] p-4 sm:p-6">
+                <div class="border-b border-[#C27D44]/20 p-4 sm:p-6">
 
                     <div class="flex flex-col justify-between gap-2 lg:flex-row lg:items-center">
 
                         <div>
                             <p class="text-lg font-extrabold">Daftar Transaksi</p>
-                            <p class="mt-1 text-xs text-[#A18B7D]">
+                            <p class="mt-1 text-xs text-[#C27D44]">
                                 Ditemukan {{ $jumlahPesanan }} pesanan yang sudah dibayar.
                             </p>
                         </div>
@@ -146,20 +145,20 @@
                             class="flex flex-col gap-3 sm:flex-row">
 
                             <div class="relative">
-                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[#B69A87]"></i>
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[#C27D44]"></i>
                                 <input name="search" type="search" value="{{ request('search') }}"
                                     placeholder="Cari nomor atau pelanggan..."
-                                    class="w-full rounded-xl border border-[#EEDDD0] bg-[#FFFCF9] py-3 pl-10 pr-4 text-sm outline-none transition placeholder:text-[#B69A87] focus:border-orange-400 focus:ring-4 focus:ring-orange-100 sm:w-72">
+                                    class="w-full rounded-xl border border-[#C27D44]/30 bg-[#FFFBF2] py-3 pl-10 pr-4 text-sm outline-none transition placeholder:text-[#C27D44] focus:border-[#008779] focus:ring-4 focus:ring-[#008779]/10 sm:w-72">
                             </div>
 
                             <button type="submit"
-                                class="rounded-xl bg-[#E85D04] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#D94F00]">
+                                class="rounded-xl bg-[#008779] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#102A24]">
                                 Cari Pesanan
                             </button>
 
                             @if (request()->filled('search'))
                                 <a href="{{ route('seller.pesanan') }}"
-                                    class="rounded-xl border border-[#F1DCC8] px-5 py-3 text-center text-sm font-bold text-[#72594B] transition hover:bg-orange-50">
+                                    class="rounded-xl border border-[#C27D44]/30 px-5 py-3 text-center text-sm font-bold text-[#C27D44] transition hover:bg-[#FFFBF2]">
                                     Reset
                                 </a>
                             @endif
@@ -170,10 +169,10 @@
 
                 </div>
 
-                <div id="daftarPesanan" class="divide-y divide-[#F5EAE1]">
+                <div id="daftarPesanan" class="divide-y divide-[#C27D44]/20">
 
                     @forelse ($pesanan as $item)
-                        <article class="p-4 transition hover:bg-[#FFFCF9] sm:p-6">
+                        <article class="p-4 transition hover:bg-[#FFFBF2] sm:p-6">
 
                             <div class="flex flex-col gap-5 lg:flex-row lg:items-start">
 
@@ -181,7 +180,7 @@
 
                                     <div class="flex flex-wrap items-center gap-4">
 
-                                        <span class="text-sm font-black text-[#3B2115]">
+                                        <span class="text-sm font-black text-[#102A24]">
                                             #{{ $item->nomor_pesanan ?? $item->id }}
                                         </span>
 
@@ -189,24 +188,24 @@
                                             $konfigurasiStatus = [
                                                 'dibayar' => [
                                                     'label' => 'Belum Diproses',
-                                                    'class' => 'bg-red-50 text-red-700 ring-red-200',
+                                                    'class' => 'bg-[#F9BA32]/15 text-[#102A24] ring-[#F9BA32]/40',
                                                     'icon' => 'fa-solid fa-clock',
                                                 ],
                                                 'diproses' => [
                                                     'label' => 'Sedang Diproses',
-                                                    'class' => 'bg-yellow-50 text-yellow-700 ring-yellow-200',
+                                                    'class' => 'bg-[#E87A1E]/10 text-[#E87A1E] ring-[#E87A1E]/30',
                                                     'icon' => 'fa-solid fa-box',
                                                 ],
                                                 'dikirim' => [
                                                     'label' => 'Dalam Pengiriman',
-                                                    'class' => 'bg-green-50 text-green-700 ring-green-200',
+                                                    'class' => 'bg-[#3DA652]/10 text-[#3DA652] ring-[#3DA652]/30',
                                                     'icon' => 'fa-solid fa-truck-fast',
                                                 ],
                                             ];
 
                                             $statusPesanan = $konfigurasiStatus[$item->status] ?? [
                                                 'label' => ucfirst(str_replace('_', ' ', $item->status ?? 'Tidak diketahui')),
-                                                'class' => 'bg-gray-50 text-gray-600 ring-gray-200',
+                                                'class' => 'bg-[#FFFBF2] text-[#C27D44] ring-[#C27D44]/30',
                                                 'icon' => 'fa-solid fa-circle-info',
                                             ];
                                         @endphp
@@ -223,9 +222,9 @@
                                         @if ($item->user && $item->user->foto_profil)
                                             <img src="{{ asset('storage/' . $item->user->foto_profil) }}"
                                                 alt="Foto {{ $item->nama_penerima }}"
-                                                class="h-10 w-10 rounded-full border border-orange-100 object-cover">
+                                                class="h-10 w-10 rounded-full border border-[#F9BA32]/30 object-cover">
                                         @else
-                                            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-sm font-bold text-orange-600">
+                                            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#F9BA32]/20 text-sm font-bold text-[#E87A1E]">
                                                 {{ mb_substr($item->nama_penerima ?? 'P', 0, 1) }}
                                             </div>
                                         @endif
@@ -234,7 +233,7 @@
                                             <p class="truncate text-sm font-bold">
                                                 {{ $item->nama_penerima ?? 'Pelanggan' }}
                                             </p>
-                                            <p class="mt-1 text-xs text-[#A18B7D]">
+                                            <p class="mt-1 text-xs text-[#C27D44]">
                                                 <i class="fa-regular fa-clock mr-1"></i>
                                                 {{ $item->created_at?->locale('id')->translatedFormat('d M Y, H:i') ?? '-' }}
                                             </p>
@@ -246,25 +245,25 @@
 
                                         @forelse ($item->detail as $detail)
                                             <div
-                                                class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#FFFAF6] p-3">
+                                                class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#FFFBF2] p-3">
 
                                                 <div class="flex min-w-0 items-center gap-3">
 
                                                     @if ($detail->produk->thumbnail->foto)
                                                         <img src="{{ asset('storage/' . $detail->produk->thumbnail->foto) }}"
-                                                            class="h-14 w-14 shrink-0 rounded-xl border border-orange-100 object-cover">
+                                                            class="h-14 w-14 shrink-0 rounded-xl border border-[#F9BA32]/30 object-cover">
                                                     @else
                                                         <div
-                                                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-400">
+                                                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#F9BA32]/15 text-[#E87A1E]">
                                                             <i class="fa-solid fa-box-open text-xl"></i>
                                                         </div>
                                                     @endif
 
                                                     <div class="min-w-0">
-                                                        <p class="text-sm font-semibold text-[#3B2115]">
+                                                        <p class="text-sm font-semibold text-[#102A24]">
                                                             {{ $detail->nama_produk ?? ($detail->produk?->nama ?? 'Produk') }}
                                                         </p>
-                                                        <p class="mt-1 text-xs text-[#A18B7D]">
+                                                        <p class="mt-1 text-xs text-[#C27D44]">
                                                             {{ $detail->quantity }} ×
                                                             Rp{{ number_format((float) $detail->harga, 0, ',', '.') }}
                                                         </p>
@@ -272,13 +271,13 @@
 
                                                 </div>
 
-                                                <p class="shrink-0 text-sm font-bold text-[#72594B]">
+                                                <p class="shrink-0 text-sm font-bold text-[#C27D44]">
                                                     Rp{{ number_format((float) $detail->subtotal, 0, ',', '.') }}
                                                 </p>
 
                                             </div>
                                         @empty
-                                            <p class="rounded-xl bg-orange-50 p-3 text-sm text-[#72594B]">
+                                            <p class="rounded-xl bg-[#FFFBF2] p-3 text-sm text-[#C27D44]">
                                                 Tidak ada detail produk untuk toko ini.
                                             </p>
                                         @endforelse
@@ -287,19 +286,19 @@
 
                                 </div>
 
-                                <aside class="flex w-full flex-col gap-4 border-t border-[#F5EAE1] pt-4 lg:w-[30%] lg:shrink-0 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                                <aside class="flex w-full flex-col gap-4 border-t border-[#C27D44]/20 pt-4 lg:w-[30%] lg:shrink-0 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
 
                                     <div>
 
-                                        <p class="text-[11px] text-[#A18B7D]">Nomor telepon</p>
+                                        <p class="text-[11px] text-[#C27D44]">Nomor telepon</p>
 
-                                        <p class="mt-1 text-sm font-bold text-[#72594B]">
+                                        <p class="mt-1 text-sm font-bold text-[#C27D44]">
                                             {{ $item->no_telepon ?? '-' }}
                                         </p>
 
-                                        <p class="mt-4 text-[11px] text-[#A18B7D]">Alamat pengiriman</p>
+                                        <p class="mt-4 text-[11px] text-[#C27D44]">Alamat pengiriman</p>
 
-                                        <p class="mt-1 text-xs leading-5 text-[#72594B]">
+                                        <p class="mt-1 text-xs leading-5 text-[#C27D44]">
                                             {{ $item->alamat_lengkap ?? '-' }}
                                             @if ($item->kecamatan)
                                                 , {{ $item->kecamatan->nama }}
@@ -316,13 +315,13 @@
                                         </p>
 
                                         @if ($item->catatan)
-                                            <p class="mt-3 text-[11px] text-[#A18B7D]">Catatan pelanggan</p>
-                                            <p class="mt-1 text-xs leading-5 text-[#72594B]">{{ $item->catatan }}</p>
+                                            <p class="mt-3 text-[11px] text-[#C27D44]">Catatan pelanggan</p>
+                                            <p class="mt-1 text-xs leading-5 text-[#C27D44]">{{ $item->catatan }}</p>
                                         @endif
 
-                                        <p class="mt-4 text-[11px] text-[#A18B7D]">Subtotal produk toko</p>
+                                        <p class="mt-4 text-[11px] text-[#C27D44]">Subtotal produk toko</p>
 
-                                        <p class="mt-1 text-xl font-black text-[#3B2115]">
+                                        <p class="mt-1 text-xl font-black text-[#102A24]">
                                             Rp{{ number_format((float) $item->detail->sum('subtotal'), 0, ',', '.') }}
                                         </p>
 
@@ -331,7 +330,7 @@
                                     <div class="flex flex-wrap gap-2">
 
                                         <button type="button"
-                                                class="btn-detail inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#F1DCC8] bg-white px-3 py-2.5 text-xs font-bold text-[#72594B] transition hover:bg-orange-50"
+                                                class="btn-detail inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#C27D44]/30 bg-white px-3 py-2.5 text-xs font-bold text-[#008779] transition hover:bg-[#FFFBF2]"
                                                 data-detail="{{ $item->id }}">
                                             <i class="fa-regular fa-eye"></i>
                                             Detail
@@ -347,7 +346,7 @@
                                                 @method('PATCH')
 
                                                 <button type="submit"
-                                                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-orange-600">
+                                                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#008779] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#102A24]">
 
                                                     <i class="fa-solid fa-box"></i>
                                                     Proses
@@ -364,7 +363,7 @@
                                                 @method('PATCH')
 
                                                 <button type="submit"
-                                                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-green-700">
+                                                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#3DA652] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#008779]">
                                                     <i class="fa-solid fa-truck-fast"></i>
                                                     Kirim Pesanan
                                                 </button>
@@ -373,7 +372,7 @@
 
                                         @elseif ($item->status === 'dikirim')
 
-                                            <span class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-green-50 px-3 py-2.5 text-xs font-bold text-green-700">
+                                            <span class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#3DA652]/10 px-3 py-2.5 text-xs font-bold text-[#3DA652]">
                                                 <i class="fa-solid fa-check-circle"></i>
                                                 Sudah Dikirim
                                             </span>
@@ -390,11 +389,11 @@
                     @empty
                         <div class="px-5 py-16 text-center">
                             <div
-                                class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-50 text-2xl text-orange-400">
+                                class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F9BA32]/15 text-2xl text-[#E87A1E]">
                                 <i class="fa-solid fa-box-open"></i>
                             </div>
                             <p class="mt-4 text-base font-extrabold">Belum Ada Data Pesanan</p>
-                            <p class="mx-auto mt-2 max-w-md text-sm text-[#927B6D]">
+                            <p class="mx-auto mt-2 max-w-md text-sm text-[#C27D44]">
                                 Pesanan yang sudah dibayar dan berisi produk dari tokomu akan tampil di sini.
                             </p>
                         </div>
@@ -403,20 +402,20 @@
                 </div>
 
                 @if ($pesanan->hasPages())
-                    <div class="border-t border-[#F5EAE1] p-4 sm:p-6">
+                    <div class="border-t border-[#C27D44]/20 p-4 sm:p-6">
                         {{ $pesanan->links() }}
                     </div>
                 @endif
 
             </section>
 
-            <div class="flex items-start gap-3 rounded-2xl border border-orange-200 bg-[#FFF3E8] p-4">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-orange-600">
+            <div class="flex items-start gap-3 rounded-2xl border border-[#F9BA32]/40 bg-[#FFFBF2] p-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#008779]">
                     <i class="fa-solid fa-circle-info"></i>
                 </div>
                 <div>
-                    <p class="text-sm font-bold text-[#7B3515]">Informasi pesanan</p>
-                    <p class="mt-1 text-xs leading-5 text-[#8A5A40]">
+                    <p class="text-sm font-bold text-[#102A24]">Informasi pesanan</p>
+                    <p class="mt-1 text-xs leading-5 text-[#C27D44]">
                         Halaman ini menampilkan pesanan berstatus <strong>dibayar</strong> sesuai query controller.
                         Setelah tombol Proses digunakan, status pesanan akan berubah menjadi <strong>diproses</strong>
                         dan pesanan tersebut tidak lagi muncul di daftar ini.
@@ -429,19 +428,19 @@
     </main>
 
     <div id="modalDetail"
-        class="fixed inset-0 z-100 hidden items-center justify-center bg-[#2D1A10]/50 p-4 backdrop-blur-sm">
+        class="fixed inset-0 z-100 hidden items-center justify-center bg-[#102A24]/50 p-4 backdrop-blur-sm">
 
         <div class="w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl">
 
-            <div class="flex items-center justify-between border-b border-[#F5EAE1] px-5 py-4">
+            <div class="flex items-center justify-between border-b border-[#C27D44]/20 px-5 py-4">
 
                 <div>
-                    <p class="text-xs font-semibold text-[#A18B7D]">Informasi transaksi</p>
+                    <p class="text-xs font-semibold text-[#C27D44]">Informasi transaksi</p>
                     <p id="detailJudul" class="mt-1 text-lg font-black">Detail Pesanan</p>
                 </div>
 
                 <button id="tutupDetail" type="button"
-                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#8A5A40] hover:bg-orange-100">
+                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFFBF2] text-[#008779] hover:bg-[#F9BA32]/20">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
 
@@ -449,9 +448,9 @@
 
             <div id="detailIsi" class="max-h-[65vh] space-y-4 overflow-y-auto p-5"></div>
 
-            <div class="border-t border-[#F5EAE1] p-5">
+            <div class="border-t border-[#C27D44]/20 p-5">
                 <button id="tutupDetailBawah" type="button"
-                    class="w-full rounded-xl bg-[#E85D04] px-4 py-3 text-sm font-bold text-white hover:bg-[#D94F00]">
+                    class="w-full rounded-xl bg-[#008779] px-4 py-3 text-sm font-bold text-white hover:bg-[#102A24]">
                     Tutup
                 </button>
             </div>
@@ -504,7 +503,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            
+
             'use strict';
 
             const modal = document.getElementById('modalDetail');
@@ -569,7 +568,7 @@
 
             function bukaDetail(id) 
             {
-                
+
                 const item = dataPesanan.find(function(pesanan) {
                     return String(pesanan.id) === String(id);
                 });
@@ -584,17 +583,17 @@
                 const daftarProduk = (item.produk || []).map(function(produk) {
 
                     return `
-                        <div class="flex items-start justify-between gap-3 border-b border-[#F5EAE1] py-3 last:border-b-0">
+                        <div class="flex items-start justify-between gap-3 border-b border-[#C27D44]/20 py-3 last:border-b-0">
                             <div class="min-w-0">
-                                <p class="text-sm font-semibold text-[#3B2115]">
+                                <p class="text-sm font-semibold text-[#102A24]">
                                     ${escapeHtml(produk.nama)}
                                 </p>
-                                <p class="mt-1 text-xs text-[#A18B7D]">
+                                <p class="mt-1 text-xs text-[#C27D44]">
                                     ${produk.jumlah} × ${formatRupiah(produk.harga)}
                                 </p>
                             </div>
 
-                            <span class="shrink-0 text-sm font-bold text-[#3B2115]">
+                            <span class="shrink-0 text-sm font-bold text-[#102A24]">
                                 ${formatRupiah(produk.subtotal)}
                             </span>
                         </div>
@@ -605,75 +604,75 @@
                 detailIsi.innerHTML = `
                     <div class="space-y-4">
 
-                        <div class="rounded-2xl border border-orange-100 bg-[#FFFCF9] p-4">
+                        <div class="rounded-2xl border border-[#F9BA32]/30 bg-[#FFFBF2] p-4">
                             <div class="flex items-start justify-between gap-3">
                                 <div>
-                                    <p class="text-xs text-[#A18B7D]">Pelanggan</p>
-                                    <p class="mt-1 font-bold text-[#3B2115]">
+                                    <p class="text-xs text-[#C27D44]">Pelanggan</p>
+                                    <p class="mt-1 font-bold text-[#102A24]">
                                         ${escapeHtml(item.pelanggan)}
                                     </p>
                                 </div>
 
-                                <span class="shrink-0 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">
+                                <span class="shrink-0 rounded-full bg-[#F9BA32]/15 px-3 py-1 text-xs font-bold text-[#102A24]">
                                     ${escapeHtml(formatStatus(item.status))}
                                 </span>
                             </div>
 
                             <div class="mt-4">
-                                <p class="text-xs text-[#A18B7D]">Nomor pesanan</p>
-                                <p class="mt-1 text-sm font-semibold text-[#3B2115]">
+                                <p class="text-xs text-[#C27D44]">Nomor pesanan</p>
+                                <p class="mt-1 text-sm font-semibold text-[#102A24]">
                                     #${escapeHtml(item.nomor)}
                                 </p>
                             </div>
 
                             <div class="mt-4">
-                                <p class="text-xs text-[#A18B7D]">Waktu pesanan</p>
-                                <p class="mt-1 text-sm font-semibold text-[#3B2115]">
+                                <p class="text-xs text-[#C27D44]">Waktu pesanan</p>
+                                <p class="mt-1 text-sm font-semibold text-[#102A24]">
                                     ${escapeHtml(item.tanggal)}
                                 </p>
                             </div>
 
                             <div class="mt-4">
-                                <p class="text-xs text-[#A18B7D]">Nomor telepon</p>
-                                <p class="mt-1 text-sm font-semibold text-[#3B2115]">
+                                <p class="text-xs text-[#C27D44]">Nomor telepon</p>
+                                <p class="mt-1 text-sm font-semibold text-[#102A24]">
                                     ${escapeHtml(item.telepon)}
                                 </p>
                             </div>
 
                             <div class="mt-4">
-                                <p class="text-xs text-[#A18B7D]">Alamat pengiriman</p>
-                                <p class="mt-1 text-sm leading-6 text-[#3B2115]">
+                                <p class="text-xs text-[#C27D44]">Alamat pengiriman</p>
+                                <p class="mt-1 text-sm leading-6 text-[#102A24]">
                                     ${escapeHtml(item.alamat || '-')}
                                 </p>
                             </div>
 
                             ${item.catatan ? `
-                                    <div class="mt-4 border-t border-orange-100 pt-3">
-                                        <p class="text-xs text-[#A18B7D]">Catatan pelanggan</p>
-                                        <p class="mt-1 whitespace-pre-line text-sm leading-6 text-[#3B2115]">
+                                    <div class="mt-4 border-t border-[#F9BA32]/30 pt-3">
+                                        <p class="text-xs text-[#C27D44]">Catatan pelanggan</p>
+                                        <p class="mt-1 whitespace-pre-line text-sm leading-6 text-[#102A24]">
                                             ${escapeHtml(item.catatan)}
                                         </p>
                                     </div>
                                 ` : ''}
                         </div>
 
-                        <div class="rounded-2xl border border-orange-100 bg-white p-4">
-                            <h4 class="mb-2 text-sm font-extrabold text-[#3B2115]">
+                        <div class="rounded-2xl border border-[#F9BA32]/30 bg-white p-4">
+                            <h4 class="mb-2 text-sm font-extrabold text-[#102A24]">
                                 Produk dari tokomu
                             </h4>
 
                             ${daftarProduk || `
-                                    <p class="py-3 text-sm text-[#72594B]">
+                                    <p class="py-3 text-sm text-[#C27D44]">
                                         Tidak ada detail produk untuk toko ini.
                                     </p>
                                 `}
 
-                            <div class="mt-3 flex items-center justify-between gap-3 border-t border-[#F5EAE1] pt-4">
-                                <span class="text-sm font-bold text-[#3B2115]">
+                            <div class="mt-3 flex items-center justify-between gap-3 border-t border-[#C27D44]/20 pt-4">
+                                <span class="text-sm font-bold text-[#102A24]">
                                     Subtotal produk toko
                                 </span>
 
-                                <span class="text-lg font-black text-[#E85D04]">
+                                <span class="text-lg font-black text-[#E87A1E]">
                                     ${formatRupiah(item.subtotal)}
                                 </span>
                             </div>
